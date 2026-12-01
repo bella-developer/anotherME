@@ -43,7 +43,7 @@ function DarkRoomCard({ post, onReaction, onEdit, onDelete }) {
     <article
       className="group relative mb-4 sm:mb-6 transition-all duration-300 rounded-xl overflow-hidden font-mono"
       style={{
-        background: 'transparent',
+        background: 'rgba(13, 13, 19, 0.28)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         border: '1px solid rgba(255, 255, 255, 0.035)',

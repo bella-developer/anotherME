@@ -226,7 +226,7 @@ function Register() {
       </div>
       
       {/* Light Overlay - Starfield Visible */}
-      <div className="absolute inset-0 z-10 bg-black/15 backdrop-blur-sm" />
+      <div className="absolute inset-0 z-10 bg-black/35 backdrop-blur-sm" />
       
       <div className="relative z-20 w-full max-w-md px-4 py-8 mx-auto">
         <div className="text-center mb-6">
@@ -240,7 +240,7 @@ function Register() {
         </div>
 
         <div>
-          <div className="border border-white/5 rounded-xl p-5" style={{ background: 'rgba(0,0,0,0.4)', backdropFilter: 'blur(16px)' }}>
+          <div className="border border-white/10 rounded-xl p-5" style={{ background: 'rgba(10,10,14,0.62)', backdropFilter: 'blur(16px)' }}>
 
 
 

@@ -159,19 +159,19 @@ function Profile() {
             <div className="mb-10">
               <button
                 onClick={() => navigate(-1)}
-                className="text-[10px] tracking-[0.2em] hover:opacity-70 transition-colors mb-8 uppercase flex items-center gap-2"
-                style={{ color: 'rgba(255,255,255,0.30)' }}
+                className="text-[10px] tracking-[0.2em] hover:text-white transition-colors mb-8 uppercase flex items-center gap-2"
+                style={{ color: 'rgba(231, 222, 213, 0.72)' }}
               >
                 ← Back
               </button>
 
               <div className="flex items-start justify-between gap-4">
                 <div>
-                  <div className="w-8 h-px mb-5" style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.2), transparent)' }} />
-                  <h1 className="text-3xl font-light tracking-[0.25em] uppercase mb-3" style={{ color: 'rgba(255,255,255,0.90)' }}>
+                  <div className="w-8 h-px mb-5" style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.35), transparent)' }} />
+                  <h1 className="text-3xl font-light tracking-[0.25em] uppercase mb-3" style={{ color: '#F5EFE9' }}>
                     Profile
                   </h1>
-                  <p className="text-[11px] tracking-[0.15em] uppercase" style={{ color: 'rgba(255,255,255,0.35)' }}>
+                  <p className="text-[11px] tracking-[0.15em] uppercase" style={{ color: 'rgba(231, 222, 213, 0.65)' }}>
                     Your Identity
                   </p>
                 </div>
@@ -191,26 +191,28 @@ function Profile() {
 
             {/* Main Profile Card */}
             <div className="mb-8 p-8" style={{
-              background: 'rgba(255,255,255,0.03)',
-              boxShadow: '0 0 0 1px rgba(255,255,255,0.06)',
-              borderRadius: '4px'
+              background: 'rgba(14, 14, 20, 0.88)',
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+              boxShadow: '0 8px 32px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.1)',
+              borderRadius: '6px'
             }}>
               {/* Username Display */}
-              <div className="flex items-center gap-6 mb-8 pb-8" style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+              <div className="flex items-center gap-6 mb-8 pb-8" style={{ borderBottom: '1px solid rgba(255,255,255,0.09)' }}>
                 <div className="relative flex-shrink-0">
                   {/* Concentric circles */}
                   <div className="absolute inset-0 rounded-full" style={{
-                    border: '1px solid rgba(75, 75, 75, 0.3)',
+                    border: '1px solid rgba(130, 130, 145, 0.35)',
                     transform: 'scale(1.3)'
                   }} />
                   <div className="absolute inset-0 rounded-full" style={{
-                    border: '1px solid rgba(75, 75, 75, 0.25)',
+                    border: '1px solid rgba(130, 130, 145, 0.3)',
                     transform: 'scale(1.15)'
                   }} />
                   {/* Avatar */}
                   <div className="w-20 h-20 rounded-full flex items-center justify-center" style={{
                     background: 'black',
-                    boxShadow: '0 0 0 1px rgba(255,255,255,0.1), inset 0 0 20px rgba(0,0,0,0.3)'
+                    boxShadow: '0 0 0 1px rgba(255,255,255,0.14), inset 0 0 20px rgba(0,0,0,0.3)'
                   }}>
                     <span className="text-2xl font-light" style={{ color: '#D97757' }}>
                       {(profileData.fullName || profileData.username).charAt(0).toUpperCase()}
@@ -219,11 +221,11 @@ function Profile() {
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-3 mb-2">
-                    <h2 className="text-2xl font-light tracking-wide" style={{ color: 'rgba(255,255,255,0.90)' }}>
+                    <h2 className="text-2xl font-light tracking-wide" style={{ color: '#F5EFE9' }}>
                       {profileData.fullName || profileData.username}
                     </h2>
                   </div>
-                  <p className="text-[10px] tracking-[0.15em] uppercase" style={{ color: 'rgba(255,255,255,0.30)' }}>
+                  <p className="text-[11px] tracking-[0.15em] uppercase" style={{ color: 'rgba(231, 222, 213, 0.68)' }}>
                     @{profileData.username}
                   </p>
                 </div>
@@ -233,21 +235,21 @@ function Profile() {
               {!isEditing ? (
                 <div className="grid grid-cols-3 gap-6 mb-6">
                   <div>
-                    <p className="text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: 'rgba(255,255,255,0.25)' }}>Name</p>
-                    <p className="text-lg font-light" style={{ color: 'rgba(255,255,255,0.70)' }}>
-                      {profileData.fullName || <span style={{ color: 'rgba(255,255,255,0.20)' }}>Not specified</span>}
+                    <p className="text-[10px] tracking-[0.2em] uppercase mb-2" style={{ color: 'rgba(231, 222, 213, 0.62)' }}>Name</p>
+                    <p className="text-lg font-light" style={{ color: '#F5EFE9' }}>
+                      {profileData.fullName || <span style={{ color: 'rgba(231, 222, 213, 0.42)' }}>Not specified</span>}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: 'rgba(255,255,255,0.25)' }}>Age</p>
-                    <p className="text-lg font-light" style={{ color: 'rgba(255,255,255,0.70)' }}>
-                      {profileData.age || <span style={{ color: 'rgba(255,255,255,0.20)' }}>Not specified</span>}
+                    <p className="text-[10px] tracking-[0.2em] uppercase mb-2" style={{ color: 'rgba(231, 222, 213, 0.62)' }}>Age</p>
+                    <p className="text-lg font-light" style={{ color: '#F5EFE9' }}>
+                      {profileData.age || <span style={{ color: 'rgba(231, 222, 213, 0.42)' }}>Not specified</span>}
                     </p>
                   </div>
                   <div>
-                    <p className="text-[9px] tracking-[0.2em] uppercase mb-2" style={{ color: 'rgba(255,255,255,0.25)' }}>Gender</p>
-                    <p className="text-lg font-light capitalize" style={{ color: 'rgba(255,255,255,0.70)' }}>
-                      {profileData.gender ? profileData.gender.replace('-', ' ') : <span style={{ color: 'rgba(255,255,255,0.20)' }}>Not specified</span>}
+                    <p className="text-[10px] tracking-[0.2em] uppercase mb-2" style={{ color: 'rgba(231, 222, 213, 0.62)' }}>Gender</p>
+                    <p className="text-lg font-light capitalize" style={{ color: '#F5EFE9' }}>
+                      {profileData.gender ? profileData.gender.replace('-', ' ') : <span style={{ color: 'rgba(231, 222, 213, 0.42)' }}>Not specified</span>}
                     </p>
                   </div>
                 </div>
@@ -255,7 +257,7 @@ function Profile() {
                 <form onSubmit={handleSubmit} className="space-y-6 mb-6">
                   <div className="grid grid-cols-3 gap-6">
                     <div>
-                      <label className="block text-[9px] tracking-[0.2em] text-white/25 uppercase mb-2">
+                      <label className="block text-[10px] tracking-[0.2em] text-[#E7DED5]/70 uppercase mb-2">
                         Name
                       </label>
                       <input
@@ -264,21 +266,21 @@ function Profile() {
                         value={formData.fullName}
                         onChange={handleChange}
                         maxLength={50}
-                        className="w-full bg-black/20 text-white/90 px-4 py-2 text-sm focus:outline-none transition-all"
+                        className="w-full bg-black/50 text-white px-4 py-2 text-sm focus:outline-none transition-all"
                         style={{
-                          border: '1px solid rgba(255,255,255,0.1)',
+                          border: '1px solid rgba(255,255,255,0.16)',
                           borderRadius: '2px'
                         }}
                         placeholder="Optional"
                       />
                       {formData.fullName && (
-                        <p className="text-[9px] mt-1 tabular-nums" style={{ color: formData.fullName.length > 40 ? '#D97757' : 'rgba(255,255,255,0.2)' }}>
+                        <p className="text-[9px] mt-1 tabular-nums" style={{ color: formData.fullName.length > 40 ? '#D97757' : 'rgba(231,222,213,0.55)' }}>
                           {formData.fullName.length}/50
                         </p>
                       )}
                     </div>
                     <div>
-                      <label className="block text-[9px] tracking-[0.2em] text-white/25 uppercase mb-2">
+                      <label className="block text-[10px] tracking-[0.2em] text-[#E7DED5]/70 uppercase mb-2">
                         Age
                       </label>
                       <input
@@ -286,9 +288,9 @@ function Profile() {
                         name="age"
                         value={formData.age}
                         onChange={handleChange}
-                        className="w-full bg-black/20 text-white/90 px-4 py-2 text-sm focus:outline-none transition-all"
+                        className="w-full bg-black/50 text-white px-4 py-2 text-sm focus:outline-none transition-all"
                         style={{
-                          border: '1px solid rgba(255,255,255,0.1)',
+                          border: '1px solid rgba(255,255,255,0.16)',
                           borderRadius: '2px'
                         }}
                         min={18}
@@ -296,20 +298,20 @@ function Profile() {
                         placeholder="Optional"
                       />
                       {formData.age && (formData.age < 18 || formData.age > 100) && (
-                        <p className="text-[9px] mt-1 text-red-400/80">Must be 18-100</p>
+                        <p className="text-[9px] mt-1 text-red-400">Must be 18-100</p>
                       )}
                     </div>
                     <div>
-                      <label className="block text-[9px] tracking-[0.2em] text-white/25 uppercase mb-2">
+                      <label className="block text-[10px] tracking-[0.2em] text-[#E7DED5]/70 uppercase mb-2">
                         Gender
                       </label>
                       <select
                         name="gender"
                         value={formData.gender}
                         onChange={handleChange}
-                        className="w-full bg-black/20 text-white/90 px-4 py-2 text-sm focus:outline-none transition-all"
+                        className="w-full bg-black/50 text-white px-4 py-2 text-sm focus:outline-none transition-all"
                         style={{
-                          border: '1px solid rgba(255,255,255,0.1)',
+                          border: '1px solid rgba(255,255,255,0.16)',
                           borderRadius: '2px'
                         }}
                       >
@@ -371,12 +373,12 @@ function Profile() {
                 <div className="flex gap-3">
                   <button
                     onClick={() => setIsEditing(true)}
-                    className="px-6 py-2 text-[10px] tracking-[0.15em] uppercase transition-all"
+                    className="px-6 py-2 text-[10px] tracking-[0.15em] uppercase transition-all hover:brightness-110"
                     style={{
-                      background: 'rgba(255,255,255,0.06)',
-                      color: 'rgba(255,255,255,0.7)',
-                      border: '1px solid rgba(255,255,255,0.12)',
-                      borderRadius: '2px'
+                      background: 'rgba(255,255,255,0.09)',
+                      color: '#F5EFE9',
+                      border: '1px solid rgba(255,255,255,0.2)',
+                      borderRadius: '3px'
                     }}
                   >
                     Edit Profile
@@ -384,12 +386,12 @@ function Profile() {
                   <button
                     onClick={handleLogout}
                     disabled={loggingOut}
-                    className="px-6 py-2 text-[10px] tracking-[0.15em] uppercase transition-all disabled:opacity-50"
+                    className="px-6 py-2 text-[10px] tracking-[0.15em] uppercase transition-all disabled:opacity-50 hover:brightness-110"
                     style={{
-                      background: 'rgba(239, 68, 68, 0.1)',
-                      color: 'rgba(239, 68, 68, 0.9)',
-                      border: '1px solid rgba(239, 68, 68, 0.3)',
-                      borderRadius: '2px'
+                      background: 'rgba(239, 68, 68, 0.14)',
+                      color: '#FCA5A5',
+                      border: '1px solid rgba(239, 68, 68, 0.42)',
+                      borderRadius: '3px'
                     }}
                   >
                     {loggingOut ? 'Logging out...' : 'Logout'}
@@ -402,9 +404,11 @@ function Profile() {
             <div 
               className="mb-8 p-5 transition-all duration-300 font-mono"
               style={{
-                background: 'rgba(255, 255, 255, 0.03)',
-                boxShadow: '0 0 0 1px rgba(255, 255, 255, 0.08)',
-                borderRadius: '4px',
+                background: 'rgba(14, 14, 20, 0.88)',
+                backdropFilter: 'blur(16px)',
+                WebkitBackdropFilter: 'blur(16px)',
+                boxShadow: '0 8px 28px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1)',
+                borderRadius: '6px',
               }}
             >
               <div className="flex items-center justify-between gap-4">
@@ -412,18 +416,18 @@ function Profile() {
                   <div 
                     className="w-10 h-10 rounded flex items-center justify-center flex-shrink-0"
                     style={{
-                      background: 'rgba(255, 255, 255, 0.04)',
-                      border: '1px solid rgba(255, 255, 255, 0.1)',
-                      color: '#E7DED5',
+                      background: 'rgba(255, 255, 255, 0.06)',
+                      border: '1px solid rgba(255, 255, 255, 0.14)',
+                      color: '#F5EFE9',
                     }}
                   >
                     <Bookmark size={18} strokeWidth={1.8} />
                   </div>
                   <div>
-                    <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-[#E7DED5]">
+                    <h3 className="text-xs uppercase tracking-[0.18em] font-semibold text-[#F5EFE9]">
                       Saved Posts
                     </h3>
-                    <p className="text-[10px] text-[#928B91] tracking-wider mt-0.5">
+                    <p className="text-[10px] text-[#BEB6BC] tracking-wider mt-0.5">
                       {vaultBookmarks?.length || 0} {(vaultBookmarks?.length === 1) ? 'item' : 'items'} in your personal vault
                     </p>
                   </div>
@@ -432,7 +436,7 @@ function Profile() {
                 <button
                   type="button"
                   onClick={() => navigate('/vault')}
-                  className="px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] transition-all rounded font-medium flex items-center gap-1.5 border border-white/15 bg-white/[0.04] text-[#E7DED5] hover:bg-white/[0.08] hover:border-white/30"
+                  className="px-3.5 py-1.5 text-[10px] uppercase tracking-[0.16em] transition-all rounded font-medium flex items-center gap-1.5 border border-white/20 bg-white/[0.08] text-[#F5EFE9] hover:bg-white/[0.14] hover:border-white/35"
                 >
                   <span>Open Vault</span>
                   <span className="text-[11px]">→</span>

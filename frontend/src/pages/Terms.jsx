@@ -93,7 +93,7 @@ function Terms() {
             <div 
               className="p-6 mb-6 rounded-lg"
               style={{
-                background: 'rgba(0, 0, 0, 0.4)',
+                background: 'rgba(10, 10, 15, 0.62)',
                 backdropFilter: 'blur(12px)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
               }}

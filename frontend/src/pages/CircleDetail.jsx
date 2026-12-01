@@ -343,11 +343,11 @@ function CircleDetail() {
                       onClick={() => setActiveTopicId(topic.id)}
                       className="text-left p-3.5 transition-all duration-300 rounded-xl relative group overflow-hidden"
                       style={{
-                        backgroundColor: active ? 'rgba(25, 24, 32, 0.75)' : 'rgba(255, 255, 255, 0.02)',
+                        backgroundColor: active ? 'rgba(16, 16, 24, 0.92)' : 'rgba(12, 12, 18, 0.80)',
                         backdropFilter: 'blur(12px)',
                         WebkitBackdropFilter: 'blur(12px)',
-                        border: active ? `1px solid ${accent}` : '1px solid rgba(255, 255, 255, 0.06)',
-                        boxShadow: active ? `0 4px 18px rgba(0,0,0,0.4), 0 0 16px ${accent}25` : 'none',
+                        border: active ? `1px solid ${accent}` : '1px solid rgba(255, 255, 255, 0.08)',
+                        boxShadow: active ? `0 4px 18px rgba(0,0,0,0.45), 0 0 16px ${accent}25` : 'none',
                       }}
                     >
                       {active && (
@@ -366,13 +366,13 @@ function CircleDetail() {
                         >
                           Topic
                         </span>
-                        <span className="text-[9px] text-[#928B91] tabular-nums font-medium">
+                        <span className="text-[9px] text-[#B8B1B7] tabular-nums font-medium">
                           {topic.commentCount || 0} {(topic.commentCount === 1) ? 'thought' : 'thoughts'}
                         </span>
                       </div>
                       <p 
                         className="text-xs font-sans leading-relaxed line-clamp-2 transition-colors"
-                        style={{ color: active ? '#E7DED5' : '#928B91' }}
+                        style={{ color: active ? '#F5EFE9' : '#BEB7BD' }}
                       >
                         {firstSentence(topic.content)}
                       </p>
@@ -406,8 +406,8 @@ function CircleDetail() {
 
           <div className="space-y-1">
             {commentTree.length === 0 && !loadingComments ? (
-              <div className="py-14 text-center border border-white/[0.04] rounded-xl bg-white/[0.01]">
-                <p className="text-white/30 text-sm font-mono">No responses yet. Be the first to share your soul.</p>
+              <div className="py-14 text-center border border-white/[0.06] rounded-xl bg-[#0e0e15]/85">
+                <p className="text-[#BEB7BD] text-sm font-mono">No responses yet. Be the first to share your soul.</p>
               </div>
             ) : (
               commentTree.map(comment => (
@@ -640,11 +640,11 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
       <div
         className="mb-2.5 p-3.5 sm:p-4 transition-all duration-300 font-mono rounded-xl group relative"
         style={{
-          backgroundColor: isOwnComment ? 'rgba(255, 255, 255, 0.04)' : 'rgba(25, 24, 32, 0.55)',
+          backgroundColor: isOwnComment ? 'rgba(24, 23, 33, 0.92)' : 'rgba(14, 14, 21, 0.88)',
           backdropFilter: 'blur(16px)',
           WebkitBackdropFilter: 'blur(16px)',
-          border: isOwnComment ? `1px solid ${accent}45` : '1px solid rgba(255, 255, 255, 0.08)',
-          boxShadow: isOwnComment ? `0 4px 20px rgba(0, 0, 0, 0.35), 0 0 16px ${accent}12` : '0 4px 18px rgba(0, 0, 0, 0.3)',
+          border: isOwnComment ? `1px solid ${accent}50` : '1px solid rgba(255, 255, 255, 0.08)',
+          boxShadow: isOwnComment ? `0 4px 20px rgba(0, 0, 0, 0.45), 0 0 16px ${accent}14` : '0 4px 18px rgba(0, 0, 0, 0.4)',
           position: 'relative',
         }}
       >
@@ -727,7 +727,7 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
 
         {/* Content */}
         <div
-          className="text-[#E7DED5]/90 text-xs sm:text-sm leading-relaxed mb-2 pl-8 font-sans"
+          className="text-[#F5EFE9] text-xs sm:text-sm leading-relaxed mb-2 pl-8 font-sans"
           dangerouslySetInnerHTML={{ __html: comment.isDeleted ? '<em style="color:rgba(255,255,255,0.25)">[deleted]</em>' : comment.content }}
         />
 

@@ -77,7 +77,7 @@ function AboutUs() {
                     key={i}
                     className="group p-4 rounded-lg transition-all duration-500 hover:-translate-y-1"
                     style={{
-                      background: 'rgba(255, 255, 255, 0.02)',
+                      background: 'rgba(14, 14, 20, 0.35)',
                       backdropFilter: 'blur(12px)',
                       WebkitBackdropFilter: 'blur(12px)',
                       border: '1px solid rgba(255, 255, 255, 0.08)',
@@ -115,7 +115,7 @@ function AboutUs() {
                     key={i}
                     className="group w-full sm:w-auto flex-1 p-4 rounded-lg transition-all duration-500 hover:-translate-y-1 text-center"
                     style={{
-                      background: 'rgba(255, 255, 255, 0.02)',
+                      background: 'rgba(14, 14, 20, 0.35)',
                       backdropFilter: 'blur(12px)',
                       WebkitBackdropFilter: 'blur(12px)',
                       border: '1px solid rgba(255, 255, 255, 0.08)',

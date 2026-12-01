@@ -157,7 +157,7 @@ function PostDetail() {
         <article 
           className="rounded-xl border p-5 sm:p-7 mb-8 transition-all"
           style={{
-            backgroundColor: 'rgba(25, 24, 32, 0.5)',
+            backgroundColor: 'rgba(18, 18, 25, 0.72)',
             backdropFilter: 'blur(16px)',
             WebkitBackdropFilter: 'blur(16px)',
             borderColor: 'rgba(255, 255, 255, 0.08)',

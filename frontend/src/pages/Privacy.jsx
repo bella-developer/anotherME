@@ -88,7 +88,7 @@ function Privacy() {
             <div 
               className="p-6 mb-6 rounded-lg"
               style={{
-                background: 'rgba(0, 0, 0, 0.4)',
+                background: 'rgba(10, 10, 15, 0.65)',
                 backdropFilter: 'blur(12px)',
                 border: '1px solid rgba(255, 255, 255, 0.08)',
               }}
@@ -107,7 +107,7 @@ function Privacy() {
                     </h2>
                     <p 
                       className="text-xs leading-relaxed"
-                      style={{ color: 'rgba(255, 255, 255, 0.7)' }}
+                      style={{ color: 'rgba(255, 255, 255, 0.78)' }}
                     >
                       {section.content}
                     </p>
@@ -116,36 +116,11 @@ function Privacy() {
                     {index < sections.length - 1 && (
                       <div 
                         className="mt-6 h-px"
-                        style={{ background: 'rgba(255, 255, 255, 0.05)' }}
+                        style={{ background: 'rgba(255, 255, 255, 0.06)' }}
                       />
                     )}
                   </div>
                 ))}
-
-                {/* Contact Section inside panel - Compact */}
-                <div 
-                  className="mt-6 pt-6 text-center"
-                  style={{ borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}
-                >
-                  <h2 
-                    className="text-sm font-bold mb-2"
-                    style={{ 
-                      color: '#ffffff',
-                      fontFamily: 'var(--font-heading)'
-                    }}
-                  >
-                    Questions?
-                  </h2>
-                  <a 
-                    href="mailto:privacy@eso.app" 
-                    className="text-xs transition-colors"
-                    style={{ color: 'rgba(167, 139, 250, 0.8)' }}
-                    onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(167, 139, 250, 1)'}
-                    onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(167, 139, 250, 0.8)'}
-                  >
-                    privacy@eso.app
-                  </a>
-                </div>
               </div>
             </div>
           </div>

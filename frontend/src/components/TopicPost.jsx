@@ -34,12 +34,12 @@ function TopicPost({ post }) {
     <article 
       className="relative rounded-xl p-5 sm:p-6 mb-2 font-mono transition-all duration-300"
       style={{
-        backgroundColor: 'rgba(25, 24, 32, 0.65)',
+        backgroundColor: 'rgba(15, 15, 22, 0.88)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         border: '1px solid rgba(255, 255, 255, 0.08)',
         borderLeft: `3px solid ${roomColor}`,
-        boxShadow: `0 4px 24px rgba(0, 0, 0, 0.45), 0 0 20px ${roomColor}15`,
+        boxShadow: `0 4px 24px rgba(0, 0, 0, 0.55), 0 0 20px ${roomColor}15`,
       }}
     >
       {/* Header Bar */}
@@ -75,7 +75,7 @@ function TopicPost({ post }) {
           </div>
         )}
         <div 
-          className="text-sm leading-relaxed text-[#E7DED5]/90 space-y-2 font-sans"
+          className="text-sm leading-relaxed text-[#F2ECE5] space-y-2 font-sans"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
         
@@ -103,13 +103,6 @@ function TopicPost({ post }) {
             </div>
           </div>
         )}
-      </div>
-
-      {/* Topic Info Footer */}
-      <div className="mt-4 pt-3 border-t border-white/[0.06] text-center">
-        <p className="text-[10px] text-[#928B91] italic tracking-wide">
-          This post serves as the conversation starter for this circle. Share your thoughts below.
-        </p>
       </div>
     </article>
   );

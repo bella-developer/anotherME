@@ -1,6 +1,6 @@
 import { useState } from 'react';
 import { useSelector } from 'react-redux';
-import { Sparkles, Shield, Volume2, Bookmark, CheckCircle2, ArrowRight } from 'lucide-react';
+import { Sparkles, Shield, Bookmark, CheckCircle2, ArrowRight } from 'lucide-react';
 import PaymentModal from './PaymentModal';
 
 export default function EsoPassCard({ onPermitSuccess, className = '' }) {
@@ -10,7 +10,6 @@ export default function EsoPassCard({ onPermitSuccess, className = '' }) {
   const perks = [
     { icon: Shield, text: 'Ad-free sanctuary with zero tracking' },
     { icon: Sparkles, text: 'Full entry to all private rooms & circles' },
-    { icon: Volume2, text: 'Curated focus soundscapes & ambient audio' },
     { icon: Bookmark, text: 'Private vault for saved posts & drafts' },
   ];
 
@@ -25,7 +24,7 @@ export default function EsoPassCard({ onPermitSuccess, className = '' }) {
       <div
         className={`w-full rounded-xl p-5 sm:p-6 transition-all duration-300 relative overflow-hidden border border-white/10 ${className}`}
         style={{
-          background: 'rgba(255, 255, 255, 0.02)',
+          background: 'rgba(14, 14, 20, 0.35)',
           boxShadow: '0 0 0 1px rgba(255,255,255,0.08), inset 0 0 30px rgba(255,255,255,0.03)',
         }}
       >

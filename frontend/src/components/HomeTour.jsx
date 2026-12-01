@@ -29,13 +29,6 @@ const TOUR_STEPS = [
     description: 'Publish a thought, confession, or visual post into any room.',
   },
   {
-    id: 'audio',
-    selector: '[data-tour="audio-dock"]',
-    placement: 'top',
-    title: 'Soundscape',
-    description: 'Toggle ambient Rain, Fireplace, or Wind audio while you browse.',
-  },
-  {
     id: 'profile',
     selector: '[data-tour="profile"]',
     fallbackSelector: '[data-tour="mobile-menu"]',

@@ -513,7 +513,7 @@ function Landing() {
                 <EsoLogo className="h-8 w-auto" />
               </div>
               <p className="text-xs leading-relaxed" style={{ color: 'var(--text-tertiary)' }}>
-                A digital sanctuary for introverts and deep thinkers
+                Home for unique minds and deep thinkers
               </p>
             </div>
             

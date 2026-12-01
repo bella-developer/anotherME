@@ -1,5 +1,4 @@
 import { createSlice } from '@reduxjs/toolkit';
-import soundscape from '../utils/soundscapeAudio';
 
 const safeGetJSON = (key, fallback) => {
   try {
@@ -16,10 +15,6 @@ const initialState = {
   patronSince: localStorage.getItem('eso_sanctuary_since') || new Date().toISOString(),
   theme: localStorage.getItem('eso_sanctuary_theme') || 'obsidian',
   isMembershipModalOpen: false,
-  isAudioDockOpen: false,
-  currentTrack: 'rain',
-  isPlaying: false,
-  volume: Number(localStorage.getItem('eso_soundscape_volume') || 0.5),
   vaultBookmarks: safeGetJSON('eso_vault_bookmarks', []),
   vaultDrafts: safeGetJSON('eso_vault_drafts', []),
 };
@@ -62,39 +57,6 @@ export const sanctuarySlice = createSlice({
       state.theme = action.payload;
       localStorage.setItem('eso_sanctuary_theme', action.payload);
       document.documentElement.setAttribute('data-sanctuary-theme', action.payload);
-    },
-    toggleAudioDock: (state) => {
-      state.isAudioDockOpen = !state.isAudioDockOpen;
-    },
-    setAudioDockOpen: (state, action) => {
-      state.isAudioDockOpen = action.payload;
-    },
-    setSoundscapeTrack: (state, action) => {
-      state.currentTrack = action.payload;
-      if (state.isPlaying) {
-        soundscape.play(action.payload);
-      }
-    },
-    setSoundscapePlaying: (state, action) => {
-      state.isPlaying = action.payload;
-      if (action.payload) {
-        soundscape.play(state.currentTrack);
-      } else {
-        soundscape.stop();
-      }
-    },
-    toggleSoundscape: (state) => {
-      state.isPlaying = !state.isPlaying;
-      if (state.isPlaying) {
-        soundscape.play(state.currentTrack);
-      } else {
-        soundscape.stop();
-      }
-    },
-    setSoundscapeVolume: (state, action) => {
-      state.volume = action.payload;
-      soundscape.setVolume(action.payload);
-      localStorage.setItem('eso_soundscape_volume', String(action.payload));
     },
     toggleBookmark: (state, action) => {
       const post = action.payload;
@@ -152,12 +114,6 @@ export const {
   upgradeToPatron,
   cancelPatron,
   setTheme,
-  toggleAudioDock,
-  setAudioDockOpen,
-  setSoundscapeTrack,
-  setSoundscapePlaying,
-  toggleSoundscape,
-  setSoundscapeVolume,
   toggleBookmark,
   saveDraft,
   deleteDraft,

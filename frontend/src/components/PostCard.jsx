@@ -37,7 +37,7 @@ const PostCard = memo(({ post, onPostClick, onReaction }) => {
       onClick={() => onPostClick && onPostClick(post.id)}
       className="group relative rounded-xl p-4 sm:p-5 mb-4 transition-all duration-200 cursor-pointer overflow-hidden font-mono"
       style={{
-        background: 'transparent',
+        background: 'rgba(13, 13, 19, 0.28)',
         backdropFilter: 'blur(16px)',
         WebkitBackdropFilter: 'blur(16px)',
         border: '1px solid rgba(255, 255, 255, 0.035)',

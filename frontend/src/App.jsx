@@ -44,7 +44,6 @@ const NotFound = lazy(() => import('./pages/NotFound'));
 const SanctuaryPostStudio = lazy(() => import('./pages/SanctuaryPostStudio'));
 const SanctuaryVault = lazy(() => import('./pages/SanctuaryVault'));
 
-import SanctuaryAudioDock from './components/SanctuaryAudioDock';
 import SanctuaryPassModal from './components/SanctuaryPassModal';
 
 // Loading fallback component
@@ -296,8 +295,7 @@ function App() {
             />
           )}
 
-          {/* Ambient Generative Soundscape Dock & Commercial Sanctuary Pass */}
-          <SanctuaryAudioDock />
+          {/* Commercial Sanctuary Pass */}
           <SanctuaryPassModal />
         </StatsProvider>
       </ToastProvider>

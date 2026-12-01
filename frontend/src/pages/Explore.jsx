@@ -317,8 +317,8 @@ function Explore() {
               <div className="mb-6">
                 <EsoLogo className="h-8 w-auto" />
               </div>
-              <p className="text-xs leading-relaxed" style={{ color: 'rgba(255, 255, 255, 0.5)' }}>
-                A digital sanctuary for introverts and deep thinkers
+              <p className="text-xs leading-relaxed" style={{ color: 'rgba(255, 255, 255, 0.65)' }}>
+                Home for unique minds and deep thinkers
               </p>
             </div>
             

@@ -119,7 +119,7 @@ function Community() {
                   transition={{ duration: 0.5, delay: index * 0.1 }}
                   className="group relative overflow-hidden p-6 transition-all duration-300 hover:-translate-y-1"
                   style={{
-                    background: 'rgba(255,255,255,0.025)',
+                    background: 'rgba(14,14,20,0.35)',
                     border: '1px solid rgba(255,255,255,0.08)',
                     borderRadius: '6px',
                   }}

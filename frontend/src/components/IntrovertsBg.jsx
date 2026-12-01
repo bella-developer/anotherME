@@ -1,3 +1,5 @@
+import { useLocation } from 'react-router-dom';
+
 /**
  * IntrovertsBg — rich cosmic deep-space starfield.
  * Realistic night sky with visible glowing stars, subtle nebulae dust,
@@ -39,6 +41,9 @@ function makeStars(count, seed) {
 const STARS = makeStars(340, 0xdeadbeef);
 
 export default function IntrovertsBg() {
+  const { pathname } = useLocation();
+  const isHeroOrHome = pathname === '/' || pathname === '/home';
+
   return (
     <>
       <style>{`
@@ -130,6 +135,17 @@ export default function IntrovertsBg() {
             }}
           />
         ))}
+
+        {/* Reduce background transparency by ~20% on all pages except Landing (/) and Home (/home) */}
+        {!isHeroOrHome && (
+          <div
+            style={{
+              position: 'absolute',
+              inset: 0,
+              backgroundColor: 'rgba(5, 5, 10, 0.25)',
+            }}
+          />
+        )}
       </div>
     </>
   );

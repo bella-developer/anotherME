@@ -123,7 +123,7 @@ function Home() {
                   {/* Layer 1: Outer bronze architectural sill */}
                   <span className="eso-room__frame-outer" aria-hidden="true" />
 
-                  {/* Layer 2: Recessed inner bronze bezel & room scene */}
+                  {/* Layer 2: Room scene with centered title overlay */}
                   <span className="eso-room__scene">
                     <img
                       src={room.gif}
@@ -135,13 +135,13 @@ function Home() {
                       aria-hidden="true"
                     />
                     <span className="eso-room__scene-shade" aria-hidden="true" />
+                    <span className="eso-room__overlay-label">
+                      <h2>{room.name}</h2>
+                    </span>
                   </span>
                 </button>
 
                 <div className="eso-room__copy">
-                  <div className="eso-room__name-row">
-                    <h2>{room.name}</h2>
-                  </div>
                   <button
                     type="button"
                     className="eso-enter"
@@ -374,42 +374,51 @@ function Home() {
           .eso-room__copy {
             position: relative;
             text-align: center;
-            padding: clamp(1.25rem, 2.1vw, 2rem) .35rem 0;
+            padding: clamp(.75rem, 1.4vw, 1.15rem) .35rem 0;
           }
 
-          .eso-room__name-row {
+          .eso-room__overlay-label {
+            position: absolute;
+            inset: 0;
+            z-index: 3;
             display: flex;
             align-items: center;
             justify-content: center;
-            gap: clamp(.45rem, 1vw, 1rem);
+            padding: 0 1rem;
+            text-align: center;
+            pointer-events: none;
           }
 
-          .eso-room__name-row h2 {
+          .eso-room__overlay-label h2 {
             margin: 0;
             color: #f6f2ed;
             font-family: var(--font-display, Georgia, 'Times New Roman', serif);
-            font-size: clamp(.78rem, 1.15vw, 1.08rem);
-            font-weight: 300;
+            font-size: clamp(.9rem, 1.35vw, 1.25rem);
+            font-weight: 400;
             letter-spacing: .24em;
-            line-height: 1.5;
+            line-height: 1.4;
             white-space: nowrap;
-            transition: color .4s ease, text-shadow .4s ease;
+            text-shadow: 0 2px 18px rgba(0, 0, 0, .95), 0 0 28px rgba(0, 0, 0, .85);
+            transition: color .4s ease, text-shadow .4s ease, transform .45s ease;
           }
 
-          .eso-room.is-hovered .eso-room__name-row h2 {
+          .eso-room.is-hovered .eso-room__overlay-label h2,
+          .eso-room__portal:hover .eso-room__overlay-label h2,
+          .eso-room__portal:focus-visible .eso-room__overlay-label h2 {
             color: var(--room-glow);
-            text-shadow: 0 0 14px rgba(var(--room-rgb), .13);
+            text-shadow: 0 2px 18px rgba(0, 0, 0, .95), 0 0 18px rgba(var(--room-rgb), .35);
+            transform: scale(1.03);
           }
 
           .eso-enter {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            margin-top: 1rem;
+            margin-top: 0;
             padding: .45rem .75rem;
             border: 0;
             border-bottom: 1px solid transparent;
-            color: rgba(255,255,255,.58);
+            color: rgba(255,255,255,.62);
             background: transparent;
             font: 600 .61rem/1.4 var(--font-body, ui-sans-serif, sans-serif);
             letter-spacing: .28em;
@@ -453,7 +462,7 @@ function Home() {
             .eso-home { padding-top: 1.75rem; }
             .eso-hero { margin-bottom: 1.8rem; }
             .eso-rooms { gap: 1.1rem; }
-            .eso-room__name-row h2 { letter-spacing: .16em; }
+            .eso-room__overlay-label h2 { letter-spacing: .18em; }
           }
 
           @media (max-width: 640px) {
@@ -473,9 +482,9 @@ function Home() {
               gap: 2.4rem;
             }
             .eso-room__portal { aspect-ratio: 1.5 / 1; }
-            .eso-room__copy { padding-top: 1.15rem; }
-            .eso-room__name-row h2 { font-size: 1.08rem; letter-spacing: .22em; }
-            .eso-enter { margin-top: .65rem; }
+            .eso-room__copy { padding-top: .8rem; }
+            .eso-room__overlay-label h2 { font-size: 1.08rem; letter-spacing: .22em; }
+            .eso-enter { margin-top: 0; }
             .eso-footer { margin-top: 2.8rem; }
             .eso-footer p { font-size: .55rem; letter-spacing: .12em; }
           }
