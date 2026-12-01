@@ -32,6 +32,11 @@ passport.use(
         let user = await User.findOne({ googleId: profile.id });
 
         if (user) {
+          // Backfill Google profile displayName when missing or updated
+          if (profile.displayName && !user.fullName) {
+            user.fullName = profile.displayName;
+            await user.save();
+          }
           // User exists with Google ID, allow login
           return done(null, user);
         }

@@ -271,16 +271,20 @@ function CinematicVideo({active,navigate,compact=false,onVideoEnd}) {
   
   return <section className="relative min-w-0">
     <div
-      className="relative overflow-hidden rounded-lg border border-[#DB762E]/25 bg-[#090909]"
+      className="relative overflow-hidden rounded-xl border border-white/[0.10] bg-[#08080c]"
       style={{
-        boxShadow: '0 30px 85px rgba(0, 0, 0, 0.72), 0 0 38px rgba(219, 118, 46, 0.1)',
+        boxShadow: '0 32px 90px rgba(0, 0, 0, 0.8), 0 0 42px rgba(219, 118, 46, 0.10), inset 0 1px 0 rgba(255, 255, 255, 0.06)',
       }}
     >
       <div className={`relative w-full overflow-hidden ${compact?'aspect-[1.7/1]':'aspect-[1.62/1]'}`}>
         <ArchiveVideo key={active.id} frame={active} priority className="absolute inset-0 h-full w-full object-cover brightness-[.86] contrast-[1.06] saturate-[.92]"/>
-        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.22),transparent_42%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.28),transparent_38%,rgba(0,0,0,.14))]"/>
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_32%,rgba(0,0,0,.45)_100%)]"/>
+        <div className="pointer-events-none absolute inset-0 bg-[linear-gradient(90deg,rgba(0,0,0,.22),transparent_42%,rgba(0,0,0,.18)),linear-gradient(0deg,rgba(0,0,0,.32),transparent_38%,rgba(0,0,0,.14))]"/>
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_32%,rgba(0,0,0,.48)_100%)]"/>
         <div className="pointer-events-none absolute inset-0" style={{ boxShadow: 'inset 0 0 0 1px rgba(255, 255, 255, 0.06), inset 0 0 40px rgba(219, 118, 46, 0.08)' }}/>
+        <div className="pointer-events-none absolute bottom-3 left-3.5 right-3.5 z-20 flex items-center justify-between font-mono text-[9px] uppercase tracking-[0.22em] text-white/45">
+          <span>{active.number} / 07</span>
+          <span className="truncate max-w-[60%] text-right">{active.shortTitle}</span>
+        </div>
         <div className={`pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center ${compact ? 'px-4' : 'px-6 sm:px-10'}`}>
           <div 
             className="select-none font-mono tracking-[0.06em]"

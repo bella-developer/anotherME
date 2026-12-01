@@ -123,7 +123,7 @@ function Home() {
                   {/* Layer 1: Outer bronze architectural sill */}
                   <span className="eso-room__frame-outer" aria-hidden="true" />
 
-                  {/* Layer 2: Room scene with centered title overlay */}
+                  {/* Layer 2: Room scene with lower-third colored title & enter overlay */}
                   <span className="eso-room__scene">
                     <img
                       src={room.gif}
@@ -137,21 +137,10 @@ function Home() {
                     <span className="eso-room__scene-shade" aria-hidden="true" />
                     <span className="eso-room__overlay-label">
                       <h2>{room.name}</h2>
+                      <span className="eso-enter">enter room</span>
                     </span>
                   </span>
                 </button>
-
-                <div className="eso-room__copy">
-                  <button
-                    type="button"
-                    className="eso-enter"
-                    onClick={() => navigate(room.path)}
-                    onMouseEnter={() => setHovered(room.id)}
-                    onMouseLeave={() => setHovered(null)}
-                  >
-                    <span>Enter room</span>
-                  </button>
-                </div>
               </motion.article>
             ))}
           </section>
@@ -382,9 +371,11 @@ function Home() {
             inset: 0;
             z-index: 3;
             display: flex;
+            flex-direction: column;
             align-items: center;
-            justify-content: center;
-            padding: 0 1.25rem;
+            justify-content: flex-end;
+            gap: clamp(.5rem, 1.1vw, .85rem);
+            padding: 0 1.25rem clamp(1.15rem, 2.5vw, 1.9rem);
             text-align: center;
             pointer-events: none;
           }
@@ -393,71 +384,68 @@ function Home() {
             content: '';
             position: absolute;
             inset: 0;
-            background: radial-gradient(
-              ellipse 76% 42% at 50% 50%,
-              rgba(4, 4, 8, 0.72) 0%,
-              rgba(4, 4, 8, 0.34) 55%,
-              transparent 100%
+            background: linear-gradient(
+              180deg,
+              transparent 30%,
+              rgba(4, 4, 8, 0.58) 65%,
+              rgba(3, 3, 6, 0.92) 100%
             );
             pointer-events: none;
-            transition: opacity .45s ease;
+            transition: opacity .4s ease;
           }
 
           .eso-room__overlay-label h2 {
             position: relative;
             z-index: 1;
             margin: 0;
-            padding-left: clamp(.28em, .38vw, .42em);
-            color: #faf6f0;
-            font-family: 'Playfair Display', Georgia, 'Times New Roman', serif;
-            font-size: clamp(.78rem, 1.15vw, 1.1rem);
-            font-weight: 400;
-            letter-spacing: clamp(.28em, .38vw, .42em);
-            word-spacing: .28em;
-            line-height: 1.4;
+            padding-left: clamp(.14em, .18vw, .2em);
+            color: var(--room-glow);
+            font-family: 'Space Mono', 'Geist Mono', monospace;
+            font-size: clamp(.95rem, 1.55vw, 1.48rem);
+            font-weight: 700;
+            letter-spacing: clamp(.14em, .18vw, .2em);
+            word-spacing: .16em;
+            line-height: 1.2;
             white-space: nowrap;
             text-shadow:
               0 2px 12px rgba(0, 0, 0, .98),
-              0 0 26px rgba(0, 0, 0, .92),
-              0 0 20px rgba(var(--room-rgb), .24);
-            transition: color .45s ease, text-shadow .45s ease, letter-spacing .45s ease, transform .45s ease;
+              0 0 22px rgba(var(--room-rgb), .52),
+              0 0 40px rgba(var(--room-rgb), .22);
+            transition: color .4s ease, text-shadow .4s ease, transform .4s ease;
           }
 
           .eso-room.is-hovered .eso-room__overlay-label h2,
           .eso-room__portal:hover .eso-room__overlay-label h2,
           .eso-room__portal:focus-visible .eso-room__overlay-label h2 {
-            color: #ffffff;
-            letter-spacing: clamp(.31em, .42vw, .46em);
+            color: var(--room-glow);
             text-shadow:
-              0 2px 16px rgba(0, 0, 0, .98),
-              0 0 22px rgba(var(--room-rgb), .78),
-              0 0 42px rgba(var(--room-rgb), .38);
-            transform: scale(1.03);
+              0 2px 14px rgba(0, 0, 0, .98),
+              0 0 26px rgba(var(--room-rgb), .85),
+              0 0 48px rgba(var(--room-rgb), .42);
+            transform: translateY(-2px) scale(1.03);
           }
 
           .eso-enter {
-            display: inline-flex;
-            align-items: center;
-            justify-content: center;
-            margin-top: 0;
-            padding: .45rem .85rem .45rem calc(.85rem + .36em);
-            border: 0;
-            color: rgba(244, 240, 235, .64);
-            background: transparent;
-            font: 500 .62rem/1.4 var(--font-body, ui-sans-serif, sans-serif);
-            letter-spacing: .36em;
-            text-transform: uppercase;
-            cursor: pointer;
+            position: relative;
+            z-index: 1;
+            display: inline-block;
+            padding-left: .24em;
+            color: rgba(244, 240, 235, .82);
+            font: 500 clamp(.64rem, .8vw, .76rem)/1.3 var(--font-body, ui-sans-serif, sans-serif);
+            letter-spacing: .24em;
+            text-transform: lowercase;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, .95);
             transition: color .35s ease, text-shadow .35s ease, transform .35s ease;
           }
 
-          .eso-enter:hover,
-          .eso-enter:focus-visible,
+          .eso-room__portal:hover .eso-enter,
+          .eso-room__portal:focus-visible .eso-enter,
           .eso-room.is-hovered .eso-enter {
-            color: var(--room-glow);
-            text-shadow: 0 0 16px rgba(var(--room-rgb), .55);
+            color: #ffffff;
+            text-shadow:
+              0 2px 10px rgba(0, 0, 0, .95),
+              0 0 14px rgba(var(--room-rgb), .6);
             transform: translateY(-1px);
-            outline: none;
           }
 
           .eso-footer {

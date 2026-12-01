@@ -5,6 +5,8 @@ import {
   sanitizePost,
   sanitizeCircle,
   sanitizeComment,
+  sanitizeCircleComment,
+  extractThreeLetterName,
   sanitizeArray,
   createPaginatedResponse,
   createSuccessResponse,
@@ -287,6 +289,34 @@ describe('Response Sanitization Utilities', () => {
     it('should handle null comment', () => {
       const sanitized = sanitizeComment(null);
       assert.strictEqual(sanitized, null);
+    });
+  });
+
+  describe('extractThreeLetterName & sanitizeCircleComment', () => {
+    it('should extract 3 letters from Google OAuth fullName instead of username', () => {
+      assert.strictEqual(extractThreeLetterName('Leul Tsegaye', 'google_leultseega911'), 'LEU');
+      assert.strictEqual(extractThreeLetterName('Lidia Bekele', 'lidu'), 'LID');
+    });
+
+    it('should strip legacy google_ prefix when fullName is missing', () => {
+      assert.strictEqual(extractThreeLetterName(null, 'google_leultseega911'), 'LEU');
+      assert.strictEqual(extractThreeLetterName('', 'belewa'), 'BEL');
+    });
+
+    it('should attach 3-letter displayName without leaking fullName PII in sanitizeCircleComment', () => {
+      const sanitized = sanitizeCircleComment({
+        _id: '507f1f77bcf86cd799439014',
+        contentSanitized: 'Minimal thought',
+        depth: 0,
+        isDeleted: false,
+        createdAt: new Date(),
+        authorId: {
+          username: 'google_leultseega911',
+          fullName: 'Leul Tsegaye',
+        },
+      });
+      assert.strictEqual(sanitized.author.displayName, 'LEU');
+      assert.strictEqual(sanitized.author.fullName, undefined);
     });
   });
 

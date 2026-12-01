@@ -1,11 +1,8 @@
 import { useState, useEffect } from 'react';
-import { Link } from 'react-router-dom';
-import { useDispatch, useSelector } from 'react-redux';
-import { Sparkles, PenTool, Bookmark } from 'lucide-react';
+import { Link, useLocation } from 'react-router-dom';
 import useAuth from '../hooks/useAuth';
 import NotificationBell from './NotificationBell';
 import EsoLogo from './EsoLogo';
-import { openMembershipModal } from '../features/sanctuarySlice';
 
 /**
  * Navbar Component
@@ -14,17 +11,20 @@ import { openMembershipModal } from '../features/sanctuarySlice';
  */
 function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const dispatch = useDispatch();
+  const location = useLocation();
   const { user, isAuthenticated } = useAuth();
-  const { isPatron } = useSelector((state) => state.sanctuary || {});
 
   // Don't show navbar on landing/auth pages
-  const location = window.location.pathname;
-  const isAuthPage = location === '/landing' || location === '/register' || location === '/login';
-  
-  if (isAuthPage) {
-    return null;
-  }
+  const pathname = location.pathname;
+  const isAuthPage = pathname === '/landing' || pathname === '/register' || pathname === '/login';
+
+  const isActive = (path) => pathname === path || (path === '/circles' && pathname.startsWith('/circles/'));
+  const navLinkClass = (path) =>
+    `relative px-2.5 py-1.5 text-[11px] tracking-[0.2em] uppercase transition-all duration-200 rounded-md focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 ${
+      isActive(path)
+        ? 'text-[#FAF6F0] font-semibold'
+        : 'text-white/55 hover:text-[#FAF6F0] font-medium'
+    }`;
 
   const toggleMobileMenu = () => {
     setIsMobileMenuOpen(!isMobileMenuOpen);
@@ -55,109 +55,100 @@ function Navbar() {
     return () => document.removeEventListener('keydown', handleEscape);
   }, [isMobileMenuOpen]);
 
+  if (isAuthPage) {
+    return null;
+  }
+
   return (
     <nav 
       className="fixed top-0 left-0 right-0 z-50 h-14 font-mono"
       style={{ 
-        background: 'rgba(9, 9, 13, 0.95)', 
-        backdropFilter: 'blur(20px)',
-        WebkitBackdropFilter: 'blur(20px)',
-        borderBottom: 'none',
+        background: 'rgba(7, 7, 11, 0.88)', 
+        backdropFilter: 'blur(22px)',
+        WebkitBackdropFilter: 'blur(22px)',
+        borderBottom: '1px solid rgba(255, 255, 255, 0.06)',
+        boxShadow: '0 8px 30px rgba(0, 0, 0, 0.45)',
       }}
       role="navigation"
       aria-label="Main navigation"
     >
-      <div className="container mx-auto px-4 h-full">
+      <div className="container mx-auto px-4 sm:px-6 h-full">
         <div className="flex items-center justify-between h-full">
           {/* Logo */}
           <Link 
             to="/home" 
-            className="flex items-center focus:outline-none focus:ring-2 focus:ring-white/50 focus:ring-offset-2 focus:ring-offset-black rounded py-1"
+            className="flex items-center focus:outline-none focus-visible:ring-2 focus-visible:ring-white/40 rounded py-1 transition-opacity hover:opacity-90"
             aria-label="ESO home"
           >
-            <EsoLogo className="h-9 sm:h-10 w-auto object-contain" />
+            <EsoLogo className="h-8 sm:h-9 w-auto object-contain" />
           </Link>
 
           {/* Desktop Navigation Links */}
-          <div className="hidden md:flex items-center space-x-6 lg:space-x-8" role="menubar">
-            <Link
-              to="/home"
-              className="text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1 tracking-wider uppercase text-white/85 hover:text-white font-medium"
-              role="menuitem"
-            >
+          <div className="hidden md:flex items-center gap-6 lg:gap-8" role="menubar">
+            <Link to="/home" className={navLinkClass('/home')} role="menuitem">
               Home
+              {isActive('/home') && (
+                <span className="absolute left-2.5 right-2.5 -bottom-[11px] h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-[#E7DED5] to-transparent" />
+              )}
             </Link>
-            <Link
-              to="/circles"
-              data-tour="circles"
-              className="text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1 tracking-wider uppercase text-white/85 hover:text-white font-medium"
-              role="menuitem"
-            >
+            <Link to="/circles" data-tour="circles" className={navLinkClass('/circles')} role="menuitem">
               Circles
+              {isActive('/circles') && (
+                <span className="absolute left-2.5 right-2.5 -bottom-[11px] h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-[#DB762E] to-transparent" />
+              )}
             </Link>
             {isAuthenticated && (
-              <>
-                <Link
-                  to="/create"
-                  data-tour="create"
-                  className="text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1 tracking-wider uppercase text-white/85 hover:text-white font-medium"
-                  role="menuitem"
-                  title="Create Post"
-                >
-                  Create
-                </Link>
-              </>
+              <Link to="/create" data-tour="create" className={navLinkClass('/create')} role="menuitem" title="Create Post">
+                Create
+                {isActive('/create') && (
+                  <span className="absolute left-2.5 right-2.5 -bottom-[11px] h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-[#E7DED5] to-transparent" />
+                )}
+              </Link>
             )}
-            <Link
-              to="/support"
-              className="text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1 tracking-wider uppercase text-white/85 hover:text-white font-medium"
-              role="menuitem"
-            >
+            <Link to="/support" className={navLinkClass('/support')} role="menuitem">
               Support
+              {isActive('/support') && (
+                <span className="absolute left-2.5 right-2.5 -bottom-[11px] h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-[#E7DED5] to-transparent" />
+              )}
             </Link>
           </div>
 
           {/* User Info / Auth */}
-          <div className="hidden md:flex items-center space-x-3 lg:space-x-4">
+          <div className="hidden md:flex items-center gap-3 lg:gap-4">
             {user?.role === 'admin' && (
-              <Link
-                to="/admin"
-                className="text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1 tracking-wider uppercase text-white/85 hover:text-white font-medium"
-                role="menuitem"
-                title="Admin Dashboard"
-              >
+              <Link to="/admin" className={navLinkClass('/admin')} role="menuitem" title="Admin Dashboard">
                 Admin
               </Link>
             )}
-            <Link
-              to="/about"
-              className="text-sm transition-colors duration-200 focus:outline-none focus:ring-2 focus:ring-white/50 rounded px-2 py-1 tracking-wider uppercase text-white/85 hover:text-white font-medium"
-              role="menuitem"
-            >
+            <Link to="/about" className={navLinkClass('/about')} role="menuitem">
               About Us
+              {isActive('/about') && (
+                <span className="absolute left-2.5 right-2.5 -bottom-[11px] h-[1.5px] rounded-full bg-gradient-to-r from-transparent via-[#E7DED5] to-transparent" />
+              )}
             </Link>
+            <span className="h-4 w-px bg-white/[0.08]" aria-hidden="true" />
             {isAuthenticated && <NotificationBell />}
             {isAuthenticated ? (
               <Link
                 to="/profile"
                 data-tour="profile"
-                className="relative w-9 h-9 rounded-full bg-black flex items-center justify-center hover:opacity-80 transition-opacity"
+                className="relative w-8 h-8 rounded-full bg-[#0d0d14] flex items-center justify-center transition-all hover:scale-105"
+                style={{
+                  border: isActive('/profile') ? '1px solid rgba(219, 118, 46, 0.7)' : '1px solid rgba(255, 255, 255, 0.14)',
+                  boxShadow: isActive('/profile') ? '0 0 14px rgba(219, 118, 46, 0.3)' : '0 2px 10px rgba(0, 0, 0, 0.45)',
+                }}
                 aria-label={`Profile: ${user?.username || 'User'}`}
               >
-                {/* Concentric circles */}
-                <div className="absolute inset-0 rounded-full border border-gray-700/40"></div>
-                <div className="absolute inset-[-4px] rounded-full border border-gray-700/25"></div>
-                
-                <span className="text-[#D97757] text-sm font-bold relative z-10">
+                <span className="text-[#DB762E] text-xs font-bold relative z-10">
                   {(user?.username || 'U').charAt(0).toUpperCase()}
                 </span>
               </Link>
             ) : (
               <Link
                 to="/register"
-                className="w-9 h-9 rounded-full bg-gray-700 flex items-center justify-center hover:bg-gray-600 transition-colors"
+                className="px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.18em] uppercase border border-white/15 bg-white/[0.05] text-[#E7DED5] hover:border-white/30 hover:bg-white/[0.1] transition-all"
               >
-                <span className="text-white text-sm">?</span>
+                Join
               </Link>
             )}
           </div>

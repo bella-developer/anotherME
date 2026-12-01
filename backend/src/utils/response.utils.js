@@ -291,6 +291,38 @@ export function sanitizeComment(comment, options = {}) {
 }
 
 /**
+ * Extract a concise 3-letter handle from the user's Google OAuth profile name
+ * (falling back to username with any legacy "google_" prefix stripped).
+ * Keeps full names private while avoiding raw OAuth handle noise.
+ *
+ * @param {string|null|undefined} fullName - OAuth display name
+ * @param {string|null|undefined} username - Account username
+ * @returns {string} 3-letter uppercase handle (or best-effort fallback)
+ */
+export function extractThreeLetterName(fullName, username) {
+  const cleanedFullName = typeof fullName === 'string' ? fullName.trim() : '';
+  const cleanedUsername = typeof username === 'string'
+    ? username.trim().replace(/^google_+/i, '')
+    : '';
+
+  const source = cleanedFullName || cleanedUsername;
+  if (!source) return 'USR';
+
+  // Prefer alphabetic letters from the user's name first
+  const lettersOnly = source.replace(/[^a-zA-Z]/g, '');
+  if (lettersOnly.length >= 3) {
+    return lettersOnly.slice(0, 3).toUpperCase();
+  }
+
+  const alphaNum = source.replace(/[^a-zA-Z0-9]/g, '');
+  if (alphaNum.length > 0) {
+    return alphaNum.slice(0, 3).toUpperCase();
+  }
+
+  return source.slice(0, 3).toUpperCase();
+}
+
+/**
  * Sanitize comment data for circle comments (uses real MongoDB IDs for replies)
  * Circle comments need real IDs so replies can reference parent comments
  * @param {Object} comment - Comment document or plain object
@@ -336,6 +368,7 @@ export function sanitizeCircleComment(comment, options = {}) {
     // Manually attached author data (from manual population)
     sanitized.author = {
       username: commentData.author.username,
+      displayName: commentData.author.displayName || extractThreeLetterName(commentData.author.fullName, commentData.author.username),
     };
     
     if (commentData.author.levelBadge) {
@@ -345,6 +378,7 @@ export function sanitizeCircleComment(comment, options = {}) {
     // Populated authorId (from mongoose populate)
     sanitized.author = {
       username: commentData.authorId.username,
+      displayName: extractThreeLetterName(commentData.authorId.fullName, commentData.authorId.username),
     };
     
     // Include level badge info if stats are available
@@ -357,6 +391,7 @@ export function sanitizeCircleComment(comment, options = {}) {
   } else if (typeof commentData.authorId === 'object' && commentData.authorId?.username) {
     sanitized.author = {
       username: commentData.authorId.username,
+      displayName: extractThreeLetterName(commentData.authorId.fullName, commentData.authorId.username),
     };
     
     // Include level badge info if stats are available

@@ -4,6 +4,7 @@ import { useSelector } from 'react-redux';
 import { FaStar } from 'react-icons/fa';
 import { 
   ArrowLeft,
+  ChevronDown,
   Compass,
   Frown,
   HeartCrack,
@@ -59,8 +60,20 @@ function CircleDetail() {
   const [commentContent, setCommentContent] = useState('');
   const [commentImage, setCommentImage] = useState(null);
   const [showEmojiBar, setShowEmojiBar] = useState(false);
+  const [topicsDropdownOpen, setTopicsDropdownOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [cursor, setCursor] = useState(null);
+  const topicsDropdownRef = useRef(null);
+
+  useEffect(() => {
+    const handleOutside = (e) => {
+      if (topicsDropdownRef.current && !topicsDropdownRef.current.contains(e.target)) {
+        setTopicsDropdownOpen(false);
+      }
+    };
+    document.addEventListener('mousedown', handleOutside);
+    return () => document.removeEventListener('mousedown', handleOutside);
+  }, []);
 
   // Dynamic title based on circle name
   usePageTitle(circle ? circle.name : 'Circle');
@@ -275,8 +288,8 @@ function CircleDetail() {
         <div className="relative z-10 max-w-2xl mx-auto px-4 pb-36 pt-3">
 
           {/* Minimal Message-Room Header */}
-          <div className="mb-7 font-mono">
-            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
+          <div className="mb-5 font-mono">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-white/[0.06]">
               <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
@@ -344,78 +357,88 @@ function CircleDetail() {
                 </button>
               </div>
             </div>
-
-            {circle.description && (
-              <p className="text-xs text-[#928B91] leading-relaxed mt-3 max-w-xl font-sans">
-                {circle.description}
-              </p>
-            )}
           </div>
 
-          {/* Topic selector */}
-          {topicPosts.length > 0 && (
-            <div className="mb-7 font-mono">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
-                <p className="text-[9px] tracking-[0.25em] text-[#928B91] uppercase font-bold">Circle Topics</p>
-              </div>
-              <div className={`grid gap-2.5 ${topicPosts.length === 1 ? 'grid-cols-1' : topicPosts.length === 2 ? 'grid-cols-2' : 'grid-cols-1 sm:grid-cols-3'}`}>
-                {topicPosts.map((topic) => {
-                  const active = activeTopicId === topic.id;
-                  return (
-                    <button
-                      key={topic.id}
-                      onClick={() => setActiveTopicId(topic.id)}
-                      className="text-left p-3.5 transition-all duration-300 rounded-xl relative group overflow-hidden cursor-pointer"
+          {/* Tiny Topics Dropdown + Compact Flat Active Topic */}
+          {(topicPosts.length > 0 || activeTopicPost) && (
+            <div className="mb-6 font-mono">
+              {topicPosts.length > 0 && (
+                <div className="relative inline-block mb-2.5" ref={topicsDropdownRef}>
+                  <button
+                    type="button"
+                    onClick={() => setTopicsDropdownOpen((prev) => !prev)}
+                    aria-expanded={topicsDropdownOpen}
+                    className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-[10px] tracking-[0.16em] uppercase border border-white/10 bg-[#0e0e16]/90 text-[#E7DED5] hover:border-white/25 transition-colors cursor-pointer"
+                  >
+                    <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
+                    <span>
+                      Topics ({topicPosts.findIndex((t) => t.id === activeTopicId) + 1 || 1}/{topicPosts.length})
+                    </span>
+                    <ChevronDown
+                      size={12}
+                      className={`text-[#928B91] transition-transform duration-200 ${topicsDropdownOpen ? 'rotate-180' : ''}`}
+                    />
+                  </button>
+
+                  {topicsDropdownOpen && (
+                    <div
+                      className="absolute left-0 mt-1.5 w-72 sm:w-80 rounded-xl border border-white/10 py-1.5 z-40"
                       style={{
-                        backgroundColor: active ? 'rgba(16, 16, 24, 0.92)' : 'rgba(12, 12, 18, 0.80)',
-                        backdropFilter: 'blur(12px)',
-                        WebkitBackdropFilter: 'blur(12px)',
-                        border: active ? `1px solid ${accent}80` : '1px solid rgba(255, 255, 255, 0.08)',
-                        boxShadow: active ? `0 4px 18px rgba(0,0,0,0.45), 0 0 16px ${accent}20` : 'none',
+                        backgroundColor: 'rgba(13, 13, 21, 0.96)',
+                        backdropFilter: 'blur(18px)',
+                        WebkitBackdropFilter: 'blur(18px)',
+                        boxShadow: '0 14px 36px rgba(0, 0, 0, 0.78)',
                       }}
                     >
-                      {active && (
-                        <div 
-                          className="absolute top-0 left-0 right-0 h-[2px]" 
-                          style={{ backgroundColor: accent, boxShadow: `0 0 8px ${accent}` }} 
-                        />
-                      )}
-                      <div className="flex items-center justify-between gap-2 mb-2">
-                        <span 
-                          className="text-[8px] tracking-[0.2em] uppercase px-1.5 py-0.5 font-bold rounded"
-                          style={{ 
-                            color: active ? '#ffffff' : accent, 
-                            backgroundColor: active ? accent : `${accent}18`,
-                          }}
-                        >
-                          Topic
-                        </span>
-                        <span className="text-[9px] text-[#B8B1B7] tabular-nums font-medium">
-                          {topic.commentCount || 0} {(topic.commentCount === 1) ? 'thought' : 'thoughts'}
-                        </span>
-                      </div>
-                      <p 
-                        className="text-xs font-sans leading-relaxed line-clamp-2 transition-colors"
-                        style={{ color: active ? '#F5EFE9' : '#BEB7BD' }}
-                      >
-                        {firstSentence(topic.content)}
-                      </p>
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-          )}
+                      {topicPosts.map((topic, idx) => {
+                        const active = activeTopicId === topic.id;
+                        return (
+                          <button
+                            key={topic.id}
+                            type="button"
+                            onClick={() => {
+                              setActiveTopicId(topic.id);
+                              setTopicsDropdownOpen(false);
+                            }}
+                            className="w-full text-left px-3.5 py-2 transition-colors flex items-start justify-between gap-2.5 hover:bg-white/[0.05] cursor-pointer"
+                            style={{
+                              backgroundColor: active ? `${accent}14` : 'transparent',
+                            }}
+                          >
+                            <div className="min-w-0 flex-1">
+                              <div className="flex items-center gap-2 mb-0.5">
+                                <span
+                                  className="text-[8px] font-bold uppercase tracking-[0.18em]"
+                                  style={{ color: active ? accent : '#928B91' }}
+                                >
+                                  Topic {String(idx + 1).padStart(2, '0')}
+                                </span>
+                                <span className="text-[9px] text-[#928B91] tabular-nums">
+                                  · {topic.commentCount || 0} {(topic.commentCount === 1) ? 'reply' : 'replies'}
+                                </span>
+                              </div>
+                              <p
+                                className="text-xs font-sans truncate"
+                                style={{ color: active ? '#F5EFE9' : '#B8B1B7' }}
+                              >
+                                {topic.title || firstSentence(topic.content)}
+                              </p>
+                            </div>
+                            {active && (
+                              <span
+                                className="w-1.5 h-1.5 rounded-full mt-1.5 flex-shrink-0"
+                                style={{ backgroundColor: accent }}
+                              />
+                            )}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  )}
+                </div>
+              )}
 
-          {/* Active topic post */}
-          {activeTopicPost && (
-            <div className="mb-8 font-mono">
-              <div className="flex items-center gap-2 mb-3">
-                <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
-                <p className="text-[9px] tracking-[0.25em] text-[#928B91] uppercase font-bold">Active Topic</p>
-              </div>
-              <TopicPost post={activeTopicPost} />
+              {activeTopicPost && <TopicPost post={activeTopicPost} />}
             </div>
           )}
 
@@ -566,6 +589,24 @@ function getEngagementStars(count) {
   return { count: 0, color: '' };
 }
 
+// Extract a concise 3-letter handle from Google OAuth fullName (falling back to stripped username)
+function formatThreeLetterName(author) {
+  if (!author) return 'USR';
+  if (author.displayName && typeof author.displayName === 'string') {
+    return author.displayName.slice(0, 3).toUpperCase();
+  }
+  const fullName = typeof author.fullName === 'string' ? author.fullName.trim() : '';
+  const username = typeof author.username === 'string'
+    ? author.username.trim().replace(/^google_+/i, '')
+    : '';
+  const source = fullName || username;
+  if (!source) return 'USR';
+  const letters = source.replace(/[^a-zA-Z]/g, '');
+  if (letters.length >= 3) return letters.slice(0, 3).toUpperCase();
+  const alnum = source.replace(/[^a-zA-Z0-9]/g, '');
+  return (alnum || source).slice(0, 3).toUpperCase();
+}
+
 // Generate consistent color from username for user identification
 function getUserColor(username) {
   if (!username) return '#928B91';
@@ -681,6 +722,7 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
 
   const isReply = depth > 0;
   const alignRight = isOwnComment;
+  const shortAuthorName = formatThreeLetterName(comment.author);
 
   return (
     <div className={isReply ? 'mt-2.5' : ''}>
@@ -696,15 +738,15 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
             boxShadow: alignRight ? `0 0 12px ${accent}28` : `0 0 10px ${userColor}20`,
           }}
         >
-          {comment.author?.username ? comment.author.username.charAt(0).toUpperCase() : '?'}
+          {shortAuthorName.charAt(0)}
         </div>
 
         {/* Message Column */}
         <div className={`flex flex-col max-w-[82%] sm:max-w-[76%] ${alignRight ? 'items-end' : 'items-start'}`}>
           {/* Meta Header above Bubble */}
           <div className={`flex items-center gap-2 mb-1 px-1 flex-wrap ${alignRight ? 'flex-row-reverse' : 'flex-row'}`}>
-            <span className="text-[#E7DED5] text-xs font-medium tracking-wide font-mono">
-              {comment.author?.username || 'User'}
+            <span className="text-[#E7DED5] text-xs font-semibold tracking-[0.14em] font-mono">
+              {shortAuthorName}
             </span>
 
             {isTopicAuthor && (

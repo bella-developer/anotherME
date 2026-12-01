@@ -31,72 +31,55 @@ function TopicPost({ post }) {
     : '#B44A4A';
 
   return (
-    <article 
-      className="relative rounded-xl p-5 sm:p-6 mb-2 font-mono transition-all duration-300"
+    <article
+      className="relative rounded-lg px-4 py-3 mb-2 font-mono transition-colors duration-200"
       style={{
-        backgroundColor: 'rgba(15, 15, 22, 0.88)',
-        backdropFilter: 'blur(16px)',
-        WebkitBackdropFilter: 'blur(16px)',
+        backgroundColor: 'rgba(12, 12, 18, 0.84)',
+        backdropFilter: 'blur(12px)',
+        WebkitBackdropFilter: 'blur(12px)',
         border: '1px solid rgba(255, 255, 255, 0.08)',
-        borderLeft: `3px solid ${roomColor}`,
-        boxShadow: `0 4px 24px rgba(0, 0, 0, 0.55), 0 0 20px ${roomColor}15`,
+        borderLeft: `2px solid ${roomColor}`,
       }}
     >
-      {/* Header Bar */}
-      <div className="flex items-center justify-between gap-3 pb-3 mb-4 border-b border-white/[0.06]">
-        <div className="flex items-center gap-2">
-          <span 
-            className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded text-[9px] font-bold uppercase tracking-wider text-white"
-            style={{
-              backgroundColor: roomColor,
-              boxShadow: `0 0 10px ${roomColor}40`,
-            }}
-          >
-            <span className="w-1.5 h-1.5 rounded-full bg-white animate-pulse" />
-            <span>TOPIC</span>
+      {/* Compact Single-Line Header */}
+      <div className="flex items-center justify-between gap-2 pb-2 mb-2.5 border-b border-white/[0.06]">
+        <div className="flex items-center gap-2 text-[9px] uppercase tracking-[0.18em]">
+          <span className="font-bold" style={{ color: roomColor }}>
+            Topic
           </span>
-          <span className="text-[10px] uppercase tracking-wider font-semibold" style={{ color: roomColor }}>
-            From {getRoomLabel()}
+          <span className="text-white/20">·</span>
+          <span className="text-[#928B91] font-medium">
+            {getRoomLabel()}
           </span>
         </div>
 
-        <span className="text-[10px] text-[#928B91] tracking-wide">
+        <span className="text-[10px] text-[#928B91] tabular-nums">
           {formatTimeAgo(post.createdAt)}
         </span>
       </div>
 
       {/* Content */}
-      <div className="mb-4">
+      <div>
         {post.title && (
-          <div className="mb-3">
-            <h2 className="text-base sm:text-lg font-bold text-[#E7DED5] leading-snug tracking-tight">
-              {post.title}
-            </h2>
-          </div>
+          <h2 className="text-sm sm:text-[15px] font-semibold text-[#F5EFE9] leading-snug tracking-tight mb-1.5">
+            {post.title}
+          </h2>
         )}
-        <div 
-          className="text-sm leading-relaxed text-[#F2ECE5] space-y-2 font-sans"
+        <div
+          className="text-xs sm:text-[13px] leading-relaxed text-[#E7DED5] space-y-1.5 font-sans [&_p]:m-0"
           dangerouslySetInnerHTML={{ __html: post.content }}
         />
-        
-        {/* Image Display */}
+
+        {/* Compact Image Display */}
         {post.image?.url && (
-          <div className="mt-4">
-            <div
-              className="relative overflow-hidden rounded-lg p-2"
-              style={{
-                background: 'rgba(0, 0, 0, 0.35)',
-                border: '1px solid rgba(255, 255, 255, 0.08)',
-                boxShadow: 'inset 0 0 20px rgba(0, 0, 0, 0.5)',
-              }}
-            >
+          <div className="mt-3">
+            <div className="relative overflow-hidden rounded-md border border-white/[0.08] bg-black/35 max-w-md">
               <img
                 src={post.image.url}
                 alt="Post attachment"
-                className="w-full h-auto rounded"
+                className="w-full h-auto block"
                 style={{
-                  display: 'block',
-                  maxHeight: '480px',
+                  maxHeight: '240px',
                   objectFit: 'contain',
                 }}
               />

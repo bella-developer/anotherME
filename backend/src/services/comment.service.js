@@ -2,6 +2,7 @@ import Comment from '../models/Comment.model.js';
 import Post from '../models/Post.model.js';
 import { sanitizeCommentContent } from '../utils/sanitization.utils.js';
 import { decodeOpaqueId } from '../utils/id.utils.js';
+import { extractThreeLetterName } from '../utils/response.utils.js';
 import mongoose from 'mongoose';
 
 /**
@@ -72,13 +73,15 @@ export async function createComment(postId, { content }, authorId) {
   await comment.save();
 
   // Populate author data before returning
-  await comment.populate('authorId', 'username stats');
+  await comment.populate('authorId', 'username fullName stats');
   
   // Format author data for response
   const formattedComment = comment.toObject();
   formattedComment.author = {
-    username: comment.authorId?.username || 'User'
+    username: comment.authorId?.username || 'User',
+    displayName: extractThreeLetterName(comment.authorId?.fullName, comment.authorId?.username),
   };
+  formattedComment.isOwnComment = true;
   delete formattedComment.authorId;
 
   // Increment post comment count (async, don't wait)
@@ -233,13 +236,15 @@ export async function createReply(commentId, { content, image = null }, authorId
   await reply.save();
 
   // Populate author data before returning
-  await reply.populate('authorId', 'username stats');
+  await reply.populate('authorId', 'username fullName stats');
   
   // Format author data for response
   const formattedReply = reply.toObject();
   formattedReply.author = {
-    username: reply.authorId?.username || 'User'
+    username: reply.authorId?.username || 'User',
+    displayName: extractThreeLetterName(reply.authorId?.fullName, reply.authorId?.username),
   };
+  formattedReply.isOwnComment = true;
   delete formattedReply.authorId;
   formattedReply.image = reply.image || null;
   formattedReply.imageUrl = reply.imageUrl || reply.image || null;
@@ -567,13 +572,15 @@ export async function createCircleComment(circleId, { content = '', postId, imag
   await comment.save();
 
   // Populate author data before returning
-  await comment.populate('authorId', 'username stats');
+  await comment.populate('authorId', 'username fullName stats');
   
   // Format author data for response
   const formattedComment = comment.toObject();
   formattedComment.author = {
-    username: comment.authorId?.username || 'User'
+    username: comment.authorId?.username || 'User',
+    displayName: extractThreeLetterName(comment.authorId?.fullName, comment.authorId?.username),
   };
+  formattedComment.isOwnComment = true;
   delete formattedComment.authorId;
   formattedComment.image = comment.image || null;
   formattedComment.imageUrl = comment.imageUrl || comment.image || null;
@@ -709,7 +716,7 @@ export async function listCircleComments(circleId, options = {}) {
   // Fetch authors in a single query
   const User = mongoose.model('User');
   const authors = await User.find({ _id: { $in: authorIds } })
-    .select('username stats')
+    .select('username fullName stats')
     .lean();
   
   // Create author lookup map
@@ -748,6 +755,7 @@ export async function listCircleComments(circleId, options = {}) {
         
         comment.author = {
           username: author.username,
+          displayName: extractThreeLetterName(author.fullName, author.username),
           levelBadge
         };
       }
