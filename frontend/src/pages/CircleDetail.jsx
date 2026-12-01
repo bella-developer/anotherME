@@ -3,17 +3,18 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { FaStar } from 'react-icons/fa';
 import { 
-  ChevronsRight, 
-  ArrowUp,
+  ArrowLeft,
   Compass,
   Frown,
   HeartCrack,
   HeartOff,
+  Lightbulb,
+  Send,
   ShieldCheck,
   Smile,
-  ThumbsUp,
   ThumbsDown,
-  Lightbulb
+  ThumbsUp,
+  Users
 } from 'lucide-react';
 import ImageUpload from '../components/ImageUpload';
 import { selectAuth } from '../features/authSlice';
@@ -57,6 +58,7 @@ function CircleDetail() {
   const [error, setError] = useState(null);
   const [commentContent, setCommentContent] = useState('');
   const [commentImage, setCommentImage] = useState(null);
+  const [showEmojiBar, setShowEmojiBar] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [cursor, setCursor] = useState(null);
 
@@ -204,6 +206,7 @@ function CircleDetail() {
       });
       setCommentContent('');
       setCommentImage(null);
+      setShowEmojiBar(false);
       
       // Trigger immediate refresh to get server state
       setTimeout(() => loadComments(true, true), 50);
@@ -269,29 +272,62 @@ function CircleDetail() {
   return (
     <PageTransition>
       <Layout leftSidebar={null} rightSidebar={null}>
-        <div className="relative z-10 max-w-2xl mx-auto px-4 pb-44 pt-2">
+        <div className="relative z-10 max-w-2xl mx-auto px-4 pb-36 pt-3">
 
-          {/* Circle header */}
+          {/* Minimal Message-Room Header */}
           <div className="mb-7 font-mono">
-            <div className="flex flex-wrap items-center justify-between gap-3 mb-7">
-              <button 
-                type="button"
-                onClick={() => navigate('/circles')} 
-                className="text-[10px] tracking-[0.18em] uppercase transition-all inline-flex items-center gap-2 px-3 py-1.5 rounded-lg border border-white/10 bg-white/[0.04] text-[#928B91] hover:text-[#E7DED5] hover:border-white/25 hover:bg-white/[0.08] active:scale-[0.98] shadow-[0_2px_10px_rgba(0,0,0,0.35)] cursor-pointer"
-              >
-                ← Circles
-              </button>
-
-              <div className="flex items-center gap-2.5">
+            <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/[0.06]">
+              <div className="flex items-center gap-3 min-w-0">
                 <button
                   type="button"
                   onClick={() => navigate('/circles')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold tracking-[0.16em] uppercase transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
+                  className="w-8 h-8 rounded-full flex items-center justify-center border border-white/10 bg-white/[0.04] text-[#928B91] hover:text-[#F5EFE9] hover:border-white/25 hover:bg-white/[0.08] transition-all active:scale-95 flex-shrink-0 cursor-pointer"
+                  title="Back to Circles"
+                  aria-label="Back to Circles"
+                >
+                  <ArrowLeft size={14} strokeWidth={2} />
+                </button>
+
+                <div
+                  className="w-9 h-9 rounded-full flex items-center justify-center flex-shrink-0"
+                  style={{
+                    backgroundColor: `${accent}1E`,
+                    border: `1px solid ${accent}48`,
+                    boxShadow: `0 0 14px ${accent}22`,
+                  }}
+                >
+                  <Users size={15} style={{ color: accent }} />
+                </div>
+
+                <div className="min-w-0">
+                  <h1 className="text-base sm:text-lg font-bold tracking-[0.14em] text-[#F5EFE9] uppercase truncate">
+                    {circle.name}
+                  </h1>
+                  <div className="flex items-center gap-2 text-[10px] tracking-[0.12em] text-[#928B91]">
+                    {circle.room && (
+                      <span className="uppercase font-semibold" style={{ color: accent }}>
+                        {circle.room} room
+                      </span>
+                    )}
+                    {circle.room && <span className="text-white/20">·</span>}
+                    <span className="inline-flex items-center gap-1.5 tabular-nums">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#42B89A] shadow-[0_0_6px_#42B89A]" />
+                      <span>{circle.activeUserCount || 0} {circle.activeUserCount === 1 ? 'soul' : 'souls'}</span>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => navigate('/circles')}
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 cursor-pointer"
                   style={{
                     color: '#F3EAE0',
                     border: `1px solid ${accent}55`,
-                    background: `linear-gradient(180deg, ${accent}22 0%, rgba(18, 17, 24, 0.92) 100%)`,
-                    boxShadow: `0 4px 14px rgba(0, 0, 0, 0.45), 0 0 14px ${accent}1f, inset 0 1px 0 rgba(255, 255, 255, 0.08)`,
+                    background: `linear-gradient(180deg, ${accent}22 0%, rgba(16, 16, 24, 0.9) 100%)`,
+                    boxShadow: `0 4px 14px rgba(0, 0, 0, 0.45), 0 0 12px ${accent}1A`,
                   }}
                 >
                   <Compass size={12} strokeWidth={2} style={{ color: accent }} />
@@ -301,7 +337,7 @@ function CircleDetail() {
                 <button
                   type="button"
                   onClick={() => navigate('/rules')}
-                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-[10px] font-semibold tracking-[0.16em] uppercase text-[#E7DED5] border border-white/15 bg-white/[0.06] hover:bg-white/[0.12] hover:border-white/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-[0_4px_14px_rgba(0,0,0,0.45),inset_0_1px_0_rgba(255,255,255,0.08)] cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[10px] font-semibold tracking-[0.14em] uppercase text-[#E7DED5] border border-white/15 bg-white/[0.05] hover:bg-white/[0.10] hover:border-white/30 transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 shadow-[0_4px_14px_rgba(0,0,0,0.4)] cursor-pointer"
                 >
                   <ShieldCheck size={12} strokeWidth={2} style={{ color: accent }} />
                   <span>Rules</span>
@@ -309,27 +345,16 @@ function CircleDetail() {
               </div>
             </div>
 
-            <div className="flex items-start justify-between gap-4">
-              <div>
-                <div className="w-8 h-px mb-5" style={{ background: `linear-gradient(to right, ${accent}, transparent)` }} />
-                <h1 className="text-xl sm:text-2xl font-bold tracking-[0.18em] text-[#E7DED5] uppercase mb-1.5">{circle.name}</h1>
-                {circle.room && (
-                  <p className="text-[10px] tracking-[0.2em] uppercase font-semibold" style={{ color: accent }}>{circle.room} room</p>
-                )}
-                {circle.description && (
-                  <p className="text-xs text-[#928B91] leading-relaxed mt-2.5 max-w-md font-sans">{circle.description}</p>
-                )}
-              </div>
-              <div className="flex-shrink-0 text-right">
-                <div className="text-[9px] tracking-[0.2em] text-[#928B91] uppercase mb-0.5">Souls</div>
-                <div className="text-xl font-bold tabular-nums" style={{ color: accent }}>{circle.activeUserCount || 0}</div>
-              </div>
-            </div>
+            {circle.description && (
+              <p className="text-xs text-[#928B91] leading-relaxed mt-3 max-w-xl font-sans">
+                {circle.description}
+              </p>
+            )}
           </div>
 
           {/* Topic selector */}
           {topicPosts.length > 0 && (
-            <div className="mb-8 font-mono">
+            <div className="mb-7 font-mono">
               <div className="flex items-center gap-2 mb-3">
                 <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
                 <p className="text-[9px] tracking-[0.25em] text-[#928B91] uppercase font-bold">Circle Topics</p>
@@ -341,13 +366,13 @@ function CircleDetail() {
                     <button
                       key={topic.id}
                       onClick={() => setActiveTopicId(topic.id)}
-                      className="text-left p-3.5 transition-all duration-300 rounded-xl relative group overflow-hidden"
+                      className="text-left p-3.5 transition-all duration-300 rounded-xl relative group overflow-hidden cursor-pointer"
                       style={{
                         backgroundColor: active ? 'rgba(16, 16, 24, 0.92)' : 'rgba(12, 12, 18, 0.80)',
                         backdropFilter: 'blur(12px)',
                         WebkitBackdropFilter: 'blur(12px)',
-                        border: active ? `1px solid ${accent}` : '1px solid rgba(255, 255, 255, 0.08)',
-                        boxShadow: active ? `0 4px 18px rgba(0,0,0,0.45), 0 0 16px ${accent}25` : 'none',
+                        border: active ? `1px solid ${accent}80` : '1px solid rgba(255, 255, 255, 0.08)',
+                        boxShadow: active ? `0 4px 18px rgba(0,0,0,0.45), 0 0 16px ${accent}20` : 'none',
                       }}
                     >
                       {active && (
@@ -394,20 +419,24 @@ function CircleDetail() {
             </div>
           )}
 
-          {/* Discussion */}
-          <div className="mb-4 font-mono">
+          {/* Discussion Divider */}
+          <div className="flex items-center justify-between pb-2.5 mb-5 border-b border-white/[0.07] font-mono">
             <div className="flex items-center gap-2">
-              <span className="w-1.5 h-1.5 rounded-full bg-white/40" />
-              <p className="text-[9px] tracking-[0.25em] text-[#928B91] uppercase font-bold">
-                {comments.length > 0 ? `${comments.length} response${comments.length !== 1 ? 's' : ''}` : 'Discussion'}
+              <span className="w-1.5 h-1.5 rounded-full" style={{ backgroundColor: accent }} />
+              <p className="text-[10px] tracking-[0.22em] text-[#928B91] uppercase font-bold">
+                Discussion
               </p>
             </div>
+            <span className="text-[11px] text-[#928B91] tabular-nums">
+              {comments.length} {comments.length === 1 ? 'reply' : 'replies'}
+            </span>
           </div>
 
-          <div className="space-y-1">
+          {/* Conversation Message Stream */}
+          <div className="space-y-4">
             {commentTree.length === 0 && !loadingComments ? (
-              <div className="py-14 text-center border border-white/[0.06] rounded-xl bg-[#0e0e15]/85">
-                <p className="text-[#BEB7BD] text-sm font-mono">No responses yet. Be the first to share your soul.</p>
+              <div className="py-12 text-center border border-white/[0.06] rounded-2xl bg-[#0e0e16]/85">
+                <p className="text-[#BEB7BD] text-sm font-sans">No messages yet. Start the conversation below.</p>
               </div>
             ) : (
               commentTree.map(comment => (
@@ -425,86 +454,102 @@ function CircleDetail() {
 
         </div>
 
-        {/* Floating Centered Obsidian Conversation Dock */}
-        <div className="fixed bottom-3 sm:bottom-5 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
-          <div className="max-w-2xl mx-auto pointer-events-auto">
+        {/* Floating Pill Conversation Composer */}
+        <div className="fixed bottom-4 sm:bottom-6 left-0 right-0 z-50 px-3 sm:px-4 pointer-events-none">
+          <div className="max-w-2xl mx-auto pointer-events-auto relative">
+            {showEmojiBar && (
+              <div
+                className="mb-2 ml-auto w-fit flex items-center gap-1 px-2.5 py-1.5 rounded-full border border-white/10"
+                style={{
+                  backgroundColor: 'rgba(15, 15, 23, 0.96)',
+                  backdropFilter: 'blur(20px)',
+                  WebkitBackdropFilter: 'blur(20px)',
+                  boxShadow: '0 10px 30px rgba(0, 0, 0, 0.75)',
+                }}
+              >
+                {REPLY_REACTION_EMOJIS.map(({ icon: Icon, emoji, label }) => (
+                  <button
+                    key={label}
+                    type="button"
+                    onClick={() => handleAddCommentEmoji(emoji)}
+                    className="p-1.5 rounded-full text-[#928B91] hover:text-[#F5EFE9] hover:bg-white/[0.08] transition-all flex items-center justify-center cursor-pointer"
+                    title={`${label} (${emoji})`}
+                    aria-label={label}
+                  >
+                    <Icon size={14} strokeWidth={1.8} />
+                  </button>
+                ))}
+              </div>
+            )}
+
             <form 
               onSubmit={handleSubmit}
-              className="relative rounded-2xl transition-all duration-300 font-mono"
+              className={`relative transition-all duration-300 font-mono ${commentContent.includes('\n') || commentContent.length > 90 ? 'rounded-2xl' : 'rounded-full'}`}
               style={{
-                backgroundColor: 'rgba(15, 14, 20, 0.92)',
-                backdropFilter: 'blur(20px)',
-                WebkitBackdropFilter: 'blur(20px)',
-                border: '1px solid rgba(255, 255, 255, 0.06)',
-                boxShadow: `0 12px 40px rgba(0, 0, 0, 0.85), 0 0 24px ${accent}12`,
+                backgroundColor: 'rgba(15, 15, 23, 0.92)',
+                backdropFilter: 'blur(22px)',
+                WebkitBackdropFilter: 'blur(22px)',
+                border: '1px solid rgba(255, 255, 255, 0.10)',
+                boxShadow: `0 12px 36px rgba(0, 0, 0, 0.8), 0 0 24px ${accent}16`,
               }}
             >
-              {/* Inner Well - Flat input with tiny media attachment, quick emojis, and send button */}
-              <div className="px-2.5 py-1.5 sm:px-3 sm:py-2">
-                <div className="flex items-center gap-2">
-                  {/* Textarea */}
-                  <textarea
-                    value={commentContent}
-                    onChange={(e) => setCommentContent(e.target.value)}
-                    onKeyDown={handleKeyDown}
-                    placeholder="share your response..."
-                    className="flex-1 text-[#E7DED5] text-xs sm:text-sm resize-none focus:outline-none placeholder-white/30 bg-transparent py-1 px-1.5 leading-snug tracking-wide"
-                    rows={1}
-                    maxLength={2000}
-                    style={{ minHeight: '28px', maxHeight: '72px' }}
-                  />
+              <div className="flex items-center gap-2.5 px-2.5 py-2">
+                <ImageUpload
+                  variant="pill"
+                  onImageSelect={(file) => setCommentImage(file)}
+                  onImageRemove={() => setCommentImage(null)}
+                  existingImage={commentImage}
+                  disabled={submitting}
+                />
 
-                  {/* Tiny Image / GIF attachment */}
-                  <ImageUpload
-                    variant="tiny"
-                    onImageSelect={(file) => setCommentImage(file)}
-                    onImageRemove={() => setCommentImage(null)}
-                    existingImage={commentImage}
-                    disabled={submitting}
-                  />
+                <textarea
+                  value={commentContent}
+                  onChange={(e) => setCommentContent(e.target.value)}
+                  onKeyDown={handleKeyDown}
+                  placeholder="Share your thoughts..."
+                  className="flex-1 text-[#F5EFE9] text-xs sm:text-sm resize-none focus:outline-none placeholder-white/35 bg-transparent py-1 px-1 leading-snug font-sans"
+                  rows={1}
+                  maxLength={2000}
+                  style={{ minHeight: '28px', maxHeight: '84px' }}
+                />
 
-                  {/* Send Button */}
-                  <button
-                    type="submit"
-                    disabled={(!commentContent.trim() && !commentImage) || submitting}
-                    className="flex-shrink-0 w-7 h-7 rounded-xl flex items-center justify-center transition-all duration-200 disabled:opacity-20 hover:scale-105 active:scale-95 shadow-sm cursor-pointer disabled:cursor-not-allowed"
-                    style={{
-                      backgroundColor: (commentContent.trim() || commentImage) ? accent : 'rgba(255, 255, 255, 0.06)',
-                      color: (commentContent.trim() || commentImage) ? '#ffffff' : 'rgba(255, 255, 255, 0.4)',
-                      boxShadow: (commentContent.trim() || commentImage) ? `0 0 14px ${accent}50` : 'none',
-                    }}
-                    title="Send"
-                  >
-                    {submitting ? (
-                      <span className="text-[10px] animate-pulse">···</span>
-                    ) : (
-                      <ArrowUp className="w-3.5 h-3.5 stroke-[2.5]" />
-                    )}
-                  </button>
-                </div>
+                {commentContent.length > 0 && (
+                  <span className="text-[9px] text-[#928B91]/60 tabular-nums hidden sm:inline">
+                    {commentContent.length}/2000
+                  </span>
+                )}
 
-                {/* Flat emoji quick reaction bar */}
-                <div className="flex items-center justify-between pt-1 mt-1 border-t border-white/[0.04] px-1">
-                  <div className="flex items-center gap-1">
-                    {REPLY_REACTION_EMOJIS.map(({ icon: Icon, emoji, label }) => (
-                      <button
-                        key={label}
-                        type="button"
-                        onClick={() => handleAddCommentEmoji(emoji)}
-                        className="p-1 rounded text-[#928B91] hover:text-[#E7DED5] hover:bg-white/[0.08] transition-all flex items-center justify-center"
-                        title={`${label} (${emoji})`}
-                        aria-label={label}
-                      >
-                        <Icon size={12} strokeWidth={1.8} />
-                      </button>
-                    ))}
-                  </div>
-                  {commentContent.length > 0 && (
-                    <span className="text-[8px] text-[#928B91]/50 tabular-nums">
-                      {commentContent.length}/2000
-                    </span>
+                <button
+                  type="button"
+                  onClick={() => setShowEmojiBar((prev) => !prev)}
+                  className={`w-8 h-8 rounded-full flex items-center justify-center transition-all flex-shrink-0 cursor-pointer ${
+                    showEmojiBar
+                      ? 'text-[#F5EFE9] bg-white/[0.12]'
+                      : 'text-[#928B91] hover:text-[#F5EFE9] hover:bg-white/[0.06]'
+                  }`}
+                  title="Add expression"
+                  aria-label="Toggle emoji bar"
+                >
+                  <Smile size={16} strokeWidth={1.8} />
+                </button>
+
+                <button
+                  type="submit"
+                  disabled={(!commentContent.trim() && !commentImage) || submitting}
+                  className="flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center transition-all duration-200 disabled:opacity-25 hover:scale-105 active:scale-95 cursor-pointer disabled:cursor-not-allowed"
+                  style={{
+                    backgroundColor: (commentContent.trim() || commentImage) ? accent : 'rgba(255, 255, 255, 0.08)',
+                    color: (commentContent.trim() || commentImage) ? '#ffffff' : 'rgba(255, 255, 255, 0.45)',
+                    boxShadow: (commentContent.trim() || commentImage) ? `0 0 16px ${accent}66` : 'none',
+                  }}
+                  title="Send"
+                >
+                  {submitting ? (
+                    <span className="text-[10px] animate-pulse">···</span>
+                  ) : (
+                    <Send className="w-3.5 h-3.5 stroke-[2.2] -translate-x-[0.5px]" />
                   )}
-                </div>
+                </button>
               </div>
             </form>
           </div>
@@ -634,69 +679,41 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
 
   const handleReplyKey = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleReplySubmit(e); } };
 
+  const isReply = depth > 0;
+  const alignRight = isOwnComment;
+
   return (
-    <div style={{ marginLeft: depth > 0 ? `${depth * 18}px` : '0' }}>
-      {/* Comment card with premium visual differentiation */}
-      <div
-        className="mb-2.5 p-3.5 sm:p-4 transition-all duration-300 font-mono rounded-xl group relative"
-        style={{
-          backgroundColor: isOwnComment ? 'rgba(24, 23, 33, 0.92)' : 'rgba(14, 14, 21, 0.88)',
-          backdropFilter: 'blur(16px)',
-          WebkitBackdropFilter: 'blur(16px)',
-          border: isOwnComment ? `1px solid ${accent}50` : '1px solid rgba(255, 255, 255, 0.08)',
-          boxShadow: isOwnComment ? `0 4px 20px rgba(0, 0, 0, 0.45), 0 0 16px ${accent}14` : '0 4px 18px rgba(0, 0, 0, 0.4)',
-          position: 'relative',
-        }}
-      >
-        {/* Subtle connecting line for threaded replies */}
-        {depth > 0 && (
-          <div 
-            style={{
-              position: 'absolute',
-              left: '-19px',
-              top: '20px',
-              width: '18px',
-              height: '1px',
-              background: `linear-gradient(to right, ${userColor}30, ${userColor}60)`,
-            }}
-          />
-        )}
-        
-        {/* Header */}
-        <div className="flex items-center gap-2 mb-2.5">
-          {/* User avatar with color-coded border */}
-          <div
-            className="w-6 h-6 rounded-full flex items-center justify-center flex-shrink-0 text-[10px] font-bold border transition-transform duration-200 group-hover:scale-105"
-            style={{ 
-              backgroundColor: `${userColor}18`, 
-              color: userColor,
-              borderColor: `${userColor}45`,
-              boxShadow: `0 0 8px ${userColor}20`,
-            }}
-          >
-            {comment.author?.username ? comment.author.username.charAt(0).toUpperCase() : '?'}
-          </div>
-          
-          {/* Username with indicators */}
-          <div className="flex items-center gap-1.5 flex-wrap">
-            <span 
-              className="w-1.5 h-1.5 rounded-full flex-shrink-0" 
-              style={{ 
-                backgroundColor: userColor,
-                boxShadow: `0 0 4px ${userColor}60`,
-              }}
-            />
-            <span className="text-[#E7DED5] text-xs font-semibold tracking-wide">
+    <div className={isReply ? 'mt-2.5' : ''}>
+      {/* Message Row */}
+      <div className={`flex items-start gap-2.5 sm:gap-3 group ${alignRight ? 'flex-row-reverse' : 'flex-row'}`}>
+        {/* Sender Avatar */}
+        <div
+          className={`${isReply ? 'w-6 h-6 text-[10px]' : 'w-8 h-8 text-xs'} rounded-full flex items-center justify-center flex-shrink-0 font-bold border mt-5 transition-transform duration-200 group-hover:scale-105`}
+          style={{
+            backgroundColor: alignRight ? `${accent}26` : `${userColor}20`,
+            color: alignRight ? '#F5EFE9' : userColor,
+            borderColor: alignRight ? `${accent}70` : `${userColor}55`,
+            boxShadow: alignRight ? `0 0 12px ${accent}28` : `0 0 10px ${userColor}20`,
+          }}
+        >
+          {comment.author?.username ? comment.author.username.charAt(0).toUpperCase() : '?'}
+        </div>
+
+        {/* Message Column */}
+        <div className={`flex flex-col max-w-[82%] sm:max-w-[76%] ${alignRight ? 'items-end' : 'items-start'}`}>
+          {/* Meta Header above Bubble */}
+          <div className={`flex items-center gap-2 mb-1 px-1 flex-wrap ${alignRight ? 'flex-row-reverse' : 'flex-row'}`}>
+            <span className="text-[#E7DED5] text-xs font-medium tracking-wide font-mono">
               {comment.author?.username || 'User'}
             </span>
 
             {isTopicAuthor && (
-              <span 
-                className="px-1.5 py-0.5 rounded text-[8px] font-bold uppercase tracking-wider"
-                style={{ 
-                  backgroundColor: `${accent}20`, 
-                  color: accent, 
-                  border: `1px solid ${accent}45` 
+              <span
+                className="px-1.5 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider font-mono"
+                style={{
+                  backgroundColor: `${accent}20`,
+                  color: accent,
+                  border: `1px solid ${accent}45`,
                 }}
               >
                 Topic Author
@@ -704,197 +721,228 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
             )}
 
             {isOwnComment && !isTopicAuthor && (
-              <span className="px-1.5 py-0.5 rounded text-[8px] font-semibold uppercase tracking-wider text-white/50 bg-white/[0.06] border border-white/10">
+              <span
+                className="px-1.5 py-0.5 rounded-full text-[8px] font-semibold uppercase tracking-wider font-mono"
+                style={{
+                  backgroundColor: `${accent}18`,
+                  color: accent,
+                  border: `1px solid ${accent}40`,
+                }}
+              >
                 You
               </span>
             )}
+
+            {comment.author?.levelBadge && (
+              <LevelBadge stat={comment.author.levelBadge.stat} level={comment.author.levelBadge.level} size="xs" />
+            )}
+
+            <span className="text-[#928B91] text-[10px] tabular-nums font-mono">
+              {formatTime(comment.createdAt)}
+            </span>
+
+            {stars.count > 0 && (
+              <div className="flex gap-0.5">
+                {[...Array(stars.count)].map((_, i) => (
+                  <FaStar key={i} style={{ color: stars.color, width: 8, height: 8 }} />
+                ))}
+              </div>
+            )}
           </div>
-          
-          {comment.author?.levelBadge && (
-            <LevelBadge stat={comment.author.levelBadge.stat} level={comment.author.levelBadge.level} size="xs" />
+
+          {/* Message Bubble */}
+          <div
+            className={`relative px-4 py-2.5 transition-all duration-200 ${
+              alignRight
+                ? 'rounded-2xl rounded-tr-sm'
+                : 'rounded-2xl rounded-tl-sm'
+            }`}
+            style={{
+              background: alignRight
+                ? `linear-gradient(135deg, ${accent}33 0%, rgba(19, 18, 28, 0.94) 100%)`
+                : 'linear-gradient(135deg, rgba(22, 23, 36, 0.92) 0%, rgba(13, 13, 21, 0.94) 100%)',
+              backdropFilter: 'blur(16px)',
+              WebkitBackdropFilter: 'blur(16px)',
+              border: alignRight
+                ? `1px solid ${accent}66`
+                : '1px solid rgba(255, 255, 255, 0.10)',
+              boxShadow: alignRight
+                ? `0 6px 20px rgba(0, 0, 0, 0.42), 0 0 18px ${accent}1A`
+                : '0 6px 20px rgba(0, 0, 0, 0.38)',
+            }}
+          >
+            {/* Message Body */}
+            <div
+              className="text-[#F5EFE9] text-[13px] sm:text-sm leading-relaxed font-sans [&_p]:m-0 space-y-1 break-words"
+              dangerouslySetInnerHTML={{
+                __html: comment.isDeleted
+                  ? '<em style="color:rgba(255,255,255,0.3)">[deleted]</em>'
+                  : comment.content,
+              }}
+            />
+
+            {/* Attached Image or GIF */}
+            {!comment.isDeleted && (comment.image || comment.imageUrl) && (
+              <div className="mt-2.5">
+                <div className="max-w-[220px] sm:max-w-[260px] rounded-xl overflow-hidden border border-white/10 bg-black/40">
+                  <img
+                    src={comment.image || comment.imageUrl}
+                    alt="Attachment"
+                    className="w-full max-h-48 object-cover cursor-pointer transition-transform duration-200 hover:scale-[1.02]"
+                    onClick={() => window.open(comment.image || comment.imageUrl, '_blank')}
+                    loading="lazy"
+                  />
+                </div>
+              </div>
+            )}
+          </div>
+
+          {/* Minimal Action Row under Bubble */}
+          {!comment.isDeleted && (
+            <div className={`flex items-center gap-2.5 mt-1.5 px-1 text-[10px] font-mono ${alignRight ? 'flex-row-reverse' : 'flex-row'}`}>
+              <button
+                onClick={() => handleReaction('resonate')}
+                disabled={reacting || isOwnComment}
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full transition-colors"
+                style={{
+                  color: hasReacted('resonate') ? accent : '#928B91',
+                  backgroundColor: hasReacted('resonate') ? `${accent}18` : 'transparent',
+                  cursor: isOwnComment ? 'not-allowed' : 'pointer',
+                }}
+                title={isOwnComment ? 'Cannot react to your own message' : 'Resonate'}
+              >
+                <span className="text-[9px]">▲</span>
+                <span className="tabular-nums">{reactions.resonate || 0}</span>
+              </button>
+
+              <button
+                onClick={() => handleReaction('echo')}
+                disabled={reacting || isOwnComment}
+                className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full transition-colors"
+                style={{
+                  color: hasReacted('echo') ? accent : '#928B91',
+                  backgroundColor: hasReacted('echo') ? `${accent}18` : 'transparent',
+                  cursor: isOwnComment ? 'not-allowed' : 'pointer',
+                }}
+                title={isOwnComment ? 'Cannot react to your own message' : 'Echo'}
+              >
+                <span className="text-[9px]">▼</span>
+                <span className="tabular-nums">{reactions.echo || 0}</span>
+              </button>
+
+              {replyCount > 0 && (
+                <button
+                  onClick={() => setIsCollapsed(!isCollapsed)}
+                  className="inline-flex items-center gap-1 text-[#928B91] hover:text-[#F5EFE9] transition-colors cursor-pointer"
+                >
+                  <span>{replyCount} {replyCount === 1 ? 'reply' : 'replies'}</span>
+                  <span
+                    className="transition-transform duration-200 text-[8px]"
+                    style={{ transform: isCollapsed ? 'rotate(0deg)' : 'rotate(180deg)' }}
+                  >
+                    ▼
+                  </span>
+                </button>
+              )}
+
+              {!isMaxDepth && (
+                <button
+                  onClick={() => setShowReplyForm(!showReplyForm)}
+                  className="text-[#928B91] hover:text-[#F5EFE9] transition-colors uppercase tracking-wider text-[9px] font-semibold cursor-pointer"
+                >
+                  {showReplyForm ? 'Cancel' : 'Reply'}
+                </button>
+              )}
+            </div>
           )}
 
-          <span className="text-[#928B91] text-[10px] ml-auto tabular-nums">
-            {formatTime(comment.createdAt)}
-          </span>
+          {/* Inline Reply Pill Form */}
+          {showReplyForm && (
+            <div className="mt-2 w-full min-w-[240px] sm:min-w-[300px]">
+              <div
+                className="p-1.5 rounded-2xl border border-white/10 transition-all"
+                style={{
+                  backgroundColor: 'rgba(13, 13, 20, 0.92)',
+                  backdropFilter: 'blur(14px)',
+                  WebkitBackdropFilter: 'blur(14px)',
+                }}
+              >
+                <div className="flex items-center gap-1.5">
+                  <textarea
+                    value={replyContent}
+                    onChange={(e) => setReplyContent(e.target.value)}
+                    onKeyDown={handleReplyKey}
+                    placeholder="Write a reply..."
+                    className="flex-1 text-[#F5EFE9] text-xs resize-none focus:outline-none placeholder-white/30 bg-transparent leading-relaxed py-1 px-2 font-sans"
+                    rows={1}
+                    maxLength={2000}
+                    style={{ minHeight: '26px', maxHeight: '64px' }}
+                  />
 
-          {stars.count > 0 && (
-            <div className="flex gap-0.5 ml-1">
-              {[...Array(stars.count)].map((_, i) => <FaStar key={i} style={{ color: stars.color, width: 8, height: 8 }} />)}
+                  <ImageUpload
+                    variant="tiny"
+                    onImageSelect={(file) => setReplyImage(file)}
+                    onImageRemove={() => setReplyImage(null)}
+                    existingImage={replyImage}
+                    disabled={submitting}
+                  />
+
+                  <button
+                    type="submit"
+                    onClick={handleReplySubmit}
+                    disabled={(!replyContent.trim() && !replyImage) || submitting}
+                    className="w-7 h-7 rounded-full flex items-center justify-center transition-all disabled:opacity-20 hover:scale-105 active:scale-95 flex-shrink-0 cursor-pointer"
+                    style={{
+                      backgroundColor: (replyContent.trim() || replyImage) ? accent : 'rgba(255, 255, 255, 0.06)',
+                      color: (replyContent.trim() || replyImage) ? '#ffffff' : 'rgba(255, 255, 255, 0.45)',
+                    }}
+                    title="Reply"
+                  >
+                    {submitting ? (
+                      <span className="text-[9px]">···</span>
+                    ) : (
+                      <Send className="w-3 h-3 stroke-[2.2]" />
+                    )}
+                  </button>
+                </div>
+
+                <div className="flex items-center justify-between pt-1 mt-1 border-t border-white/[0.05] px-1">
+                  <div className="flex items-center gap-1">
+                    {REPLY_REACTION_EMOJIS.map(({ icon: Icon, emoji, label }) => (
+                      <button
+                        key={label}
+                        type="button"
+                        onClick={() => handleAddEmoji(emoji)}
+                        className="p-1 rounded-full text-[#928B91] hover:text-[#F5EFE9] hover:bg-white/[0.08] transition-all flex items-center justify-center cursor-pointer"
+                        title={`${label} (${emoji})`}
+                        aria-label={label}
+                      >
+                        <Icon size={12} strokeWidth={1.8} />
+                      </button>
+                    ))}
+                  </div>
+                  {replyContent.length > 0 && (
+                    <span className="text-[8px] text-[#928B91]/55 tabular-nums font-mono">
+                      {replyContent.length}/2000
+                    </span>
+                  )}
+                </div>
+              </div>
             </div>
           )}
         </div>
-
-        {/* Content */}
-        <div
-          className="text-[#F5EFE9] text-xs sm:text-sm leading-relaxed mb-2 pl-8 font-sans"
-          dangerouslySetInnerHTML={{ __html: comment.isDeleted ? '<em style="color:rgba(255,255,255,0.25)">[deleted]</em>' : comment.content }}
-        />
-
-        {/* Attached Image or GIF */}
-        {!comment.isDeleted && (comment.image || comment.imageUrl) && (
-          <div className="mb-2.5 pl-8">
-            <div className="max-w-[200px] sm:max-w-[240px] rounded-lg overflow-hidden border border-white/[0.08] bg-black/40">
-              <img 
-                src={comment.image || comment.imageUrl} 
-                alt="Attachment" 
-                className="w-full max-h-44 object-cover rounded cursor-pointer transition-transform hover:scale-[1.02]"
-                onClick={() => window.open(comment.image || comment.imageUrl, '_blank')}
-                loading="lazy" 
-              />
-            </div>
-          </div>
-        )}
-
-        {/* Actions Bar */}
-        {!comment.isDeleted && (
-          <div className="flex items-center gap-3.5 pl-8 text-[11px] font-mono">
-            {/* Resonate */}
-            <button
-              onClick={() => handleReaction('resonate')}
-              disabled={reacting || isOwnComment}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded transition-all border"
-              style={{ 
-                color: hasReacted('resonate') ? accent : '#928B91', 
-                backgroundColor: hasReacted('resonate') ? `${accent}15` : 'transparent',
-                borderColor: hasReacted('resonate') ? `${accent}40` : 'transparent',
-                cursor: isOwnComment ? 'not-allowed' : 'pointer' 
-              }}
-              title={isOwnComment ? 'Cannot react to your own message' : 'Resonate'}
-            >
-              <span className="text-[10px]">▲</span>
-              <span className="tabular-nums font-semibold">{reactions.resonate || 0}</span>
-            </button>
-
-            {/* Echo */}
-            <button
-              onClick={() => handleReaction('echo')}
-              disabled={reacting || isOwnComment}
-              className="inline-flex items-center gap-1 px-2 py-0.5 rounded transition-all border"
-              style={{ 
-                color: hasReacted('echo') ? accent : '#928B91', 
-                backgroundColor: hasReacted('echo') ? `${accent}15` : 'transparent',
-                borderColor: hasReacted('echo') ? `${accent}40` : 'transparent',
-                cursor: isOwnComment ? 'not-allowed' : 'pointer' 
-              }}
-              title={isOwnComment ? 'Cannot react to your own message' : 'Echo'}
-            >
-              <span className="text-[10px]">▼</span>
-              <span className="tabular-nums font-semibold">{reactions.echo || 0}</span>
-            </button>
-
-            {/* Replies toggle */}
-            {replyCount > 0 && (
-              <button
-                onClick={() => setIsCollapsed(!isCollapsed)}
-                className="inline-flex items-center gap-1.5 text-[#928B91] hover:text-[#E7DED5] transition-colors"
-              >
-                <span>{replyCount} {replyCount === 1 ? 'reply' : 'replies'}</span>
-                <span className="transition-transform duration-200 text-[9px]" style={{ transform: isCollapsed ? 'rotate(0deg)' : 'rotate(180deg)' }}>
-                  ▼
-                </span>
-              </button>
-            )}
-
-            {/* Reply toggle */}
-            {!isMaxDepth && (
-              <button
-                onClick={() => setShowReplyForm(!showReplyForm)}
-                className="text-[#928B91] hover:text-[#E7DED5] transition-colors uppercase tracking-wider text-[10px] font-semibold"
-              >
-                {showReplyForm ? 'Cancel' : 'Reply'}
-              </button>
-            )}
-          </div>
-        )}
-
-        {/* Reply form */}
-        {showReplyForm && (
-          <div className="mt-2 pl-8">
-            <div 
-              className="p-1.5 rounded-lg border border-white/[0.08] transition-all"
-              style={{
-                backgroundColor: 'rgba(0, 0, 0, 0.45)',
-              }}
-            >
-              <div className="flex items-center gap-1.5">
-                <textarea
-                  value={replyContent}
-                  onChange={(e) => setReplyContent(e.target.value)}
-                  onKeyDown={handleReplyKey}
-                  placeholder="reply or react..."
-                  className="flex-1 text-[#E7DED5] text-xs resize-none focus:outline-none placeholder-white/20 bg-transparent leading-relaxed py-0.5 px-1.5"
-                  rows={1}
-                  maxLength={2000}
-                  style={{ minHeight: '26px', maxHeight: '56px' }}
-                />
-
-                {/* Tiny Image / GIF attachment */}
-                <ImageUpload
-                  variant="tiny"
-                  onImageSelect={(file) => setReplyImage(file)}
-                  onImageRemove={() => setReplyImage(null)}
-                  existingImage={replyImage}
-                  disabled={submitting}
-                />
-
-                {/* Send button */}
-                <button
-                  type="submit"
-                  onClick={handleReplySubmit}
-                  disabled={(!replyContent.trim() && !replyImage) || submitting}
-                  className="w-6 h-6 rounded-md flex items-center justify-center transition-all disabled:opacity-20 hover:scale-105 active:scale-95 flex-shrink-0"
-                  style={{ 
-                    backgroundColor: (replyContent.trim() || replyImage) ? accent : 'rgba(255, 255, 255, 0.05)', 
-                    color: (replyContent.trim() || replyImage) ? '#ffffff' : 'rgba(255, 255, 255, 0.4)',
-                  }}
-                  title="Reply"
-                >
-                  {submitting ? (
-                    <span className="text-[9px]">···</span>
-                  ) : (
-                    <ArrowUp className="w-3 h-3 stroke-[2.5]" />
-                  )}
-                </button>
-              </div>
-
-              {/* Flat emoji quick reaction bar */}
-              <div className="flex items-center justify-between pt-1 mt-1 border-t border-white/[0.04] px-1">
-                <div className="flex items-center gap-1">
-                  {REPLY_REACTION_EMOJIS.map(({ icon: Icon, emoji, label }) => (
-                    <button
-                      key={label}
-                      type="button"
-                      onClick={() => handleAddEmoji(emoji)}
-                      className="p-1 rounded text-[#928B91] hover:text-[#E7DED5] hover:bg-white/[0.08] transition-all flex items-center justify-center"
-                      title={`${label} (${emoji})`}
-                      aria-label={label}
-                    >
-                      <Icon size={12} strokeWidth={1.8} />
-                    </button>
-                  ))}
-                </div>
-                {replyContent.length > 0 && (
-                  <span className="text-[8px] text-[#928B91]/50 tabular-nums">
-                    {replyContent.length}/2000
-                  </span>
-                )}
-              </div>
-            </div>
-          </div>
-        )}
       </div>
 
-      {/* Nested replies */}
+      {/* Nested Replies Thread */}
       {!isCollapsed && replies.length > 0 && (
-        <div className="mb-2">
-          {replies.map(reply => (
-            <CommentItem 
-              key={reply.id} 
-              comment={reply} 
-              depth={depth + 1} 
-              circleId={circleId} 
-              accent={accent} 
+        <div className="mt-2.5 ml-4 sm:ml-10 pl-3 sm:pl-4 border-l border-white/[0.08] space-y-2.5">
+          {replies.map((reply) => (
+            <CommentItem
+              key={reply.id}
+              comment={reply}
+              depth={depth + 1}
+              circleId={circleId}
+              accent={accent}
               topicAuthorUsername={topicAuthorUsername}
             />
           ))}

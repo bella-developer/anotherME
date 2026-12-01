@@ -4,6 +4,7 @@ import { createPost, updatePost, clearError } from '../features/postsSlice';
 import { createCircle } from '../services/circleService';
 import ImageUpload from './ImageUpload';
 import useReducedMotion from '../hooks/useReducedMotion';
+import { getEditingPostDefaults, hasRemovedPostImage } from '../utils/postForm';
 import { X } from 'lucide-react';
 
 /**
@@ -57,29 +58,7 @@ const PhiloRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCir
       setCircleError('');
       dispatch(clearError());
     } else if (isOpen && editingPost) {
-      // Extract plain text from HTML content
-      const tempDiv = document.createElement('div');
-      tempDiv.innerHTML = editingPost.content;
-      const plainTextContent = tempDiv.textContent || tempDiv.innerText || '';
-      
-      // Extract circleId - handle both formats
-      let extractedCircleId = '';
-      if (editingPost.circles && editingPost.circles.length > 0) {
-        // New format: circles array with circleId property
-        extractedCircleId = editingPost.circles[0].circleId || editingPost.circles[0].id || '';
-      } else if (editingPost.circleId) {
-        // Legacy format: direct circleId
-        extractedCircleId = editingPost.circleId;
-      }
-      
-      setFormData({
-        title: editingPost.title || '',
-        content: plainTextContent,
-        room: editingPost.room,
-        circleId: extractedCircleId,
-        category: editingPost.category,
-        image: editingPost.image?.url ? editingPost.image : null, // Preserve existing image
-      });
+      setFormData(getEditingPostDefaults(editingPost, true));
     }
   }, [isOpen, editingPost, dispatch]);
 
@@ -153,7 +132,10 @@ const PhiloRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCir
 
     try {
       const result = editingPost 
-        ? await dispatch(updatePost({ postId: editingPost.id, postData: formData })).unwrap()
+        ? await dispatch(updatePost({
+            postId: editingPost.id,
+            postData: { ...formData, removeImage: hasRemovedPostImage(editingPost, formData.image) },
+          })).unwrap()
         : await dispatch(createPost(formData)).unwrap();
       
       if (onPostCreated) onPostCreated(result);
@@ -299,7 +281,7 @@ const PhiloRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCir
             >
               <option value="">Select circle</option>
               {circles.filter(circle => circle.room === 'philo').map((circle) => (
-                <option key={circle.id} value={circle.id} disabled={(circle.topicCount || 0) >= 3}>
+                <option key={circle.id} value={circle.id} disabled={(circle.topicCount || 0) >= 3 && circle.id !== formData.circleId}>
                   {circle.name}{(circle.topicCount || 0) >= 3 ? ' (busy)' : ''}
                 </option>
               ))}

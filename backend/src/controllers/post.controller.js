@@ -9,6 +9,44 @@ import { uploadImage } from '../services/cloudinary.service.js';
  */
 
 /**
+ * Resolve uploaded image file or external image URL from a post request.
+ * @param {Object} req - Express request object
+ * @returns {Promise<Object|null>} Normalized image data or null
+ */
+async function resolveImageData(req) {
+  if (req.file) {
+    if (!req.file.buffer) {
+      const err = new Error('Image file is corrupted or empty');
+      err.statusCode = 400;
+      err.code = 'INVALID_IMAGE_FILE';
+      throw err;
+    }
+
+    try {
+      return await uploadImage(req.file.buffer, 'eso/posts');
+    } catch (uploadError) {
+      console.error('[Upload Error]', uploadError);
+      const err = new Error('Failed to upload image');
+      err.statusCode = 500;
+      err.code = 'IMAGE_UPLOAD_FAILED';
+      throw err;
+    }
+  }
+
+  const rawUrl = req.body.image_url || (typeof req.body.image === 'string' ? req.body.image : req.body.image?.url);
+  if (
+    rawUrl &&
+    typeof rawUrl === 'string' &&
+    !rawUrl.startsWith('blob:') &&
+    (rawUrl.startsWith('http://') || rawUrl.startsWith('https://') || rawUrl.startsWith('data:image/'))
+  ) {
+    return { url: rawUrl };
+  }
+
+  return null;
+}
+
+/**
  * Create a new post
  * POST /api/posts
  * @param {Object} req - Express request object
@@ -21,31 +59,7 @@ export async function createPost(req, res, next) {
     const authorId = req.user.id;
 
     // Handle image upload if present
-    let imageData = null;
-    if (req.file) {
-      // Validate that file buffer exists
-      if (!req.file.buffer) {
-        const err = new Error('Image file is corrupted or empty');
-        err.statusCode = 400;
-        err.code = 'INVALID_IMAGE_FILE';
-        throw err;
-      }
-      
-      try {
-        imageData = await uploadImage(req.file.buffer, 'eso/posts');
-      } catch (uploadError) {
-        console.error('[Upload Error]', uploadError);
-        const err = new Error('Failed to upload image');
-        err.statusCode = 500;
-        err.code = 'IMAGE_UPLOAD_FAILED';
-        throw err;
-      }
-    } else if (req.body.image_url || req.body.image) {
-      const urlStr = req.body.image_url || (typeof req.body.image === 'string' ? req.body.image : req.body.image?.url);
-      if (urlStr && typeof urlStr === 'string' && !urlStr.startsWith('blob:')) {
-        imageData = { url: urlStr };
-      }
-    }
+    const imageData = await resolveImageData(req);
 
     // Create post via service
     const post = await postService.createPost(
@@ -160,26 +174,29 @@ export async function getPostById(req, res, next) {
 export async function updatePost(req, res, next) {
   try {
     const { id } = req.params;
-    const { content } = req.body;
+    const { content, title, category, circleId, removeImage } = req.body;
     const userId = req.user.id;
 
     // Prepare updates object
-    const updates = { content };
+    const updates = {
+      ...(content !== undefined && { content }),
+      ...(title !== undefined && { title }),
+      ...(category !== undefined && { category }),
+      ...(circleId !== undefined && { circleId }),
+      ...(removeImage === true || removeImage === 'true' ? { removeImage: true } : {}),
+    };
 
-    // Handle image upload if present
-    if (req.file) {
-      const imageData = {
-        url: req.file.path, // Cloudinary URL
-        publicId: req.file.filename, // Cloudinary public ID for deletion
-      };
+    // Handle image upload if present (using memoryStorage buffer -> Cloudinary helper)
+    const imageData = await resolveImageData(req);
+    if (imageData) {
       updates.imageData = imageData;
     }
 
     // Update post via service (ownership verified in service)
     const post = await postService.updatePost(id, updates, userId);
 
-    // Sanitize response with userId to show isAuthor flag
-    const sanitized = sanitizePost(post, { userId });
+    // Sanitize response with userId and circle name to preserve card state
+    const sanitized = sanitizePost(post, { userId, includeCircleName: true });
 
     res.status(200).json(createSuccessResponse(sanitized, 'Post updated successfully'));
   } catch (error) {

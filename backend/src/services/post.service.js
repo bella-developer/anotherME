@@ -403,17 +403,93 @@ export async function updatePost(postId, updates, userId) {
   }
 
   // Update content if provided
-  if (updates.content) {
+  if (updates.content !== undefined && updates.content !== '') {
     post.content = updates.content;
     post.contentSanitized = sanitizePostContent(updates.content);
   }
 
-  // Update image if provided
+  // Update title if provided (empty string clears title)
+  if (updates.title !== undefined) {
+    post.title = updates.title ? updates.title.trim() : null;
+  }
+
+  // Update category if provided
+  if (updates.category) {
+    post.category = updates.category;
+  }
+
+  // Update circle if provided and changed
+  if (updates.circleId) {
+    let mongoCircleId;
+    try {
+      mongoCircleId = decodeOpaqueId(updates.circleId);
+      if (!mongoose.Types.ObjectId.isValid(mongoCircleId)) {
+        throw new Error('Invalid ObjectId format');
+      }
+    } catch (error) {
+      const err = new Error('Invalid circle ID');
+      err.statusCode = 400;
+      err.code = 'INVALID_CIRCLE_ID';
+      throw err;
+    }
+
+    const previousCircleId = post.circleId?.toString();
+    if (mongoCircleId.toString() !== previousCircleId) {
+      const targetCircle = await Circle.findById(mongoCircleId);
+      if (!targetCircle) {
+        const err = new Error('Circle not found');
+        err.statusCode = 404;
+        err.code = 'CIRCLE_NOT_FOUND';
+        throw err;
+      }
+
+      if (targetCircle.room && post.room && targetCircle.room !== post.room) {
+        const err = new Error('Circle does not belong to this room');
+        err.statusCode = 400;
+        err.code = 'INVALID_CIRCLE_ROOM';
+        throw err;
+      }
+
+      post.circleId = mongoCircleId;
+      post.circles = [{
+        circleId: mongoCircleId,
+        name: targetCircle.name,
+        color: '#D97757',
+        icon: '⬢'
+      }];
+
+      if (post.isCircleTopic) {
+        post.isCircleTopic = false;
+        post.circleTopicSetAt = null;
+        post.circleTopicSetBy = null;
+      }
+
+      if (previousCircleId) {
+        Circle.findByIdAndUpdate(previousCircleId, { $inc: { postCount: -1 } }).catch(err => {
+          console.error('Failed to decrement previous circle post count:', err);
+        });
+      }
+      Circle.findByIdAndUpdate(mongoCircleId, { $inc: { postCount: 1 } }).catch(err => {
+        console.error('Failed to increment target circle post count:', err);
+      });
+    }
+  }
+
+  // Update or remove image
   if (updates.imageData) {
     post.image = updates.imageData;
+    post.image_url = updates.imageData.url || (typeof updates.imageData === 'string' ? updates.imageData : null);
+  } else if (updates.removeImage) {
+    post.image = { url: null, publicId: null, width: null, height: null, format: null };
+    post.image_url = null;
   }
 
   await post.save();
+
+  await post.populate([
+    { path: 'circles.circleId', select: 'name description room' },
+    { path: 'circleId', select: 'name room' }
+  ]);
 
   return post;
 }

@@ -158,7 +158,7 @@ export const updatePost = async (postId, postData) => {
     }
 
     // Validate content length if provided
-    if (postData.content && (postData.content.length < 10 || postData.content.length > 5000)) {
+    if (postData.content !== undefined && (postData.content.trim().length < 10 || postData.content.trim().length > 5000)) {
       throw new Error('Content must be between 10 and 5000 characters');
     }
 
@@ -179,19 +179,27 @@ export const updatePost = async (postId, postData) => {
       formData.append('circleId', postData.circleId);
     }
     if (postData.image) {
-      formData.append('image', postData.image);
+      if (typeof File !== 'undefined' && postData.image instanceof File) {
+        formData.append('image', postData.image);
+      } else if (typeof Blob !== 'undefined' && postData.image instanceof Blob) {
+        formData.append('image', postData.image);
+      } else if (typeof postData.image === 'string' && !postData.image.startsWith('blob:')) {
+        formData.append('image_url', postData.image);
+      }
+    } else if (postData.removeImage) {
+      formData.append('removeImage', 'true');
     }
 
     const response = await apiClient.patch(`/posts/${postId}`, formData);
     // Note: Don't set Content-Type manually for FormData
     // Axios will automatically set multipart/form-data with the correct boundary
     
-    // Validate response structure
-    if (!response.data || !response.data.id) {
+    // Validate response structure (API returns { status: 'success', data: {...}, message: '...' })
+    if (!response.data?.data || !response.data.data.id) {
       throw new Error('Invalid response structure from server');
     }
 
-    return response.data;
+    return response.data.data;
   } catch (error) {
     throw {
       message: error.message || 'Failed to update post',

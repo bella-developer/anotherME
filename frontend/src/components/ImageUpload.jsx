@@ -1,5 +1,6 @@
 import { useState, useRef, useEffect } from 'react';
 import { FaImage, FaTimes } from 'react-icons/fa';
+import { Plus } from 'lucide-react';
 
 /**
  * ImageUpload Component
@@ -125,6 +126,51 @@ const ImageUpload = ({ onImageSelect, onImageSelected, onImageRemove, disabled =
       fileInputRef.current.click();
     }
   };
+
+  if (variant === 'pill') {
+    return (
+      <div className="relative inline-flex items-center flex-shrink-0">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+          onChange={handleFileChange}
+          className="hidden"
+          disabled={disabled}
+        />
+        {!preview ? (
+          <button
+            type="button"
+            onClick={handleClick}
+            disabled={disabled}
+            className="w-8 h-8 rounded-full flex items-center justify-center bg-white/[0.06] border border-white/[0.08] text-[#928B91] hover:text-[#E7DED5] hover:bg-white/[0.12] hover:border-white/20 transition-all disabled:opacity-30 cursor-pointer"
+            title="Attach image or GIF (max 5MB)"
+            aria-label="Attach image or GIF"
+          >
+            <Plus size={15} strokeWidth={2} />
+          </button>
+        ) : (
+          <div className="relative inline-flex items-center gap-1 p-0.5 rounded-full border border-white/15 bg-white/[0.08]">
+            <img
+              src={preview}
+              alt="Attachment"
+              className="w-7 h-7 object-cover rounded-full"
+            />
+            <button
+              type="button"
+              onClick={handleRemove}
+              disabled={disabled}
+              className="w-4 h-4 rounded-full flex items-center justify-center bg-black/75 hover:bg-red-500 text-white/85 hover:text-white transition-all text-[8px] cursor-pointer"
+              title="Remove attachment"
+              aria-label="Remove attachment"
+            >
+              <FaTimes size={8} />
+            </button>
+          </div>
+        )}
+      </div>
+    );
+  }
 
   if (variant === 'tiny') {
     return (

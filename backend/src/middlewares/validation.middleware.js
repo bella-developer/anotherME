@@ -89,6 +89,17 @@ export const validateLogin = [
   handleValidationErrors,
 ];
 
+const POST_CATEGORIES = [
+  // Dark Room categories
+  'CONFESSION', 'REGRET', 'DARK',
+  // Fantasy Room categories
+  'CREATIVE', 'DAYDREAM', 'FUNNY', 'FUTURISTIC',
+  // Philo Room categories
+  'SPIRITUAL', 'SHADOW', 'DEEP',
+  // Legacy categories
+  'LOSS', 'SOLITUDE', 'HOPE', 'FEAR', 'GRIEF', 'ANXIETY', 'LONELINESS',
+];
+
 /**
  * Validation schemas for post endpoints
  */
@@ -125,16 +136,7 @@ export const validateCreatePost = [
     .withMessage('Category is required')
     .isString()
     .withMessage('Category must be a string')
-    .isIn([
-      // Dark Room categories
-      'CONFESSION', 'REGRET', 'DARK',
-      // Fantasy Room categories
-      'CREATIVE', 'DAYDREAM', 'FUNNY', 'FUTURISTIC',
-      // Philo Room categories
-      'SPIRITUAL', 'SHADOW', 'DEEP',
-      // Legacy categories
-      'LOSS', 'SOLITUDE', 'HOPE', 'FEAR', 'GRIEF', 'ANXIETY', 'LONELINESS'
-    ])
+    .isIn(POST_CATEGORIES)
     .withMessage('Invalid category'),
   handleValidationErrors,
 ];
@@ -145,9 +147,26 @@ export const validateUpdatePost = [
     .optional()
     .isString()
     .withMessage('Content must be a string')
+    .trim()
     .isLength({ min: 10, max: 5000 })
-    .withMessage('Content must be between 10 and 5000 characters')
+    .withMessage('Content must be between 10 and 5000 characters'),
+  body('title')
+    .optional()
+    .isString()
+    .withMessage('Title must be a string')
+    .isLength({ max: 200 })
+    .withMessage('Title must not exceed 200 characters')
     .trim(),
+  body('category')
+    .optional()
+    .isString()
+    .withMessage('Category must be a string')
+    .isIn(POST_CATEGORIES)
+    .withMessage('Invalid category'),
+  body('circleId')
+    .optional()
+    .isString()
+    .withMessage('Circle ID must be a string'),
   handleValidationErrors,
 ];
 
