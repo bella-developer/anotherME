@@ -9,7 +9,7 @@ const apiClient = axios.create({
   headers: {
     'Content-Type': 'application/json',
   },
-  timeout: 10000, // 10 second timeout
+  timeout: 30000, // 30 second timeout — accounts for Render cold starts & image uploads
   withCredentials: true, // Send cookies with requests (backwards compatibility)
 });
 
@@ -97,12 +97,24 @@ apiClient.interceptors.response.use(
           silent: true, // Flag to suppress error display
         });
       }
+
+      // Don't redirect to login if this is a background session check
+      const isSessionCheck = originalRequest.url?.includes('/auth/session');
       
       // Try to refresh the token
       const refreshToken = localStorage.getItem('refreshToken');
       
       if (!refreshToken) {
-        // No refresh token available - redirect to login
+        // No refresh token — if this is a background session check, fail silently
+        if (isSessionCheck) {
+          return Promise.reject({
+            message: 'No active session',
+            code: 'UNAUTHORIZED',
+            status: 401,
+            silent: true,
+          });
+        }
+        // Otherwise clear and redirect
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
         window.location.href = '/login';
@@ -161,12 +173,17 @@ apiClient.interceptors.response.use(
         
         localStorage.removeItem('accessToken');
         localStorage.removeItem('refreshToken');
-        window.location.href = '/login';
+
+        // Don't forcibly redirect if this was a background session check
+        if (!isSessionCheck) {
+          window.location.href = '/login';
+        }
         
         return Promise.reject({
           message: 'Session expired. Please log in again.',
           code: 'REFRESH_FAILED',
           status: 401,
+          silent: isSessionCheck,
         });
       }
     }

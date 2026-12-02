@@ -131,6 +131,11 @@ export async function getSession() {
       user,
     };
   } catch (error) {
+    // Mark 401 session-check failures as silent so the auth slice
+    // doesn't surface a visible error — the user simply isn't logged in.
+    if (error?.status === 401 || error?.code === 'UNAUTHORIZED' || error?.code === 'SESSION_EXPIRED') {
+      throw { ...error, silent: true };
+    }
     throw error;
   }
 }

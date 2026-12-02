@@ -1,11 +1,12 @@
 
 
-import { useState, useEffect } from 'react';
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion, useReducedMotion } from 'framer-motion';
 import Layout from '../components/Layout';
 import PageTransition from '../components/PageTransition';
 import HomeTour from '../components/HomeTour';
+import RoomDottedMotion from '../components/RoomDottedMotion';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 const rooms = [
@@ -15,8 +16,6 @@ const rooms = [
     tagline: 'Put it down.',
     description: 'confession, regrests and dark thoughts',
     path: '/rooms/dark',
-    gif:
-      'https://res.cloudinary.com/dbtm7etag/image/upload/v1792502428/converted_twbyo4.gif',
     glowColor: '#DC2626',
     glowRGB: '220, 38, 38',
     number: '01',
@@ -27,8 +26,6 @@ const rooms = [
     tagline: 'Let your mind wander.',
     description: 'day dreams, vibes, creative expression',
     path: '/rooms/fantasy',
-    gif:
-      'https://res.cloudinary.com/dbtm7etag/image/upload/v1792502433/converted_1_ik5xbs.gif',
     glowColor: '#FF7A1A',
     glowRGB: '255, 122, 26',
     number: '02',
@@ -39,8 +36,6 @@ const rooms = [
     tagline: 'Think freely.',
     description: 'uncomfortable questions, controversies',
     path: '/rooms/philo',
-    gif:
-      'https://res.cloudinary.com/dbtm7etag/image/upload/v1792502429/converted_2_neetec.gif',
     glowColor: '#7B61FF',
     glowRGB: '123, 97, 255',
     number: '03',
@@ -123,17 +118,9 @@ function Home() {
                   {/* Layer 1: Outer bronze architectural sill */}
                   <span className="eso-room__frame-outer" aria-hidden="true" />
 
-                  {/* Layer 2: Room scene with lower-third colored title & enter overlay */}
+                  {/* Layer 2: Room scene with dotted motion canvas & title overlay */}
                   <span className="eso-room__scene">
-                    <img
-                      src={room.gif}
-                      alt={room.name}
-                      className="eso-room__video"
-                      loading="lazy"
-                      decoding="async"
-                      fetchPriority={index === 0 ? 'high' : 'auto'}
-                      aria-hidden="true"
-                    />
+                    <RoomDottedMotion roomId={room.id} />
                     <span className="eso-room__scene-shade" aria-hidden="true" />
                     <span className="eso-room__overlay-label">
                       <h2>{room.name}</h2>
@@ -294,19 +281,6 @@ function Home() {
             transition: box-shadow .4s ease;
           }
 
-          .eso-room__video {
-            position: absolute;
-            inset: 0;
-            display: block;
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            object-position: center;
-            filter: brightness(.68) contrast(1.08) saturate(.75);
-            transform: scale(1.01);
-            transition: filter .8s ease, transform 1.1s cubic-bezier(.2,.7,.2,1);
-          }
-
           .eso-room__scene-shade {
             position: absolute;
             inset: 0;
@@ -339,20 +313,6 @@ function Home() {
           .eso-room.is-hovered .eso-room__scene,
           .eso-room__portal:focus-visible .eso-room__scene {
             box-shadow: inset 0 0 28px rgba(0, 0, 0, .85);
-          }
-
-          .eso-room__portal:hover .eso-room__video,
-          .eso-room.is-hovered .eso-room__video,
-          .eso-room__portal:focus-visible .eso-room__video {
-            filter: brightness(.78) contrast(1.1) saturate(.86);
-            transform: scale(1.075);
-          }
-
-          .eso-room__portal:hover .eso-room__open-mark,
-          .eso-room.is-hovered .eso-room__open-mark,
-          .eso-room__portal:focus-visible .eso-room__open-mark {
-            opacity: 1;
-            transform: translate(0, 0);
           }
 
           .eso-room__portal:focus-visible {
@@ -506,7 +466,6 @@ function Home() {
             .eso-room__portal,
             .eso-room__frame-outer,
             .eso-room__scene,
-            .eso-room__video,
             .eso-enter {
               transition: none !important;
             }

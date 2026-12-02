@@ -28,11 +28,12 @@ export function useAuth() {
   const error = useSelector(selectAuthError);
 
   /**
-   * Initialize auth state from session on mount
+   * Initialize auth state from session on mount — only if we haven't
+   * checked yet this session. Prevents every mounted component that
+   * uses useAuth() from firing a duplicate session request.
    */
   useEffect(() => {
-    // Only attempt to restore session if not already authenticated
-    if (!isAuthenticated && !loading) {
+    if (!auth.sessionChecked && !loading) {
       dispatch(getSessionAction());
     }
   }, []); // Run once on mount
