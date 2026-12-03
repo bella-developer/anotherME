@@ -14,12 +14,12 @@ function Privacy() {
     {
       id: 'usage',
       title: 'How It\'s Used',
-      content: 'Authentication, profile display, and community interactions only.'
+      content: 'Authentication, profile, and community interactions only.'
     },
     {
       id: 'security',
       title: 'Security',
-      content: 'Industry-standard encryption. Your data stays within ESO\'s infrastructure.'
+      content: 'all data is encrypted. Your data stays within ESO\'s infrastructure.'
     },
     {
       id: 'rights',
@@ -79,9 +79,7 @@ function Privacy() {
               >
                 Privacy Policy
               </h1>
-              <p className="text-xs" style={{ color: 'rgba(255, 255, 255, 0.5)' }}>
-                How We Protect Your Data
-              </p>
+              
             </div>
 
             {/* Content Sections - Compact Single Panel */}

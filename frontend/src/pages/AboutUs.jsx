@@ -50,10 +50,10 @@ function AboutUs() {
               
               <div className="space-y-3">
                 <h1 className="text-base tracking-[0.25em] uppercase font-light text-white/90 font-sans">
-                  Inner World, Finally Understood
+                  Inner World, Safe space
                 </h1>
                 <p className="text-xs leading-relaxed max-w-lg mx-auto text-white/50 font-sans">
-                  A quiet space for introverts, deep thinkers, and those who don't fit the mold
+                 for deep thinkers, introverts and those who don't fit the crowd
                 </p>
               </div>
             </div>

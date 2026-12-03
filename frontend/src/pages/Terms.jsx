@@ -84,9 +84,7 @@ function Terms() {
               >
                 Terms of Service
               </h1>
-              <p className="text-xs" style={{ color: 'rgba(255, 255, 255, 0.5)' }}>
-                Platform Guidelines
-              </p>
+              
             </div>
 
             {/* Terms Sections - Compact Single Panel */}
@@ -127,30 +125,7 @@ function Terms() {
                   </div>
                 ))}
 
-                {/* Contact Section inside panel - Compact */}
-                <div 
-                  className="mt-6 pt-6 text-center"
-                  style={{ borderTop: '1px solid rgba(255, 255, 255, 0.05)' }}
-                >
-                  <h2 
-                    className="text-sm font-bold mb-2"
-                    style={{ 
-                      color: '#ffffff',
-                      fontFamily: 'var(--font-heading)'
-                    }}
-                  >
-                    Legal Questions?
-                  </h2>
-                  <a 
-                    href="mailto:legal@eso.app" 
-                    className="text-xs transition-colors"
-                    style={{ color: 'rgba(167, 139, 250, 0.8)' }}
-                    onMouseEnter={(e) => e.currentTarget.style.color = 'rgba(167, 139, 250, 1)'}
-                    onMouseLeave={(e) => e.currentTarget.style.color = 'rgba(167, 139, 250, 0.8)'}
-                  >
-                    legal@eso.app
-                  </a>
-                </div>
+                
               </div>
             </div>
           </div>
