@@ -6,7 +6,7 @@ import { motion, useReducedMotion } from 'framer-motion';
 import Layout from '../components/Layout';
 import PageTransition from '../components/PageTransition';
 import HomeTour from '../components/HomeTour';
-import RoomDottedMotion from '../components/RoomDottedMotion';
+import RoomSceneImage from '../components/RoomSceneImage';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 const rooms = [
@@ -120,7 +120,7 @@ function Home() {
 
                   {/* Layer 2: Room scene with dotted motion canvas & title overlay */}
                   <span className="eso-room__scene">
-                    <RoomDottedMotion roomId={room.id} />
+                    <RoomSceneImage roomId={room.id} />
                     <span className="eso-room__scene-shade" aria-hidden="true" />
                     <span className="eso-room__overlay-label">
                       <h2>{room.name}</h2>
