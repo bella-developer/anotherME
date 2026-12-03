@@ -447,7 +447,7 @@ function Landing() {
               color: 'var(--text-primary)',
               lineHeight: 'var(--leading-tight)'
             }}>
-              unique ideas, dark confessions, fantasies and creativity
+              confessions, regrets, fantasies and philosophy
             </h2>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button

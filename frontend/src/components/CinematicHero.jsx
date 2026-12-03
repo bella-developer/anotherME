@@ -82,8 +82,8 @@ const FRAMES = [
   { 
     id:'philo-questioning', 
     number:'06', 
-    video:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796285849/questn_afgesq.gif', 
-    mobileVideo:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796285849/questn_afgesq.gif', 
+    video:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796294127/questnn_pjv5tp.gif', 
+    mobileVideo:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796294127/questnn_pjv5tp.gif', 
     title:'QUESTIONING', 
     shortTitle:'QUESTIONING', 
     tagline:'controversies, uncomfortable facts.', 
@@ -96,8 +96,8 @@ const FRAMES = [
   { 
     id:'philo-truth', 
     number:'07', 
-    video:'https://res.cloudinary.com/dbtm7etag/image/upload/v1792410949/frame7_dnusjj.gif', 
-    mobileVideo:'https://res.cloudinary.com/dbtm7etag/image/upload/v1792410949/frame7_dnusjj.gif', 
+    video:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796295490/trth_swhrsy.gif', 
+    mobileVideo:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796295490/trth_swhrsy.gif', 
     title:'TRUTH', 
     shortTitle:'TRUTH', 
     tagline:'seeek the truth.', 
