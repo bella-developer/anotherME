@@ -442,7 +442,7 @@ function Landing() {
             <p className="text-xs tracking-ultra uppercase mb-8" style={{ color: 'var(--text-quaternary)' }}>
               Enjoy ESO
             </p>
-            <h2 className="text-3xl md:text-4xl font-light mb-12" style={{ 
+            <h2 className="text-xl md:text-xl font-light mb-12" style={{ 
               letterSpacing: 'var(--tracking-tight)',
               color: 'var(--text-primary)',
               lineHeight: 'var(--leading-tight)'
