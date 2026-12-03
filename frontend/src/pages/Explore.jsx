@@ -87,7 +87,7 @@ function Explore() {
           >
             <h2 className="text-3xl md:text-4xl font-bold mb-4 tracking-wider">Safe Space for Inner Reflection</h2>
             <p className="text-white/60 text-sm max-w-2xl mx-auto">
-              Four unique rooms designed for different aspects of your inner world
+               Safe rooms designed for different aspects of your inner world
             </p>
           </motion.div>
 

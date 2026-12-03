@@ -219,7 +219,7 @@ function Landing() {
             className="text-center mb-24"
           >
             <p className="text-xs tracking-ultra uppercase mb-4" style={{ color: 'var(--text-quaternary)' }}>
-              Four Spaces
+              Safe Spaces
             </p>
             <h2 className="text-4xl md:text-5xl font-light mb-6" style={{ 
               letterSpacing: 'var(--tracking-tight)',
@@ -440,14 +440,14 @@ function Landing() {
             transition={{ delay: 0.3, duration: 0.9 }}
           >
             <p className="text-xs tracking-ultra uppercase mb-8" style={{ color: 'var(--text-quaternary)' }}>
-              Begin Your Journey
+              Enjoy ESO
             </p>
             <h2 className="text-3xl md:text-4xl font-light mb-12" style={{ 
               letterSpacing: 'var(--tracking-tight)',
               color: 'var(--text-primary)',
               lineHeight: 'var(--leading-tight)'
             }}>
-              Ideas deserve more than<br />comment sections
+              unique ideas, dark confessions, fantasies and creativity
             </h2>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <button

@@ -18,7 +18,7 @@ import PropTypes from 'prop-types';
 const ROOM_IMAGES = {
   dark:    'https://res.cloudinary.com/dbtm7etag/image/upload/v1796278026/dark-room_puabe8.png',
   fantasy: 'https://res.cloudinary.com/dbtm7etag/image/upload/v1796278029/fantasy-room_gqzraq.png',
-  philo:   'https://res.cloudinary.com/dbtm7etag/image/upload/v1796278026/philo-room_j05wl1.png',
+  philo:   'https://res.cloudinary.com/dbtm7etag/image/upload/v1796283503/pphii_z3sfnc.png',
 };
 
 // dot accent per room  [r, g, b]  — null means no accent dots
