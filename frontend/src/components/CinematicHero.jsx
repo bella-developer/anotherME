@@ -11,8 +11,8 @@ const FRAMES = [
   { 
     id:'welcome', 
     number:'01', 
-    video:'https://res.cloudinary.com/dbtm7etag/image/upload/v1795770497/eso-moment_jiitee.gif', 
-    mobileVideo:'https://res.cloudinary.com/dbtm7etag/image/upload/v1795770497/eso-moment_jiitee.gif', 
+    video:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796285848/momento_gajar0.gif', 
+    mobileVideo:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796285848/momento_gajar0.gif', 
     title:'THE MOMENTS PALACE', 
     shortTitle:'MOMENTS', 
     tagline:'life exprience, moments.', 
@@ -82,8 +82,8 @@ const FRAMES = [
   { 
     id:'philo-questioning', 
     number:'06', 
-    video:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796283503/pphii_z3sfnc.png', 
-    mobileVideo:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796283503/pphii_z3sfnc.png', 
+    video:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796285849/questn_afgesq.gif', 
+    mobileVideo:'https://res.cloudinary.com/dbtm7etag/image/upload/v1796285849/questn_afgesq.gif', 
     title:'QUESTIONING', 
     shortTitle:'QUESTIONING', 
     tagline:'controversies, uncomfortable facts.', 
