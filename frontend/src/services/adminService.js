@@ -156,13 +156,15 @@ export const fetchTopWriters = async () => {
 
 /**
  * Create an EventSource connected to the admin SSE live stream.
- * The JWT access token is passed as a query param because EventSource
- * cannot set custom headers.
+ * Uses the same URL pattern as the rest of the app — VITE_API_URL env var
+ * when deployed, falling back to the known Render backend URL.
+ *
+ * EventSource cannot set custom headers, so the JWT is passed as ?token=
  *
  * @param {string} token - JWT access token
  * @returns {EventSource}
  */
 export function createAdminEventSource(token) {
-  const base = import.meta.env.VITE_API_URL || 'http://localhost:5000/api';
-  return new EventSource(`${base}/admin/live?token=${encodeURIComponent(token)}`);
+  const base = (import.meta.env.VITE_API_URL || 'https://anotherme-backend.onrender.com').replace(/\/$/, '');
+  return new EventSource(`${base}/api/admin/live?token=${encodeURIComponent(token)}`);
 }
