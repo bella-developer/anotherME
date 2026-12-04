@@ -9,6 +9,7 @@ import ConfirmDialog from './ConfirmDialog';
 import { toggleBookmark } from '../features/sanctuarySlice';
 import { useToast } from '../contexts/ToastContext';
 import { extractPostTitle } from '../utils/postTitle';
+import RichTextRenderer from './RichTextRenderer';
 
 /**
  * Dark Room Card Component
@@ -154,24 +155,13 @@ function DarkRoomCard({ post, onReaction, onEdit, onDelete }) {
           className="text-xs sm:text-sm leading-relaxed mb-3 text-[#E7DED5]"
           style={{ lineHeight: '1.75' }}
         >
-          {post.content && (() => {
-            const tempDiv = document.createElement('div');
-            tempDiv.innerHTML = post.content;
-            const plainText = tempDiv.textContent || tempDiv.innerText || '';
-            
-            const paragraphs = plainText.includes('\n\n') 
-              ? plainText.split('\n\n').filter(p => p.trim())
-              : plainText.split('\n').filter(p => p.trim());
-            
-            return paragraphs.map((paragraph, index) => (
-              <p
-                key={index}
-                className="mb-3 last:mb-0"
-              >
-                {paragraph}
-              </p>
-            ));
-          })()}
+          {post.content && (
+            <RichTextRenderer
+              content={post.content}
+              accentColor="#B44A4A"
+              className="text-[#E7DED5]"
+            />
+          )}
         </div>
 
         {/* Attached Circle: right half with smaller space consumption, thinner premium look */}

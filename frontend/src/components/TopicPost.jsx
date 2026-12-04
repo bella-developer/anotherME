@@ -1,4 +1,5 @@
 import PropTypes from 'prop-types';
+import RichTextRenderer from './RichTextRenderer';
 
 /**
  * TopicPost Component
@@ -66,9 +67,14 @@ function TopicPost({ post }) {
           </h2>
         )}
         <div
-          className="text-xs sm:text-[13px] leading-relaxed text-[#E7DED5] space-y-1.5 font-sans [&_p]:m-0"
-          dangerouslySetInnerHTML={{ __html: post.content }}
-        />
+          className="text-xs sm:text-[13px] leading-relaxed text-[#E7DED5] space-y-1.5 font-sans"
+        >
+          <RichTextRenderer
+            content={post.content}
+            accentColor={roomColor}
+            className="text-[#E7DED5]"
+          />
+        </div>
 
         {/* Compact Image Display */}
         {post.image?.url && (

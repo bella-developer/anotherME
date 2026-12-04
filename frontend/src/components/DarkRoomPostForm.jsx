@@ -6,6 +6,7 @@ import ImageUpload from './ImageUpload';
 import useReducedMotion from '../hooks/useReducedMotion';
 import { getEditingPostDefaults, hasRemovedPostImage } from '../utils/postForm';
 import { X } from 'lucide-react';
+import RichTextEditor from './RichTextEditor';
 
 /**
  * Dark Room Post Form Component
@@ -22,6 +23,7 @@ const DarkRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCirc
   const [circleError, setCircleError] = useState('');
 
   const [formData, setFormData] = useState({
+    title: '',
     content: '',
     room: 'dark',
     circleId: '',
@@ -45,6 +47,7 @@ const DarkRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCirc
   useEffect(() => {
     if (!isOpen) {
       setFormData({
+        title: '',
         content: '',
         room: 'dark',
         circleId: '',
@@ -56,7 +59,7 @@ const DarkRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCirc
       setCircleError('');
       dispatch(clearError());
     } else if (isOpen && editingPost) {
-      setFormData(getEditingPostDefaults(editingPost, false));
+      setFormData(getEditingPostDefaults(editingPost, true));
     }
   }, [isOpen, editingPost, dispatch]);
 
@@ -206,33 +209,44 @@ const DarkRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCirc
             ))}
           </div>
 
-          {/* Content */}
-          <textarea
-            name="content"
-            placeholder="Share what's in the dark..."
-            value={formData.content}
+          {/* Title */}
+          <input
+            type="text"
+            name="title"
+            placeholder="Title (optional)"
+            value={formData.title}
             onChange={handleChange}
             disabled={loading}
-            className="w-full px-3 py-2.5 rounded text-xs resize-none transition-all disabled:opacity-50"
-            rows={5}
+            className="w-full px-3 py-2 rounded text-xs transition-all disabled:opacity-50"
             style={{
               background: '#111117',
               border: '1px solid #292630',
               color: '#E7DED5',
-              lineHeight: '1.6',
             }}
             onFocus={(e) => e.target.style.borderColor = '#B44A4A'}
             onBlur={(e) => e.target.style.borderColor = '#292630'}
           />
-          <div className="flex items-center justify-between -mt-2 px-1">
-            <span className="text-[10px]" style={{
-              color: contentValidation.status === 'valid' ? '#42B89A' : 
-                     contentValidation.status === 'tooShort' ? '#D6A45F' : 
-                     contentValidation.status === 'tooLong' ? '#B44A4A' : '#928B91'
-            }}>
-              {contentValidation.message}
-            </span>
-            <span className="text-[10px] text-[#928B91]">{formData.content.length}</span>
+
+          {/* Content */}
+          <div>
+            <RichTextEditor
+              value={formData.content}
+              onChange={(val) => setFormData(prev => ({ ...prev, content: val }))}
+              placeholder="Share what's in the dark..."
+              disabled={loading}
+              rows={5}
+              accentColor="#B44A4A"
+            />
+            <div className="flex items-center justify-between mt-1 px-1">
+              <span className="text-[10px]" style={{
+                color: contentValidation.status === 'valid' ? '#42B89A' : 
+                       contentValidation.status === 'tooShort' ? '#D6A45F' : 
+                       contentValidation.status === 'tooLong' ? '#B44A4A' : '#928B91'
+              }}>
+                {contentValidation.message}
+              </span>
+              <span className="text-[10px] text-[#928B91]">{formData.content.length}</span>
+            </div>
           </div>
 
           {/* Image Upload */}

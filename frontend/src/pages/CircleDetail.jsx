@@ -462,7 +462,7 @@ function CircleDetail() {
                 <p className="text-[#BEB7BD] text-sm font-sans">No messages yet. Start the conversation below.</p>
               </div>
             ) : (
-              commentTree.map(comment => (
+              commentTree.map((comment, idx) => (
                 <CommentItem 
                   key={comment.id} 
                   comment={comment} 
@@ -470,6 +470,8 @@ function CircleDetail() {
                   circleId={id} 
                   accent={accent}
                   topicAuthorUsername={activeTopicPost?.author?.username}
+                  messageIndex={idx}
+                  room={circle?.room}
                 />
               ))
             )}
@@ -632,7 +634,7 @@ function getUserColor(username) {
   return colors[Math.abs(hash) % colors.length];
 }
 
-function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) {
+function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, messageIndex = 0, room }) {
   const { user } = useSelector(selectAuth);
   const [showReplyForm, setShowReplyForm] = useState(false);
   const [replyContent, setReplyContent] = useState('');
@@ -721,7 +723,17 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
   const handleReplyKey = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleReplySubmit(e); } };
 
   const isReply = depth > 0;
-  const alignRight = isOwnComment;
+  // Top-level messages alternate: even index (0, 2, 4…) = left, odd (1, 3, 5…) = right
+  // Replies always align left for readability
+  const alignRight = isReply ? false : messageIndex % 2 !== 0;
+
+  // Room-specific accent for right-side bubbles
+  const roomBubbleAccent = room === 'philo'
+    ? '#7771D9'
+    : room === 'fantasy'
+    ? '#DB762E'
+    : '#B44A4A'; // dark room (default)
+
   const shortAuthorName = formatThreeLetterName(comment.author);
 
   return (
@@ -732,10 +744,10 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
         <div
           className={`${isReply ? 'w-6 h-6 text-[10px]' : 'w-8 h-8 text-xs'} rounded-full flex items-center justify-center flex-shrink-0 font-bold border mt-5 transition-transform duration-200 group-hover:scale-105`}
           style={{
-            backgroundColor: alignRight ? `${accent}26` : `${userColor}20`,
+            backgroundColor: alignRight ? `${roomBubbleAccent}26` : `${userColor}20`,
             color: alignRight ? '#F5EFE9' : userColor,
-            borderColor: alignRight ? `${accent}70` : `${userColor}55`,
-            boxShadow: alignRight ? `0 0 12px ${accent}28` : `0 0 10px ${userColor}20`,
+            borderColor: alignRight ? `${roomBubbleAccent}70` : `${userColor}55`,
+            boxShadow: alignRight ? `0 0 12px ${roomBubbleAccent}28` : `0 0 10px ${userColor}20`,
           }}
         >
           {shortAuthorName.charAt(0)}
@@ -753,9 +765,9 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
               <span
                 className="px-1.5 py-0.5 rounded-full text-[8px] font-bold uppercase tracking-wider font-mono"
                 style={{
-                  backgroundColor: `${accent}20`,
-                  color: accent,
-                  border: `1px solid ${accent}45`,
+                  backgroundColor: `${roomBubbleAccent}20`,
+                  color: roomBubbleAccent,
+                  border: `1px solid ${roomBubbleAccent}45`,
                 }}
               >
                 Topic Author
@@ -766,9 +778,9 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
               <span
                 className="px-1.5 py-0.5 rounded-full text-[8px] font-semibold uppercase tracking-wider font-mono"
                 style={{
-                  backgroundColor: `${accent}18`,
-                  color: accent,
-                  border: `1px solid ${accent}40`,
+                  backgroundColor: `${roomBubbleAccent}18`,
+                  color: roomBubbleAccent,
+                  border: `1px solid ${roomBubbleAccent}40`,
                 }}
               >
                 You
@@ -801,15 +813,15 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
             }`}
             style={{
               background: alignRight
-                ? `linear-gradient(135deg, ${accent}33 0%, rgba(19, 18, 28, 0.94) 100%)`
-                : 'linear-gradient(135deg, rgba(22, 23, 36, 0.92) 0%, rgba(13, 13, 21, 0.94) 100%)',
+                ? `linear-gradient(135deg, ${roomBubbleAccent}44 0%, ${roomBubbleAccent}22 100%)`
+                : 'linear-gradient(135deg, rgba(38, 38, 48, 0.95) 0%, rgba(28, 28, 38, 0.97) 100%)',
               backdropFilter: 'blur(16px)',
               WebkitBackdropFilter: 'blur(16px)',
               border: alignRight
-                ? `1px solid ${accent}66`
+                ? `1px solid ${roomBubbleAccent}80`
                 : '1px solid rgba(255, 255, 255, 0.10)',
               boxShadow: alignRight
-                ? `0 6px 20px rgba(0, 0, 0, 0.42), 0 0 18px ${accent}1A`
+                ? `0 6px 20px rgba(0, 0, 0, 0.42), 0 0 18px ${roomBubbleAccent}2A`
                 : '0 6px 20px rgba(0, 0, 0, 0.38)',
             }}
           >
@@ -847,8 +859,8 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
                 disabled={reacting || isOwnComment}
                 className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full transition-colors"
                 style={{
-                  color: hasReacted('resonate') ? accent : '#928B91',
-                  backgroundColor: hasReacted('resonate') ? `${accent}18` : 'transparent',
+                  color: hasReacted('resonate') ? roomBubbleAccent : '#928B91',
+                  backgroundColor: hasReacted('resonate') ? `${roomBubbleAccent}18` : 'transparent',
                   cursor: isOwnComment ? 'not-allowed' : 'pointer',
                 }}
                 title={isOwnComment ? 'Cannot react to your own message' : 'Resonate'}
@@ -862,8 +874,8 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
                 disabled={reacting || isOwnComment}
                 className="inline-flex items-center gap-1 px-1.5 py-0.5 rounded-full transition-colors"
                 style={{
-                  color: hasReacted('echo') ? accent : '#928B91',
-                  backgroundColor: hasReacted('echo') ? `${accent}18` : 'transparent',
+                  color: hasReacted('echo') ? roomBubbleAccent : '#928B91',
+                  backgroundColor: hasReacted('echo') ? `${roomBubbleAccent}18` : 'transparent',
                   cursor: isOwnComment ? 'not-allowed' : 'pointer',
                 }}
                 title={isOwnComment ? 'Cannot react to your own message' : 'Echo'}
@@ -935,7 +947,7 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
                     disabled={(!replyContent.trim() && !replyImage) || submitting}
                     className="w-7 h-7 rounded-full flex items-center justify-center transition-all disabled:opacity-20 hover:scale-105 active:scale-95 flex-shrink-0 cursor-pointer"
                     style={{
-                      backgroundColor: (replyContent.trim() || replyImage) ? accent : 'rgba(255, 255, 255, 0.06)',
+                      backgroundColor: (replyContent.trim() || replyImage) ? roomBubbleAccent : 'rgba(255, 255, 255, 0.06)',
                       color: (replyContent.trim() || replyImage) ? '#ffffff' : 'rgba(255, 255, 255, 0.45)',
                     }}
                     title="Reply"
@@ -986,6 +998,8 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername }) 
               circleId={circleId}
               accent={accent}
               topicAuthorUsername={topicAuthorUsername}
+              messageIndex={0}
+              room={room}
             />
           ))}
         </div>

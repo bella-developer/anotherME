@@ -6,6 +6,7 @@ import ImageUpload from './ImageUpload';
 import useReducedMotion from '../hooks/useReducedMotion';
 import { getEditingPostDefaults, hasRemovedPostImage } from '../utils/postForm';
 import { X } from 'lucide-react';
+import RichTextEditor from './RichTextEditor';
 
 /**
  * Philo Room Post Form Component
@@ -227,32 +228,25 @@ const PhiloRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCir
           />
 
           {/* Content */}
-          <textarea
-            name="content"
-            placeholder="Share your reflection..."
-            value={formData.content}
-            onChange={handleChange}
-            disabled={loading}
-            className="w-full px-3 py-2.5 rounded text-xs resize-none transition-all disabled:opacity-50"
-            rows={5}
-            style={{
-              background: '#111117',
-              border: '1px solid #292630',
-              color: '#E7DED5',
-              lineHeight: '1.6',
-            }}
-            onFocus={(e) => e.target.style.borderColor = '#7771D9'}
-            onBlur={(e) => e.target.style.borderColor = '#292630'}
-          />
-          <div className="flex items-center justify-between -mt-2 px-1">
-            <span className="text-[10px]" style={{
-              color: contentValidation.status === 'valid' ? '#42B89A' : 
-                     contentValidation.status === 'tooShort' ? '#D6A45F' : 
-                     contentValidation.status === 'tooLong' ? '#B44A4A' : '#928B91'
-            }}>
-              {contentValidation.message}
-            </span>
-            <span className="text-[10px] text-[#928B91]">{formData.content.length}</span>
+          <div>
+            <RichTextEditor
+              value={formData.content}
+              onChange={(val) => setFormData(prev => ({ ...prev, content: val }))}
+              placeholder="Share your reflection..."
+              disabled={loading}
+              rows={5}
+              accentColor="#7771D9"
+            />
+            <div className="flex items-center justify-between mt-1 px-1">
+              <span className="text-[10px]" style={{
+                color: contentValidation.status === 'valid' ? '#42B89A' : 
+                       contentValidation.status === 'tooShort' ? '#D6A45F' : 
+                       contentValidation.status === 'tooLong' ? '#B44A4A' : '#928B91'
+              }}>
+                {contentValidation.message}
+              </span>
+              <span className="text-[10px] text-[#928B91]">{formData.content.length}</span>
+            </div>
           </div>
 
           {/* Image Upload */}
