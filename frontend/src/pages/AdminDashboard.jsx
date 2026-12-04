@@ -4,10 +4,13 @@ import useAuth from '../hooks/useAuth';
 import Layout from '../components/Layout';
 import { fetchStatistics, fetchDetailedUsers, fetchDetailedPosts, fetchDetailedCircles } from '../services/adminService';
 import { Users, FileText, Circle, MessageSquare, TrendingUp, Image, ChevronDown, ChevronUp } from 'lucide-react';
+import AdminLivePanel from '../components/AdminLivePanel';
 
 function AdminDashboard() {
   const { user, isAuthenticated, loading: authLoading } = useAuth();
   const navigate = useNavigate();
+  // Token is stored in localStorage by the API client (not in Redux state)
+  const token = localStorage.getItem('accessToken');
   const [stats, setStats] = useState(null);
   const [detailedUsers, setDetailedUsers] = useState([]);
   const [detailedPosts, setDetailedPosts] = useState([]);
@@ -234,6 +237,11 @@ function AdminDashboard() {
               +{stats.comments.new24h} last 24h
             </div>
           </div>
+        </div>
+
+        {/* Live Admin Panel */}
+        <div className="mb-8">
+          <AdminLivePanel token={token} />
         </div>
 
         {/* Detailed Users List */}

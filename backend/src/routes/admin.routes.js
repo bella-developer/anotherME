@@ -49,4 +49,29 @@ router.get('/circles',
   adminController.getDetailedCircles
 );
 
+/**
+ * GET /api/admin/live
+ * Server-Sent Events: real-time admin dashboard stream
+ * Note: auth can also be passed via ?token= query param (EventSource limitation)
+ */
+router.get('/live', authenticate, adminController.getAdminLiveStream);
+
+/**
+ * GET /api/admin/online-users
+ * REST fallback: users active in last 5 minutes
+ */
+router.get('/online-users', authenticate, readRateLimiter, adminController.getAdminOnlineUsers);
+
+/**
+ * GET /api/admin/top-engagers
+ * REST: top engagers by post + comment count last 24h
+ */
+router.get('/top-engagers', authenticate, readRateLimiter, adminController.getAdminTopEngagers);
+
+/**
+ * GET /api/admin/top-writers
+ * REST: top writers by post count last 7 days
+ */
+router.get('/top-writers', authenticate, readRateLimiter, adminController.getAdminTopWriters);
+
 export default router;

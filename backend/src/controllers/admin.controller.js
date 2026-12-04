@@ -3,6 +3,7 @@ import Post from '../models/Post.model.js';
 import Circle from '../models/Circle.model.js';
 import Comment from '../models/Comment.model.js';
 import { createSuccessResponse } from '../utils/response.utils.js';
+import { verifyAccessToken } from '../utils/jwt.utils.js';
 
 /**
  * Admin Controller
@@ -357,6 +358,354 @@ export async function getDetailedCircles(req, res, next) {
 
     res.status(200).json(
       createSuccessResponse({ circles: circlesWithStats }, 'Circle details retrieved successfully')
+    );
+  } catch (error) {
+    next(error);
+  }
+}
+
+// ---------------------------------------------------------------------------
+// Real-time / live admin endpoints
+// ---------------------------------------------------------------------------
+
+/**
+ * Helper: verify admin role, optionally bootstrapping req.user from ?token=
+ * Returns the user document or throws a 403 error.
+ */
+async function _requireAdminUser(req) {
+  // If req.user is not set yet (SSE via EventSource can't send headers),
+  // attempt to authenticate via query param token.
+  if (!req.user && req.query.token) {
+    try {
+      const decoded = verifyAccessToken(req.query.token);
+      const found = await User.findById(decoded.userId);
+      if (found) {
+        req.user = { id: found._id.toString(), username: found.username };
+      }
+    } catch (_err) {
+      // token invalid — fall through to 403 below
+    }
+  }
+
+  if (!req.user) {
+    const err = new Error('Access denied. Admin privileges required.');
+    err.statusCode = 403;
+    err.code = 'ADMIN_ACCESS_DENIED';
+    throw err;
+  }
+
+  const user = await User.findById(req.user.id);
+  if (!user || user.role !== 'admin') {
+    const err = new Error('Access denied. Admin privileges required.');
+    err.statusCode = 403;
+    err.code = 'ADMIN_ACCESS_DENIED';
+    throw err;
+  }
+  return user;
+}
+
+/**
+ * Build the live snapshot payload.
+ */
+async function _buildSnapshot() {
+  const now = new Date();
+  const fiveMinAgo = new Date(now - 5 * 60 * 1000);
+  const oneDayAgo = new Date(now - 24 * 60 * 60 * 1000);
+  const sevenDaysAgo = new Date(now - 7 * 24 * 60 * 60 * 1000);
+
+  // Online users (lastActive within 5 min)
+  const onlineUsers = await User.find(
+    { lastActive: { $gte: fiveMinAgo } },
+    { username: 1, lastActive: 1, _id: 0 }
+  )
+    .sort({ lastActive: -1 })
+    .limit(50)
+    .lean();
+
+  // New users / posts in last 24 h
+  const newUsers24h = await User.countDocuments({ createdAt: { $gte: oneDayAgo } });
+  const newPosts24h = await Post.countDocuments({ createdAt: { $gte: oneDayAgo } });
+
+  // Room engagement (posts + comments per room last 24 h)
+  const rooms = ['dark', 'fantasy', 'philo'];
+  const roomEngagement = await Promise.all(
+    rooms.map(async (room) => {
+      const posts = await Post.countDocuments({ room, createdAt: { $gte: oneDayAgo } });
+      // Comments tied to posts in this room
+      const postIds = await Post.find({ room, createdAt: { $gte: oneDayAgo } }).distinct('_id');
+      const comments = await Comment.countDocuments({
+        postId: { $in: postIds },
+        createdAt: { $gte: oneDayAgo },
+      });
+      return { room, posts, comments };
+    })
+  );
+
+  // Top engagers (last 24 h): combine Post + Comment counts per user
+  const [postEngagers, commentEngagers] = await Promise.all([
+    Post.aggregate([
+      { $match: { createdAt: { $gte: oneDayAgo } } },
+      { $group: { _id: '$authorId', postCount: { $sum: 1 } } },
+      {
+        $lookup: {
+          from: 'users',
+          localField: '_id',
+          foreignField: '_id',
+          as: 'user',
+        },
+      },
+      { $unwind: '$user' },
+      { $project: { username: '$user.username', postCount: 1, _id: 1 } },
+    ]),
+    Comment.aggregate([
+      { $match: { createdAt: { $gte: oneDayAgo } } },
+      { $group: { _id: '$authorId', commentCount: { $sum: 1 } } },
+      {
+        $lookup: {
+          from: 'users',
+          localField: '_id',
+          foreignField: '_id',
+          as: 'user',
+        },
+      },
+      { $unwind: '$user' },
+      { $project: { username: '$user.username', commentCount: 1, _id: 1 } },
+    ]),
+  ]);
+
+  // Merge post + comment counts by userId string
+  const engagerMap = new Map();
+  for (const p of postEngagers) {
+    const key = p._id.toString();
+    engagerMap.set(key, {
+      username: p.username,
+      postCount: p.postCount,
+      commentCount: 0,
+    });
+  }
+  for (const c of commentEngagers) {
+    const key = c._id.toString();
+    if (engagerMap.has(key)) {
+      engagerMap.get(key).commentCount = c.commentCount;
+    } else {
+      engagerMap.set(key, { username: c.username, postCount: 0, commentCount: c.commentCount });
+    }
+  }
+  const topEngagers = Array.from(engagerMap.values())
+    .map((e) => ({ ...e, totalEngagement: e.postCount + e.commentCount }))
+    .sort((a, b) => b.totalEngagement - a.totalEngagement)
+    .slice(0, 5);
+
+  // Top writers (last 7 d)
+  const topWriters = await Post.aggregate([
+    { $match: { createdAt: { $gte: sevenDaysAgo } } },
+    { $group: { _id: '$authorId', postCount: { $sum: 1 } } },
+    { $sort: { postCount: -1 } },
+    { $limit: 5 },
+    {
+      $lookup: {
+        from: 'users',
+        localField: '_id',
+        foreignField: '_id',
+        as: 'user',
+      },
+    },
+    { $unwind: '$user' },
+    { $project: { username: '$user.username', postCount: 1, _id: 0 } },
+  ]);
+
+  return {
+    onlineUsers,
+    newUsers24h,
+    newPosts24h,
+    roomEngagement,
+    topEngagers,
+    topWriters,
+    timestamp: new Date().toISOString(),
+  };
+}
+
+/**
+ * GET /api/admin/live
+ * Server-Sent Events endpoint for real-time admin dashboard data.
+ */
+export async function getAdminLiveStream(req, res, next) {
+  // Admin check (and optional token-based auth for EventSource)
+  let adminVerified = false;
+  try {
+    await _requireAdminUser(req);
+    adminVerified = true;
+  } catch (error) {
+    return next(error);
+  }
+
+  // Set SSE headers
+  res.setHeader('Content-Type', 'text/event-stream');
+  res.setHeader('Cache-Control', 'no-cache');
+  res.setHeader('Connection', 'keep-alive');
+  res.setHeader('X-Accel-Buffering', 'no');
+
+  // Helper: write an SSE event
+  const sendEvent = (eventName, data) => {
+    res.write(`event: ${eventName}\ndata: ${JSON.stringify(data)}\n\n`);
+  };
+
+  // Initial connected event
+  sendEvent('connected', { timestamp: new Date().toISOString() });
+
+  // Flush headers immediately
+  if (typeof res.flush === 'function') res.flush();
+
+  // Send snapshot every 10 seconds
+  const intervalId = setInterval(async () => {
+    try {
+      const snapshot = await _buildSnapshot();
+      sendEvent('snapshot', snapshot);
+      if (typeof res.flush === 'function') res.flush();
+    } catch (err) {
+      console.error('[AdminLiveStream] snapshot error:', err.message);
+    }
+  }, 10000);
+
+  // Clean up on client disconnect
+  req.on('close', () => {
+    clearInterval(intervalId);
+    res.end();
+  });
+}
+
+/**
+ * GET /api/admin/online-users
+ * REST fallback: users active in the last 5 minutes.
+ */
+export async function getAdminOnlineUsers(req, res, next) {
+  try {
+    await _requireAdminUser(req);
+
+    const fiveMinAgo = new Date(Date.now() - 5 * 60 * 1000);
+    const users = await User.find(
+      { lastActive: { $gte: fiveMinAgo } },
+      { username: 1, lastActive: 1, role: 1, _id: 0 }
+    )
+      .sort({ lastActive: -1 })
+      .lean();
+
+    res.status(200).json(
+      createSuccessResponse(
+        { users, count: users.length, timestamp: new Date().toISOString() },
+        'Online users retrieved successfully'
+      )
+    );
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * GET /api/admin/top-engagers
+ * REST: top 10 users by post + comment count in last 24 h.
+ */
+export async function getAdminTopEngagers(req, res, next) {
+  try {
+    await _requireAdminUser(req);
+
+    const oneDayAgo = new Date(Date.now() - 24 * 60 * 60 * 1000);
+
+    const [postEngagers, commentEngagers] = await Promise.all([
+      Post.aggregate([
+        { $match: { createdAt: { $gte: oneDayAgo } } },
+        { $group: { _id: '$authorId', postCount: { $sum: 1 } } },
+        {
+          $lookup: {
+            from: 'users',
+            localField: '_id',
+            foreignField: '_id',
+            as: 'user',
+          },
+        },
+        { $unwind: '$user' },
+        { $project: { username: '$user.username', postCount: 1, _id: 1 } },
+      ]),
+      Comment.aggregate([
+        { $match: { createdAt: { $gte: oneDayAgo } } },
+        { $group: { _id: '$authorId', commentCount: { $sum: 1 } } },
+        {
+          $lookup: {
+            from: 'users',
+            localField: '_id',
+            foreignField: '_id',
+            as: 'user',
+          },
+        },
+        { $unwind: '$user' },
+        { $project: { username: '$user.username', commentCount: 1, _id: 1 } },
+      ]),
+    ]);
+
+    const engagerMap = new Map();
+    for (const p of postEngagers) {
+      engagerMap.set(p._id.toString(), {
+        username: p.username,
+        postCount: p.postCount,
+        commentCount: 0,
+      });
+    }
+    for (const c of commentEngagers) {
+      const key = c._id.toString();
+      if (engagerMap.has(key)) {
+        engagerMap.get(key).commentCount = c.commentCount;
+      } else {
+        engagerMap.set(key, { username: c.username, postCount: 0, commentCount: c.commentCount });
+      }
+    }
+    const engagers = Array.from(engagerMap.values())
+      .map((e) => ({ ...e, totalEngagement: e.postCount + e.commentCount }))
+      .sort((a, b) => b.totalEngagement - a.totalEngagement)
+      .slice(0, 10);
+
+    res.status(200).json(
+      createSuccessResponse(
+        { engagers, timestamp: new Date().toISOString() },
+        'Top engagers retrieved successfully'
+      )
+    );
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
+ * GET /api/admin/top-writers
+ * REST: top 10 authors by post count in last 7 days.
+ */
+export async function getAdminTopWriters(req, res, next) {
+  try {
+    await _requireAdminUser(req);
+
+    const sevenDaysAgo = new Date(Date.now() - 7 * 24 * 60 * 60 * 1000);
+
+    const writers = await Post.aggregate([
+      { $match: { createdAt: { $gte: sevenDaysAgo } } },
+      { $group: { _id: '$authorId', postCount: { $sum: 1 } } },
+      { $sort: { postCount: -1 } },
+      { $limit: 10 },
+      {
+        $lookup: {
+          from: 'users',
+          localField: '_id',
+          foreignField: '_id',
+          as: 'user',
+        },
+      },
+      { $unwind: '$user' },
+      { $project: { username: '$user.username', postCount: 1, _id: 0 } },
+    ]);
+
+    res.status(200).json(
+      createSuccessResponse(
+        { writers, timestamp: new Date().toISOString() },
+        'Top writers retrieved successfully'
+      )
     );
   } catch (error) {
     next(error);
