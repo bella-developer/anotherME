@@ -10,6 +10,7 @@ import {
   HeartCrack,
   HeartOff,
   Lightbulb,
+  Pencil,
   Send,
   ShieldCheck,
   Smile,
@@ -285,6 +286,13 @@ function CircleDetail() {
   return (
     <PageTransition>
       <Layout leftSidebar={null} rightSidebar={null}>
+        {/* Darkening overlay — sits above the cosmic background, below all content */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{ backgroundColor: 'rgba(0, 0, 0, 0.55)' }}
+        />
+
         <div className="relative z-10 max-w-2xl mx-auto px-4 pb-36 pt-3">
 
           {/* Minimal Message-Room Header */}
@@ -458,22 +466,23 @@ function CircleDetail() {
           {/* Conversation Message Stream */}
           <div className="space-y-4">
             {commentTree.length === 0 && !loadingComments ? (
-              <div className="py-12 text-center border border-white/[0.06] rounded-2xl bg-[#0e0e16]/85">
+              <div className="py-12 text-center border border-white/[0.06] rounded-2xl bg-[#0a0a10]/95">
                 <p className="text-[#BEB7BD] text-sm font-sans">No messages yet. Start the conversation below.</p>
               </div>
             ) : (() => {
-              // Build author→side map so the SAME author always stays on the
-              // same side, regardless of how many consecutive messages they send.
-              // First distinct author = left (false), second = right (true),
-              // any further distinct authors alternate from there.
-              const authorSideMap = new Map();
-              let sideCounter = 0;
+              // Alternate sides by conversation flow: consecutive messages from
+              // the SAME author stay on one side; whenever the author changes,
+              // the message flips to the opposite side.
+              const sideByComment = new Map();
+              let currentSide = false; // false = left
+              let prevAuthor = null;
               commentTree.forEach(comment => {
                 const author = comment.author?.username || comment.id;
-                if (!authorSideMap.has(author)) {
-                  authorSideMap.set(author, sideCounter % 2 !== 0);
-                  sideCounter++;
+                if (prevAuthor !== null && author !== prevAuthor) {
+                  currentSide = !currentSide;
                 }
+                sideByComment.set(comment.id, currentSide);
+                prevAuthor = author;
               });
               return commentTree.map((comment) => (
                 <CommentItem 
@@ -483,7 +492,7 @@ function CircleDetail() {
                   circleId={id} 
                   accent={accent}
                   topicAuthorUsername={activeTopicPost?.author?.username}
-                  alignRight={authorSideMap.get(comment.author?.username || comment.id) || false}
+                  alignRight={sideByComment.get(comment.id) || false}
                   room={circle?.room}
                 />
               ));
@@ -524,7 +533,7 @@ function CircleDetail() {
               onSubmit={handleSubmit}
               className={`relative transition-all duration-300 font-mono ${commentContent.includes('\n') || commentContent.length > 90 ? 'rounded-2xl' : 'rounded-full'}`}
               style={{
-                backgroundColor: 'rgba(15, 15, 23, 0.92)',
+                backgroundColor: 'rgba(11, 11, 17, 0.98)',
                 backdropFilter: 'blur(22px)',
                 WebkitBackdropFilter: 'blur(22px)',
                 border: '1px solid rgba(255, 255, 255, 0.10)',
@@ -902,8 +911,8 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
             }`}
             style={{
               background: alignRight
-                ? `linear-gradient(135deg, ${roomBubbleAccent}44 0%, ${roomBubbleAccent}22 100%)`
-                : 'linear-gradient(135deg, rgba(38, 38, 48, 0.95) 0%, rgba(28, 28, 38, 0.97) 100%)',
+                ? `linear-gradient(135deg, ${roomBubbleAccent}4E 0%, ${roomBubbleAccent}2B 100%)`
+                : 'linear-gradient(135deg, rgba(33, 33, 42, 0.99) 0%, rgba(24, 24, 33, 0.99) 100%)',
               backdropFilter: 'blur(16px)',
               WebkitBackdropFilter: 'blur(16px)',
               border: alignRight
@@ -1046,10 +1055,11 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
               {isOwnComment && !isEditing && (
                 <button
                   onClick={handleStartEdit}
-                  className="text-[#928B91] hover:text-[#F5EFE9] transition-colors uppercase tracking-wider text-[9px] font-semibold cursor-pointer"
+                  className="text-[#928B91] hover:text-[#F5EFE9] transition-colors cursor-pointer flex items-center justify-center"
                   title="Edit your message"
+                  aria-label="Edit your message"
                 >
-                  Edit
+                  <Pencil size={11} strokeWidth={1.9} />
                 </button>
               )}
             </div>
@@ -1061,7 +1071,7 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
               <div
                 className="p-1.5 rounded-2xl border border-white/10 transition-all"
                 style={{
-                  backgroundColor: 'rgba(13, 13, 20, 0.92)',
+                  backgroundColor: 'rgba(11, 11, 17, 0.98)',
                   backdropFilter: 'blur(14px)',
                   WebkitBackdropFilter: 'blur(14px)',
                 }}
