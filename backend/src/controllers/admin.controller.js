@@ -422,6 +422,16 @@ async function _buildSnapshot() {
     .limit(50)
     .lean();
 
+  // Recently offline: active 5–30 min ago (just left)
+  const thirtyMinAgo = new Date(now - 30 * 60 * 1000);
+  const recentlyOffline = await User.find(
+    { lastActive: { $gte: thirtyMinAgo, $lt: fiveMinAgo } },
+    { username: 1, lastActive: 1, _id: 0 }
+  )
+    .sort({ lastActive: -1 })
+    .limit(20)
+    .lean();
+
   // New users / posts in last 24 h
   const newUsers24h = await User.countDocuments({ createdAt: { $gte: oneDayAgo } });
   const newPosts24h = await Post.countDocuments({ createdAt: { $gte: oneDayAgo } });
@@ -516,6 +526,7 @@ async function _buildSnapshot() {
 
   return {
     onlineUsers,
+    recentlyOffline,
     newUsers24h,
     newPosts24h,
     roomEngagement,
@@ -556,7 +567,7 @@ export async function getAdminLiveStream(req, res, next) {
   // Flush headers immediately
   if (typeof res.flush === 'function') res.flush();
 
-  // Send snapshot every 10 seconds
+  // Send snapshot every 3 seconds for real-time statistics
   const intervalId = setInterval(async () => {
     try {
       const snapshot = await _buildSnapshot();
@@ -565,7 +576,7 @@ export async function getAdminLiveStream(req, res, next) {
     } catch (err) {
       console.error('[AdminLiveStream] snapshot error:', err.message);
     }
-  }, 10000);
+  }, 3000);
 
   // Clean up on client disconnect
   req.on('close', () => {
@@ -582,17 +593,24 @@ export async function getAdminOnlineUsers(req, res, next) {
   try {
     await _requireAdminUser(req);
 
-    const fiveMinAgo = new Date(Date.now() - 5 * 60 * 1000);
-    const users = await User.find(
-      { lastActive: { $gte: fiveMinAgo } },
-      { username: 1, lastActive: 1, role: 1, _id: 0 }
-    )
-      .sort({ lastActive: -1 })
-      .lean();
+    const now = Date.now();
+    const fiveMinAgo = new Date(now - 5 * 60 * 1000);
+    const thirtyMinAgo = new Date(now - 30 * 60 * 1000);
+
+    const [users, recentlyOffline] = await Promise.all([
+      User.find(
+        { lastActive: { $gte: fiveMinAgo } },
+        { username: 1, lastActive: 1, role: 1, _id: 0 }
+      ).sort({ lastActive: -1 }).lean(),
+      User.find(
+        { lastActive: { $gte: thirtyMinAgo, $lt: fiveMinAgo } },
+        { username: 1, lastActive: 1, _id: 0 }
+      ).sort({ lastActive: -1 }).limit(20).lean(),
+    ]);
 
     res.status(200).json(
       createSuccessResponse(
-        { users, count: users.length, timestamp: new Date().toISOString() },
+        { users, recentlyOffline, count: users.length, timestamp: new Date().toISOString() },
         'Online users retrieved successfully'
       )
     );

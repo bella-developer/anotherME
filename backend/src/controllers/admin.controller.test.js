@@ -182,10 +182,18 @@ describe('getAdminOnlineUsers', () => {
       { username: 'alice', lastActive: new Date(), role: 'user' },
       { username: 'bob', lastActive: new Date(), role: 'user' },
     ];
+    const fakeOffline = [
+      { username: 'carol', lastActive: new Date(Date.now() - 10 * 60 * 1000) },
+    ];
 
-    mock.method(User, 'find', () => ({
-      sort: () => ({ lean: async () => fakeUsers }),
-    }));
+    // Both User.find calls (online + recentlyOffline) go through the same mock.
+    // Return fakeUsers on the first call, fakeOffline on the second.
+    let findCallCount = 0;
+    mock.method(User, 'find', () => {
+      const result = findCallCount === 0 ? fakeUsers : fakeOffline;
+      findCallCount++;
+      return { sort: () => ({ limit: () => ({ lean: async () => result }), lean: async () => result }) };
+    });
 
     const req = makeReq();
     const res = makeRes();
@@ -199,6 +207,7 @@ describe('getAdminOnlineUsers', () => {
     assert.ok(Array.isArray(data.users), 'data.users should be array');
     assert.strictEqual(data.users.length, 2);
     assert.strictEqual(data.count, 2);
+    assert.ok(Array.isArray(data.recentlyOffline), 'data.recentlyOffline should be array');
     assert.ok(typeof data.timestamp === 'string', 'timestamp should be string');
   });
 

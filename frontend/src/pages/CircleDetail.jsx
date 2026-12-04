@@ -461,8 +461,21 @@ function CircleDetail() {
               <div className="py-12 text-center border border-white/[0.06] rounded-2xl bg-[#0e0e16]/85">
                 <p className="text-[#BEB7BD] text-sm font-sans">No messages yet. Start the conversation below.</p>
               </div>
-            ) : (
-              commentTree.map((comment, idx) => (
+            ) : (() => {
+              // Build author→side map so the SAME author always stays on the
+              // same side, regardless of how many consecutive messages they send.
+              // First distinct author = left (false), second = right (true),
+              // any further distinct authors alternate from there.
+              const authorSideMap = new Map();
+              let sideCounter = 0;
+              commentTree.forEach(comment => {
+                const author = comment.author?.username || comment.id;
+                if (!authorSideMap.has(author)) {
+                  authorSideMap.set(author, sideCounter % 2 !== 0);
+                  sideCounter++;
+                }
+              });
+              return commentTree.map((comment) => (
                 <CommentItem 
                   key={comment.id} 
                   comment={comment} 
@@ -470,11 +483,11 @@ function CircleDetail() {
                   circleId={id} 
                   accent={accent}
                   topicAuthorUsername={activeTopicPost?.author?.username}
-                  messageIndex={idx}
+                  alignRight={authorSideMap.get(comment.author?.username || comment.id) || false}
                   room={circle?.room}
                 />
-              ))
-            )}
+              ));
+            })()}
           </div>
 
         </div>
@@ -634,7 +647,7 @@ function getUserColor(username) {
   return colors[Math.abs(hash) % colors.length];
 }
 
-function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, messageIndex = 0, room }) {
+function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, alignRight: alignRightProp, room }) {
   const { user } = useSelector(selectAuth);
   const [showReplyForm, setShowReplyForm] = useState(false);
   const [replyContent, setReplyContent] = useState('');
@@ -723,9 +736,9 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, me
   const handleReplyKey = (e) => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleReplySubmit(e); } };
 
   const isReply = depth > 0;
-  // Top-level messages alternate: even index (0, 2, 4…) = left, odd (1, 3, 5…) = right
-  // Replies always align left for readability
-  const alignRight = isReply ? false : messageIndex % 2 !== 0;
+  // Top-level: use the author-based side computed by the parent.
+  // Replies always align left for readability in nested threads.
+  const alignRight = isReply ? false : (alignRightProp || false);
 
   // Room-specific accent for right-side bubbles
   const roomBubbleAccent = room === 'philo'
@@ -998,7 +1011,7 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, me
               circleId={circleId}
               accent={accent}
               topicAuthorUsername={topicAuthorUsername}
-              messageIndex={0}
+              alignRight={false}
               room={room}
             />
           ))}
