@@ -52,9 +52,11 @@ router.get('/circles',
 /**
  * GET /api/admin/live
  * Server-Sent Events: real-time admin dashboard stream
- * Note: auth can also be passed via ?token= query param (EventSource limitation)
+ * Auth is handled inside the controller via ?token= query param
+ * because EventSource cannot send Authorization headers.
+ * Do NOT add the authenticate middleware here.
  */
-router.get('/live', authenticate, adminController.getAdminLiveStream);
+router.get('/live', adminController.getAdminLiveStream);
 
 /**
  * GET /api/admin/online-users
