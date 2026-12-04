@@ -111,6 +111,24 @@ export async function createReply(req, res, next) {
 }
 
 /**
+ * Edit a circle comment (author only)
+ * PATCH /api/comments/:id
+ */
+export async function editComment(req, res, next) {
+  try {
+    const { id } = req.params;
+    const { content } = req.body;
+    const userId = req.user.id;
+
+    const updated = await commentService.editCircleComment(id, content, userId);
+
+    res.status(200).json(createSuccessResponse(sanitizeCircleComment(updated), 'Comment updated successfully'));
+  } catch (error) {
+    next(error);
+  }
+}
+
+/**
  * Delete a comment
  * DELETE /api/comments/:id
  * @param {Object} req - Express request object

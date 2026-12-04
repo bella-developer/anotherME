@@ -8,6 +8,7 @@ import {
   validateCommentId,
   validatePagination,
   validateCreateCircleComment,
+  validateEditComment,
   validateCommentReaction
 } from '../middlewares/validation.middleware.js';
 import {
@@ -81,6 +82,20 @@ router.delete(
   noCache(),
   validateCommentId,
   commentController.deleteComment
+);
+
+/**
+ * PATCH /api/comments/:id
+ * Edit a comment's content (author only)
+ * Requires: authentication, validation, rate limiting
+ */
+router.patch(
+  '/comments/:id',
+  authenticate,
+  writeRateLimiter,
+  noCache(),
+  validateEditComment,
+  commentController.editComment
 );
 
 /**

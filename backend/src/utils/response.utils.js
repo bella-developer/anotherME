@@ -350,6 +350,8 @@ export function sanitizeCircleComment(comment, options = {}) {
     imageUrl: commentData.imageUrl || commentData.image || null,
     replyCount: commentData.replyCount || 0,
     createdAt: commentData.createdAt,
+    editedAt: commentData.editedAt || null,
+    isEdited: Boolean(commentData.editedAt),
     // Never include: _id, postId, authorId (raw), parentId (raw), content (unsanitized), updatedAt
   };
 

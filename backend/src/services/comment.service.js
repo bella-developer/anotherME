@@ -788,6 +788,84 @@ export async function listCircleComments(circleId, options = {}) {
 }
 
 /**
+ * Edit a circle comment (owner only, not deleted)
+ * @param {string} commentId - MongoDB ObjectId of comment
+ * @param {string} content   - New content (1-2000 chars)
+ * @param {string} userId    - MongoDB ObjectId of requesting user
+ * @returns {Promise<Object>} Updated comment formatted for client
+ */
+export async function editCircleComment(commentId, content, userId) {
+  if (!mongoose.Types.ObjectId.isValid(commentId)) {
+    const err = new Error('Invalid comment ID format');
+    err.statusCode = 400; err.code = 'INVALID_COMMENT_ID'; throw err;
+  }
+
+  const comment = await Comment.findById(commentId);
+  if (!comment) {
+    const err = new Error('Comment not found');
+    err.statusCode = 404; err.code = 'COMMENT_NOT_FOUND'; throw err;
+  }
+  if (comment.isDeleted) {
+    const err = new Error('Cannot edit a deleted comment');
+    err.statusCode = 400; err.code = 'COMMENT_DELETED'; throw err;
+  }
+  // Editing is only supported for circle conversation messages
+  if (!comment.circleId) {
+    const err = new Error('Only circle messages can be edited');
+    err.statusCode = 400; err.code = 'NOT_CIRCLE_COMMENT'; throw err;
+  }
+  if (comment.authorId.toString() !== userId.toString()) {
+    const err = new Error('You can only edit your own messages');
+    err.statusCode = 403; err.code = 'FORBIDDEN'; throw err;
+  }
+
+  const trimmed = (content || '').trim();
+  if (!trimmed || trimmed.length < 1) {
+    const err = new Error('Content cannot be empty');
+    err.statusCode = 400; err.code = 'EMPTY_CONTENT'; throw err;
+  }
+  if (trimmed.length > 2000) {
+    const err = new Error('Content must not exceed 2000 characters');
+    err.statusCode = 400; err.code = 'CONTENT_TOO_LONG'; throw err;
+  }
+
+  const contentSanitized = sanitizeCommentContent(trimmed);
+
+  const updated = await Comment.findByIdAndUpdate(
+    commentId,
+    {
+      $set: {
+        content: trimmed,
+        contentSanitized,
+        editedAt: new Date(),
+      },
+    },
+    { new: true }
+  ).lean();
+
+  // Populate author
+  const User = mongoose.model('User');
+  const author = await User.findById(updated.authorId).select('username fullName stats').lean();
+
+  const result = { ...updated };
+  // Only expose the requesting user's own reaction types
+  if (Array.isArray(updated.userReactions)) {
+    result.userReactions = updated.userReactions
+      .filter(r => r.userId.toString() === userId.toString())
+      .map(r => r.type);
+  }
+  result.author = {
+    username: author?.username || 'User',
+    displayName: extractThreeLetterName(author?.fullName, author?.username),
+  };
+  result.isOwnComment = true;
+  result.isEdited = true;
+  delete result.authorId;
+
+  return result;
+}
+
+/**
  * List replies for a comment
  * @param {string} commentId - Opaque comment ID
  * @param {Object} options - Query options

@@ -111,6 +111,12 @@ const commentSchema = new mongoose.Schema(
     isDeleted: {
       type: Boolean,
       default: false
+    },
+
+    // Edit tracking
+    editedAt: {
+      type: Date,
+      default: null
     }
   },
   {

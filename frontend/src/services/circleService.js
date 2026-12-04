@@ -295,6 +295,46 @@ export const createCommentReply = async (commentId, content, image = null) => {
 };
 
 /**
+ * Edit a comment's content (author only)
+ * @param {string} commentId - Comment ID
+ * @param {string} content - New content (1-2000 chars)
+ * @returns {Promise<Object>} Updated comment data
+ */
+export const editCircleComment = async (commentId, content) => {
+  try {
+    if (!commentId) {
+      throw new Error('Comment ID is required');
+    }
+    const trimmed = (content || '').trim();
+    if (!trimmed) {
+      throw new Error('Content cannot be empty');
+    }
+    if (trimmed.length > 2000) {
+      throw new Error('Content must not exceed 2000 characters');
+    }
+
+    const response = await apiClient.patch(`/comments/${commentId}`, {
+      content: trimmed,
+    });
+
+    // Response format: { status: 'success', data: {...} }
+    const responseData = response.data?.data || response.data;
+
+    if (!responseData) {
+      throw new Error('Invalid response structure from server');
+    }
+
+    return responseData;
+  } catch (error) {
+    throw {
+      message: error.response?.data?.message || error.message || 'Failed to edit comment',
+      code: error.response?.data?.code || error.code || 'EDIT_COMMENT_ERROR',
+      status: error.response?.status || error.status || 0,
+    };
+  }
+};
+
+/**
  * Fetch all topic posts for a circle (up to 3)
  * @param {string} circleId - Circle ID
  * @returns {Promise<Array>} Array of topic posts (max 3)

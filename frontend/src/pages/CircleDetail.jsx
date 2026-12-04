@@ -604,6 +604,14 @@ function getEngagementStars(count) {
   return { count: 0, color: '' };
 }
 
+// Strip HTML tags to get plain text (for pre-filling the edit box)
+function stripHtmlText(html) {
+  if (!html) return '';
+  const el = document.createElement('div');
+  el.innerHTML = html;
+  return (el.textContent || '').trim();
+}
+
 // Extract a concise 3-letter handle from Google OAuth fullName (falling back to stripped username)
 function formatThreeLetterName(author) {
   if (!author) return 'USR';
@@ -659,6 +667,21 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
   const [reactions, setReactions] = useState(comment.reactions || { resonate: 0, echo: 0 });
   const [userReactions, setUserReactions] = useState(comment.userReactions || []);
   const [reacting, setReacting] = useState(false);
+  const [isEditing, setIsEditing] = useState(false);
+  const [editContent, setEditContent] = useState('');
+  const [savingEdit, setSavingEdit] = useState(false);
+  const [editError, setEditError] = useState(null);
+  const [localContent, setLocalContent] = useState(null);
+  const [localEdited, setLocalEdited] = useState(Boolean(comment.isEdited || comment.editedAt));
+  const [lastEditResult, setLastEditResult] = useState(null);
+
+  // Once the server's polled content matches our edit, drop the local override
+  useEffect(() => {
+    if (lastEditResult && comment.content === lastEditResult) {
+      setLocalContent(null);
+      setLastEditResult(null);
+    }
+  }, [comment.content, lastEditResult]);
 
   const maxDepth = 2;
   const isMaxDepth = depth >= maxDepth;
@@ -702,6 +725,49 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
 
   const handleAddEmoji = (emoji) => {
     setReplyContent((prev) => (prev ? `${prev} ${emoji}` : emoji));
+  };
+
+  // ---- Editing own message ----
+  const isEditedFlag = localEdited || Boolean(comment.isEdited || comment.editedAt);
+  const displayContent = localContent ?? comment.content;
+
+  const handleStartEdit = () => {
+    setEditError(null);
+    setEditContent(stripHtmlText(comment.content));
+    setIsEditing(true);
+  };
+
+  const handleCancelEdit = () => {
+    setIsEditing(false);
+    setEditContent('');
+    setEditError(null);
+  };
+
+  const handleEditSubmit = async (e) => {
+    if (e?.preventDefault) e.preventDefault();
+    const trimmed = editContent.trim();
+    if (!trimmed || savingEdit) return;
+    try {
+      setSavingEdit(true);
+      setEditError(null);
+      const { editCircleComment } = await import('../services/circleService');
+      const updated = await editCircleComment(comment.id, trimmed);
+      // Update local display immediately; the 3s poll will sync the rest
+      if (updated?.content) { setLocalContent(updated.content); setLastEditResult(updated.content); }
+      setLocalEdited(true);
+      setIsEditing(false);
+      setEditContent('');
+    } catch (err) {
+      setEditError(err.message || 'Failed to edit message');
+      console.error('Failed to edit comment:', err);
+    } finally {
+      setSavingEdit(false);
+    }
+  };
+
+  const handleEditKeyDown = (e) => {
+    if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleEditSubmit(e); }
+    if (e.key === 'Escape') { handleCancelEdit(); }
   };
 
   const handleReplySubmit = async (e) => {
@@ -808,6 +874,16 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
               {formatTime(comment.createdAt)}
             </span>
 
+            {isEditedFlag && !isEditing && (
+              <span
+                className="text-[9px] uppercase tracking-[0.12em] font-mono px-1.5 py-0.5 rounded-full"
+                style={{ color: `${roomBubbleAccent}CC`, backgroundColor: `${roomBubbleAccent}14` }}
+                title={comment.editedAt ? `Edited ${new Date(comment.editedAt).toLocaleString()}` : 'Edited'}
+              >
+                edited
+              </span>
+            )}
+
             {stars.count > 0 && (
               <div className="flex gap-0.5">
                 {[...Array(stars.count)].map((_, i) => (
@@ -839,14 +915,60 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
             }}
           >
             {/* Message Body */}
-            <div
-              className="text-[#F5EFE9] text-[13px] sm:text-sm leading-relaxed font-sans [&_p]:m-0 space-y-1 break-words"
-              dangerouslySetInnerHTML={{
-                __html: comment.isDeleted
-                  ? '<em style="color:rgba(255,255,255,0.3)">[deleted]</em>'
-                  : comment.content,
-              }}
-            />
+            {isEditing ? (
+              <div className="w-full">
+                <textarea
+                  value={editContent}
+                  onChange={(e) => setEditContent(e.target.value)}
+                  onKeyDown={handleEditKeyDown}
+                  placeholder="Edit your message..."
+                  autoFocus
+                  className="w-full text-[#F5EFE9] text-[13px] sm:text-sm leading-relaxed font-sans resize-none focus:outline-none bg-white/[0.04] border border-white/10 rounded-xl px-3 py-2"
+                  rows={Math.min(6, Math.max(1, editContent.split('\n').length))}
+                  maxLength={2000}
+                  style={{ minHeight: '44px', maxHeight: '160px' }}
+                />
+                {editError && (
+                  <p className="text-[10px] font-mono mt-1" style={{ color: '#E5735F' }}>{editError}</p>
+                )}
+                <div className="flex items-center justify-between mt-1.5">
+                  <span className="text-[8px] text-[#928B91]/55 tabular-nums font-mono">
+                    {editContent.length}/2000
+                  </span>
+                  <div className="flex items-center gap-2">
+                    <button
+                      type="button"
+                      onClick={handleCancelEdit}
+                      disabled={savingEdit}
+                      className="px-2.5 py-1 rounded-full text-[9px] font-semibold uppercase tracking-wider font-mono text-[#928B91] hover:text-[#F5EFE9] border border-white/10 hover:border-white/25 transition-colors cursor-pointer"
+                    >
+                      Cancel
+                    </button>
+                    <button
+                      type="button"
+                      onClick={handleEditSubmit}
+                      disabled={!editContent.trim() || savingEdit}
+                      className="px-3 py-1 rounded-full text-[9px] font-bold uppercase tracking-wider font-mono text-white transition-all disabled:opacity-30 hover:scale-[1.03] active:scale-95 cursor-pointer"
+                      style={{
+                        backgroundColor: roomBubbleAccent,
+                        boxShadow: `0 0 12px ${roomBubbleAccent}44`,
+                      }}
+                    >
+                      {savingEdit ? 'Saving···' : 'Save'}
+                    </button>
+                  </div>
+                </div>
+              </div>
+            ) : (
+              <div
+                className="text-[#F5EFE9] text-[13px] sm:text-sm leading-relaxed font-sans [&_p]:m-0 space-y-1 break-words"
+                dangerouslySetInnerHTML={{
+                  __html: comment.isDeleted
+                    ? '<em style="color:rgba(255,255,255,0.3)">[deleted]</em>'
+                    : displayContent,
+                }}
+              />
+            )}
 
             {/* Attached Image or GIF */}
             {!comment.isDeleted && (comment.image || comment.imageUrl) && (
@@ -912,12 +1034,22 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
                 </button>
               )}
 
-              {!isMaxDepth && (
+              {!isMaxDepth && !isEditing && (
                 <button
                   onClick={() => setShowReplyForm(!showReplyForm)}
                   className="text-[#928B91] hover:text-[#F5EFE9] transition-colors uppercase tracking-wider text-[9px] font-semibold cursor-pointer"
                 >
                   {showReplyForm ? 'Cancel' : 'Reply'}
+                </button>
+              )}
+
+              {isOwnComment && !isEditing && (
+                <button
+                  onClick={handleStartEdit}
+                  className="text-[#928B91] hover:text-[#F5EFE9] transition-colors uppercase tracking-wider text-[9px] font-semibold cursor-pointer"
+                  title="Edit your message"
+                >
+                  Edit
                 </button>
               )}
             </div>

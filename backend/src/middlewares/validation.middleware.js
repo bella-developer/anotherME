@@ -334,6 +334,23 @@ export const validateCommentId = [
   handleValidationErrors,
 ];
 
+export const validateEditComment = [
+  param('id')
+    .notEmpty()
+    .withMessage('Comment ID is required')
+    .isString()
+    .withMessage('Comment ID must be a string'),
+  body('content')
+    .notEmpty()
+    .withMessage('Content is required')
+    .isString()
+    .withMessage('Content must be a string')
+    .isLength({ min: 1, max: 2000 })
+    .withMessage('Content must be between 1 and 2000 characters')
+    .trim(),
+  handleValidationErrors,
+];
+
 export const validateCreateCircleComment = [
   param('circleId')
     .notEmpty()
