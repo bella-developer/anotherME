@@ -155,9 +155,10 @@ export const createCircle = async (circleData) => {
  * @param {string} params.circleId - Circle ID
  * @param {string} params.cursor - Pagination cursor
  * @param {string} params.postId - Optional post ID to filter comments by topic
+ * @param {number} params.limit - Number of top-level comments per page (max 50)
  * @returns {Promise<Object>} Comments data with pagination
  */
-export const fetchCircleComments = async ({ circleId, cursor, postId } = {}) => {
+export const fetchCircleComments = async ({ circleId, cursor, postId, limit } = {}) => {
   try {
     if (!circleId) {
       throw new Error('Circle ID is required');
@@ -166,6 +167,7 @@ export const fetchCircleComments = async ({ circleId, cursor, postId } = {}) => 
     const params = {};
     if (cursor) params.cursor = cursor;
     if (postId) params.postId = postId;
+    if (limit) params.limit = limit;
     
     // Add cache-busting timestamp to force fresh data (bypasses browser cache)
     params._t = Date.now();

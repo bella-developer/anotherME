@@ -218,7 +218,7 @@ export async function listCircles(options = {}) {
     circles.pop();
   }
 
-  // Add active user count to each circle
+  // Add active user count + conversation activity stats to each circle
   for (const circle of circles) {
     const uniqueUsers = await Comment.distinct('authorId', {
       circleId: circle._id,
@@ -228,6 +228,18 @@ export async function listCircles(options = {}) {
     
     // Add topic count (0-3)
     circle.topicCount = await getCircleTopicCount(circle._id);
+
+    // Conversation stats: total message count + time of the latest message
+    const [lastComment, commentCount] = await Promise.all([
+      Comment.findOne({ circleId: circle._id, isDeleted: false })
+        .sort({ createdAt: -1 })
+        .limit(1)
+        .select('createdAt')
+        .lean(),
+      Comment.countDocuments({ circleId: circle._id, isDeleted: false })
+    ]);
+    circle.commentCount = commentCount;
+    circle.lastActivityAt = lastComment ? lastComment.createdAt : null;
   }
 
   // Generate next cursor if there are more results
@@ -379,6 +391,18 @@ export async function getCircleById(circleId) {
   
   // Add topic count (0-3)
   circle.topicCount = await getCircleTopicCount(mongoId);
+
+  // Conversation stats: total message count + time of the latest message
+  const [lastComment, commentCount] = await Promise.all([
+    Comment.findOne({ circleId: mongoId, isDeleted: false })
+      .sort({ createdAt: -1 })
+      .limit(1)
+      .select('createdAt')
+      .lean(),
+    Comment.countDocuments({ circleId: mongoId, isDeleted: false })
+  ]);
+  circle.commentCount = commentCount;
+  circle.lastActivityAt = lastComment ? lastComment.createdAt : null;
 
   return circle;
 }

@@ -233,6 +233,14 @@ export function sanitizeCircle(circle, options = {}) {
     sanitized.activeUserCount = circleData.activeUserCount;
   }
 
+  // Conversation stats (used for live/popular indicators on the circles page)
+  if (circleData.commentCount !== undefined) {
+    sanitized.commentCount = circleData.commentCount || 0;
+  }
+  if (circleData.lastActivityAt) {
+    sanitized.lastActivityAt = circleData.lastActivityAt;
+  }
+
   // Optionally include creator username (if populated and requested)
   if (options.includeCreatorAlias && circleData.creatorId?.username) {
     sanitized.creator = {

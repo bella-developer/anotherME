@@ -32,6 +32,20 @@ const roomAccent = {
   },
 };
 
+// A circle counts as "live" if its most recent message is newer than this
+const LIVE_WINDOW_MS = 15 * 60 * 1000;
+// A circle counts as "popular" if it has at least this many messages
+const POPULAR_THRESHOLD = 10;
+
+function isCircleLive(circle) {
+  if (!circle.lastActivityAt) return false;
+  return Date.now() - new Date(circle.lastActivityAt).getTime() < LIVE_WINDOW_MS;
+}
+
+function isCirclePopular(circle) {
+  return (circle.commentCount || 0) >= POPULAR_THRESHOLD;
+}
+
 function CircleCard({ circle, onClick }) {
   const [hovered, setHovered] = useState(false);
   const accent = roomAccent[circle.room] || { 
@@ -41,6 +55,13 @@ function CircleCard({ circle, onClick }) {
     glow: 'rgba(255,255,255,0.06)', 
     label: circle.room 
   };
+
+  const live = isCircleLive(circle);
+  const popular = isCirclePopular(circle);
+  const showGreenPulse = live || popular;
+  const pulseTitle = live
+    ? 'Recent conversation — jump in'
+    : 'Popular circle — lots of conversations';
 
   const circleName = (circle.name || '').replace(/darker thoughta/gi, 'Darker Thoughts');
   const circleDesc = (circle.description || '').replace(/darker thoughta/gi, 'Darker thoughts');
@@ -61,7 +82,22 @@ function CircleCard({ circle, onClick }) {
     >
       {/* Circular avatar with stable border and rotating energy arcs */}
       <div className="relative mb-4" style={{ width: '120px', height: '120px' }}>
-        
+
+        {/* Blinking green ring for circles with recent / popular conversations */}
+        {showGreenPulse && (
+          <div
+            aria-hidden="true"
+            title={pulseTitle}
+            className="absolute rounded-full pointer-events-none"
+            style={{
+              inset: '-5px',
+              border: '2px solid #22C55E',
+              boxShadow: '0 0 14px rgba(34, 197, 94, 0.55), inset 0 0 10px rgba(34, 197, 94, 0.25)',
+              animation: 'blinkGreen 1.6s ease-in-out infinite',
+            }}
+          />
+        )}
+
         {/* Stable circular border */}
         <div
           className="absolute inset-0 rounded-full"
@@ -236,6 +272,33 @@ function CircleCard({ circle, onClick }) {
             {accent.label}
           </div>
         )}
+
+        {/* Green live indicator */}
+        {showGreenPulse && (
+          <div
+            title={pulseTitle}
+            className="absolute -bottom-1 -left-1 flex items-center gap-1 px-1.5 py-0.5 rounded-full font-mono"
+            style={{
+              background: 'rgba(0,0,0,0.85)',
+              border: '1px solid rgba(34, 197, 94, 0.45)',
+              boxShadow: '0 0 8px rgba(34, 197, 94, 0.35)',
+            }}
+          >
+            <span
+              className="rounded-full"
+              style={{
+                width: '5px',
+                height: '5px',
+                backgroundColor: '#22C55E',
+                boxShadow: '0 0 6px #22C55E',
+                animation: 'blinkGreen 1.6s ease-in-out infinite',
+              }}
+            />
+            <span className="text-[7px] tracking-[0.18em] uppercase" style={{ color: '#4ADE80' }}>
+              {live ? 'live' : 'active'}
+            </span>
+          </div>
+        )}
       </div>
 
       {/* Description */}
@@ -259,6 +322,14 @@ function CircleCard({ circle, onClick }) {
             ? '1 soul'
             : `${(circle.activeUserCount || 0).toLocaleString()} souls`}
         </span>
+        {(circle.commentCount || 0) > 0 && (
+          <span
+            className="text-[9px] tracking-[0.12em] font-mono transition-colors duration-300"
+            style={{ color: showGreenPulse ? '#4ADE80' : (hovered ? '#c9d1d9' : '#8b949e') }}
+          >
+            · {circle.commentCount.toLocaleString()} {(circle.commentCount || 0) === 1 ? 'msg' : 'msgs'}
+          </span>
+        )}
         <span
           className="text-[9px] font-mono transition-all duration-300"
           style={{
@@ -279,6 +350,10 @@ function CircleCard({ circle, onClick }) {
         @keyframes spinCircleReverse {
           from { transform: rotate(360deg); }
           to { transform: rotate(0deg); }
+        }
+        @keyframes blinkGreen {
+          0%, 100% { opacity: 1; }
+          50% { opacity: 0.15; }
         }
       `}</style>
     </div>
@@ -314,6 +389,12 @@ function Circles() {
 
   const visible = filter === 'all' ? circles : circles.filter(c => c.room === filter);
 
+  // Sort: live (recent activity) first, then popular, then the rest
+  const ranked = [...visible].sort((a, b) => {
+    const rank = (c) => (isCircleLive(c) ? 2 : 0) + (isCirclePopular(c) ? 1 : 0);
+    return rank(b) - rank(a);
+  });
+
   if (loading) {
     return (
       <PageTransition>
@@ -329,6 +410,13 @@ function Circles() {
   return (
     <PageTransition>
       <Layout leftSidebar={null} rightSidebar={null}>
+        {/* Opaque dark backdrop — keeps the circles list readable over the cosmic background */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{ backgroundColor: 'rgba(4, 4, 10, 0.92)' }}
+        />
+
         <div className="relative z-10 max-w-5xl mx-auto py-12 px-4">
 
           {/* Header */}
@@ -378,7 +466,7 @@ function Circles() {
             </div>
           ) : (
             <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-6">
-              {visible.map((circle) => (
+              {ranked.map((circle) => (
                 <CircleCard
                   key={circle.id}
                   circle={circle}
@@ -387,6 +475,30 @@ function Circles() {
               ))}
             </div>
           )}
+
+          {/* Legend */}
+          <div className="mt-12 flex items-center gap-2">
+            <span
+              className="rounded-full"
+              style={{
+                width: '6px',
+                height: '6px',
+                backgroundColor: '#22C55E',
+                boxShadow: '0 0 6px #22C55E',
+                animation: 'blinkGreen 1.6s ease-in-out infinite',
+              }}
+            />
+            <p className="text-[9px] tracking-[0.14em] font-mono" style={{ color: '#8b949e' }}>
+              green pulse = recent or busy conversation · jump in
+            </p>
+          </div>
+
+          <style>{`
+            @keyframes blinkGreen {
+              0%, 100% { opacity: 1; }
+              50% { opacity: 0.15; }
+            }
+          `}</style>
         </div>
       </Layout>
     </PageTransition>

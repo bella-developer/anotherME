@@ -44,6 +44,17 @@ const roomAccent = {
   philo: '#7771D9',
 };
 
+// Top-level comments fetched per page (backend max is 50)
+const COMMENTS_PAGE_LIMIT = 50;
+
+// Upsert incoming comments into the loaded set, keeping chronological order.
+// Used by polling and older-history loads so nothing already on screen disappears.
+function mergeComments(prev, incoming) {
+  const map = new Map(prev.map(c => [c.id, c]));
+  (incoming || []).forEach(c => map.set(c.id, c));
+  return [...map.values()].sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
+}
+
 function CircleDetail() {
   const { id } = useParams();
   const navigate = useNavigate();
@@ -63,7 +74,9 @@ function CircleDetail() {
   const [showEmojiBar, setShowEmojiBar] = useState(false);
   const [topicsDropdownOpen, setTopicsDropdownOpen] = useState(false);
   const [submitting, setSubmitting] = useState(false);
-  const [cursor, setCursor] = useState(null);
+  const [oldestCursor, setOldestCursor] = useState(null);
+  const [hasMoreComments, setHasMoreComments] = useState(false);
+  const [loadingOlder, setLoadingOlder] = useState(false);
   const topicsDropdownRef = useRef(null);
 
   useEffect(() => {
@@ -123,28 +136,27 @@ function CircleDetail() {
   useEffect(() => { if (id) loadCircle(); }, [id, loadCircle]);
 
   // Load comments with polling for real-time updates
+  // Newest page is fetched first (no cursor); older pages are appended when
+  // the user scrolls towards the top, so the full history is always reachable.
   const loadComments = useCallback(async (reset = false, silent = false) => {
     try {
       if (!silent) setLoadingComments(true);
       
-      // Always fetch from beginning (no pagination cursor) to get all comments with nested replies
-      const data = await fetchCircleComments({ circleId: id, cursor: null, postId: activeTopicId });
+      // Always fetch the newest page (no cursor) to get latest comments with nested replies
+      const data = await fetchCircleComments({ circleId: id, cursor: null, postId: activeTopicId, limit: COMMENTS_PAGE_LIMIT });
       
-      // Replace all comments to ensure nested replies are updated
-      setComments(prevComments => {
-        const newComments = data.comments;
-        
-        // If it's a reset (initial load), just use new data
-        if (reset && !silent) {
-          return newComments.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-        }
-        
-        // For background updates: completely replace to get updated nested structure
-        // This ensures replies show up in real-time
-        return newComments.sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt));
-      });
-      
-      setCursor(data.cursor);
+      if (reset && !silent) {
+        // Initial load: replace everything and set up history pagination
+        setComments(
+          (data.comments || []).slice().sort((a, b) => new Date(a.createdAt) - new Date(b.createdAt))
+        );
+        setOldestCursor(data.cursor);
+        setHasMoreComments(Boolean(data.hasMore));
+        window.scrollTo(0, 0);
+      } else {
+        // Background update: merge so older history already loaded is never lost
+        setComments(prev => mergeComments(prev, data.comments || []));
+      }
     } catch (err) {
       console.error('Failed to load comments:', err);
     } finally {
@@ -152,7 +164,44 @@ function CircleDetail() {
     }
   }, [id, activeTopicId]);
 
-  useEffect(() => { if (id && activeTopicId) loadComments(true, false); }, [id, activeTopicId]);
+  // Fetch the next (older) page of the conversation and prepend it
+  const loadOlderComments = useCallback(async () => {
+    if (loadingOlder || !hasMoreComments || !oldestCursor) return;
+    try {
+      setLoadingOlder(true);
+      const data = await fetchCircleComments({ circleId: id, cursor: oldestCursor, postId: activeTopicId, limit: COMMENTS_PAGE_LIMIT });
+
+      const prevHeight = document.documentElement.scrollHeight;
+      const prevScrollY = window.scrollY;
+      setComments(prev => mergeComments(prev, data.comments || []));
+      setOldestCursor(data.cursor);
+      setHasMoreComments(Boolean(data.hasMore));
+
+      // Keep the user anchored where they were after prepending older messages
+      // (deferred past React's commit so the new height is measurable)
+      setTimeout(() => {
+        const newHeight = document.documentElement.scrollHeight;
+        window.scrollTo(0, prevScrollY + (newHeight - prevHeight));
+      }, 80);
+    } catch (err) {
+      console.error('Failed to load older comments:', err);
+    } finally {
+      setLoadingOlder(false);
+    }
+  }, [id, activeTopicId, oldestCursor, hasMoreComments, loadingOlder]);
+
+  // Auto-load older messages when the user scrolls near the top
+  useEffect(() => {
+    const onScroll = () => {
+      if (window.scrollY < 250 && hasMoreComments && oldestCursor && !loadingOlder) {
+        loadOlderComments();
+      }
+    };
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, [hasMoreComments, oldestCursor, loadingOlder, loadOlderComments]);
+
+  useEffect(() => { if (id && activeTopicId) { setComments([]); setOldestCursor(null); setHasMoreComments(false); loadComments(true, false); } }, [id, activeTopicId]);
 
   // Poll for new comments every 3 seconds for real-time updates (silent background refresh)
   // Uses Page Visibility API to pause polling when tab is not visible
@@ -465,6 +514,23 @@ function CircleDetail() {
 
           {/* Conversation Message Stream */}
           <div className="space-y-4">
+            {(hasMoreComments || loadingOlder) && (
+              <div className="flex justify-center pb-1 font-mono">
+                <button
+                  type="button"
+                  onClick={loadOlderComments}
+                  disabled={loadingOlder || !hasMoreComments}
+                  className="px-3 py-1.5 rounded-full text-[9px] uppercase tracking-[0.18em] transition-colors cursor-pointer disabled:cursor-wait"
+                  style={{
+                    color: '#928B91',
+                    border: '1px solid rgba(255,255,255,0.12)',
+                    backgroundColor: 'rgba(13, 13, 21, 0.9)',
+                  }}
+                >
+                  {loadingOlder ? 'loading earlier messages···' : '↑ load earlier messages'}
+                </button>
+              </div>
+            )}
             {commentTree.length === 0 && !loadingComments ? (
               <div className="py-12 text-center border border-white/[0.06] rounded-2xl bg-[#0a0a10]/95">
                 <p className="text-[#BEB7BD] text-sm font-sans">No messages yet. Start the conversation below.</p>
@@ -622,21 +688,22 @@ function stripHtmlText(html) {
 }
 
 // Extract a concise 3-letter handle from Google OAuth fullName (falling back to stripped username)
+// Displayed in lower case per the circle conversation design
 function formatThreeLetterName(author) {
-  if (!author) return 'USR';
+  if (!author) return 'usr';
   if (author.displayName && typeof author.displayName === 'string') {
-    return author.displayName.slice(0, 3).toUpperCase();
+    return author.displayName.slice(0, 3).toLowerCase();
   }
   const fullName = typeof author.fullName === 'string' ? author.fullName.trim() : '';
   const username = typeof author.username === 'string'
     ? author.username.trim().replace(/^google_+/i, '')
     : '';
   const source = fullName || username;
-  if (!source) return 'USR';
+  if (!source) return 'usr';
   const letters = source.replace(/[^a-zA-Z]/g, '');
-  if (letters.length >= 3) return letters.slice(0, 3).toUpperCase();
+  if (letters.length >= 3) return letters.slice(0, 3).toLowerCase();
   const alnum = source.replace(/[^a-zA-Z0-9]/g, '');
-  return (alnum || source).slice(0, 3).toUpperCase();
+  return (alnum || source).slice(0, 3).toLowerCase();
 }
 
 // Generate consistent color from username for user identification
@@ -970,7 +1037,7 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
               </div>
             ) : (
               <div
-                className="text-[#F5EFE9] text-[13px] sm:text-sm leading-relaxed font-sans [&_p]:m-0 space-y-1 break-words"
+                className="text-[#F5EFE9] text-[11px] sm:text-xs leading-relaxed font-sans [&_p]:m-0 space-y-1 break-words"
                 dangerouslySetInnerHTML={{
                   __html: comment.isDeleted
                     ? '<em style="color:rgba(255,255,255,0.3)">[deleted]</em>'

@@ -25,17 +25,25 @@ function TopicPost({ post }) {
     }
   };
 
+  // Room colors for the topic card background:
+  // dark -> red, fantasy -> vivid orange, philo -> indigo
   const roomColor = post.room === 'fantasy' 
-    ? '#DB762E' 
+    ? '#F97316' 
     : post.room === 'philo' 
-    ? '#7771D9' 
-    : '#B44A4A';
+    ? '#6366F1' 
+    : '#DC2626';
+
+  const roomBg = post.room === 'fantasy'
+    ? 'linear-gradient(135deg, rgba(249, 115, 22, 0.32) 0%, rgba(120, 45, 6, 0.55) 100%)'
+    : post.room === 'philo'
+    ? 'linear-gradient(135deg, rgba(99, 102, 241, 0.34) 0%, rgba(45, 40, 110, 0.62) 100%)'
+    : 'linear-gradient(135deg, rgba(220, 38, 38, 0.32) 0%, rgba(95, 15, 15, 0.6) 100%)'; // dark room: red
 
   return (
     <article
       className="relative rounded-lg px-4 py-3 mb-2 font-mono transition-colors duration-200"
       style={{
-        backgroundColor: 'rgba(12, 12, 18, 0.84)',
+        background: roomBg,
         backdropFilter: 'blur(12px)',
         WebkitBackdropFilter: 'blur(12px)',
         border: '1px solid rgba(255, 255, 255, 0.08)',
