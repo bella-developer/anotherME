@@ -8,6 +8,7 @@ import LoadingSpinner from '../components/LoadingSpinner';
 import RoomReactions from '../components/RoomReactions';
 import CommentThread from '../components/CommentThread';
 import CommentForm from '../components/CommentForm';
+import RichTextRenderer from '../components/RichTextRenderer';
 import { usePageTitle } from '../hooks/usePageTitle';
 
 /**
@@ -231,17 +232,14 @@ function PostDetail() {
           })()}
 
           {/* Post Content */}
-          <div className="space-y-4 mb-6">
+          <div className="mb-6">
             {post.content ? (
-              post.content.split('\n').filter(line => line.trim()).map((paragraph, index) => (
-                <p 
-                  key={index} 
-                  className="leading-relaxed text-sm sm:text-[15px] text-[#E7DED5]"
-                  style={{ lineHeight: '1.8' }}
-                >
-                  {paragraph}
-                </p>
-              ))
+              <RichTextRenderer
+                content={post.content}
+                accentColor={roomColor}
+                prose={true}
+                className="text-sm sm:text-[15px] text-[#E7DED5]"
+              />
             ) : (
               <p className="text-[#928B91] italic text-sm">No content available</p>
             )}

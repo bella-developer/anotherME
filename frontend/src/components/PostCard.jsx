@@ -1,5 +1,6 @@
 import { memo } from 'react';
 import RoomReactions from './RoomReactions';
+import RichTextRenderer from './RichTextRenderer';
 
 /**
  * PostCard Component
@@ -18,16 +19,6 @@ const PostCard = memo(({ post, onPostClick, onReaction }) => {
     if (diffInSeconds < 604800) return `${Math.floor(diffInSeconds / 86400)}d ago`;
     return date.toLocaleDateString();
   };
-
-  const stripHtml = (html) => {
-    if (!html) return '';
-    const tmp = document.createElement('DIV');
-    tmp.innerHTML = html;
-    return tmp.textContent || tmp.innerText || '';
-  };
-
-  const plainContent = post.content ? stripHtml(post.content) : '';
-  const paragraphs = plainContent ? plainContent.split('\n').filter(p => p.trim()) : [];
 
   const room = post.room || post.circle?.room || 'dark';
   const roomColor = room === 'fantasy' ? '#DB762E' : room === 'philo' ? '#7771D9' : '#B44A4A';
@@ -85,18 +76,12 @@ const PostCard = memo(({ post, onPostClick, onReaction }) => {
       )}
 
       {/* Content */}
-      <div className="mb-3 space-y-2">
-        {paragraphs.slice(0, 3).map((paragraph, index) => (
-          <p 
-            key={index} 
-            className="leading-relaxed text-xs text-[#E7DED5]"
-          >
-            {paragraph}
-          </p>
-        ))}
-        {paragraphs.length > 3 && (
-          <p className="text-[10px] text-[#928B91] italic">...click to read full post</p>
-        )}
+      <div className="mb-3">
+        <RichTextRenderer
+          content={post.content}
+          accentColor={roomColor}
+          className="text-xs text-[#E7DED5] line-clamp-6"
+        />
       </div>
 
       {/* Attached Circle: right half with smaller space consumption, thinner premium look */}
