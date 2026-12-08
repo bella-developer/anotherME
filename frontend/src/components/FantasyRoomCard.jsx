@@ -108,17 +108,24 @@ function FantasyRoomCard({ post, onReaction, onEdit, onDelete }) {
             </div>
           )}
 
-          {/* Comment Count / Link */}
-          <button
-            onClick={() => navigate(`/posts/${post.id}`)}
-            className="flex items-center gap-1 text-[10px] text-[#928B91] hover:text-[#E7DED5] transition-colors ml-1"
-            title="View discussion"
-          >
-            <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
-            </svg>
-            <span>{post.commentCount || 0}</span>
-          </button>
+          {/* Message icon — goes to circle discussion if post has one, else post detail */}
+          {(() => {
+            const circleObj = (post.circles && post.circles.length > 0) ? post.circles[0] : (post.circle || null);
+            const circleId = circleObj?.circleId || circleObj?.id;
+            const href = circleId ? `/circles/${circleId}` : `/posts/${post.id}`;
+            return (
+              <button
+                onClick={(e) => { e.stopPropagation(); navigate(href); }}
+                className="flex items-center gap-1 text-[10px] text-[#928B91] hover:text-[#DB762E] transition-colors ml-1"
+                title={circleId ? 'Go to circle discussion' : 'View discussion'}
+              >
+                <svg className="w-3 h-3" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z" />
+                </svg>
+                <span>{post.commentCount || 0}</span>
+              </button>
+            );
+          })()}
         </div>
       </div>
 
@@ -174,24 +181,25 @@ function FantasyRoomCard({ post, onReaction, onEdit, onDelete }) {
 
           return (
             <div className="flex justify-end mb-2.5">
-              <button
-                type="button"
+              {/* Revolving border badge — Fantasy: vivid orange */}
+              <div
+                className="circle-badge-wrap"
+                style={{ '--cbadge-color': '#F07828' }}
                 onClick={(e) => {
                   e.stopPropagation();
                   if (circleId) navigate(`/circles/${circleId}?from=post&postId=${post.id}`);
                 }}
-                className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full text-[9px] tracking-wider uppercase transition-all border hover:border-[#DB762E] hover:bg-[#DB762E]/10"
-                style={{
-                  backgroundColor: 'rgba(0, 0, 0, 0.45)',
-                  borderColor: 'rgba(219, 118, 46, 0.35)',
-                  color: '#DB762E',
-                  boxShadow: '0 0 8px rgba(219, 118, 46, 0.15)',
-                }}
-                title={`View in ${circleName}`}
+                role="button"
+                tabIndex={0}
+                title={`Jump into ${circleName}`}
+                onKeyDown={(e) => e.key === 'Enter' && circleId && navigate(`/circles/${circleId}?from=post&postId=${post.id}`)}
               >
-                <span className="w-1.5 h-1.5 rounded-full bg-[#DB762E]" />
-                <span className="font-semibold">{circleName.length > 16 ? circleName.slice(0, 16) + '...' : circleName}</span>
-              </button>
+                <div className="circle-badge-spin" />
+                <div className="circle-badge-inner">
+                  <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#F07828', flexShrink: 0, display: 'inline-block' }} />
+                  {circleName.length > 18 ? circleName.slice(0, 18) + '…' : circleName}
+                </div>
+              </div>
             </div>
           );
         })()}
