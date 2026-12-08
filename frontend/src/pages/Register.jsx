@@ -31,8 +31,8 @@ const SCORE_COLOR = ['#ef4444', '#ef4444', '#f97316', '#eab308', '#22c55e', '#22
 /* ─── shared style tokens ────────────────────────────────────────────────── */
 const INPUT =
   'flex-1 min-w-0 px-2.5 py-1 rounded text-[0.72rem] tracking-wide font-mono ' +
-  'bg-[#0d0d14] border border-white/8 text-white/85 placeholder-white/20 ' +
-  'focus:outline-none focus:border-white/25 transition-all';
+  'bg-[#0d0d14] border border-white/[0.04] text-white/85 placeholder-white/20 ' +
+  'focus:outline-none focus:border-white/15 transition-all';
 
 const LABEL = 'w-20 shrink-0 text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/45';
 
@@ -287,8 +287,8 @@ function Register() {
               <select id="reg-age" name="age" value={formData.age} onChange={handleChange}
                 disabled={loading}
                 className="w-16 px-2 py-1 rounded text-[0.68rem] font-mono appearance-none
-                  bg-[#0d0d14] border border-white/8 text-white/70
-                  focus:outline-none focus:border-white/25 transition-all"
+                  bg-[#0d0d14] border border-white/[0.04] text-white/70
+                  focus:outline-none focus:border-white/15 transition-all"
                 style={{
                   backgroundImage: SELECT_BG,
                   backgroundPosition: 'right 0.3rem center',
@@ -309,8 +309,8 @@ function Register() {
               <select id="reg-gender" name="gender" value={formData.gender} onChange={handleChange}
                 disabled={loading}
                 className="flex-1 px-2 py-1 rounded text-[0.68rem] font-mono appearance-none
-                  bg-[#0d0d14] border border-white/8 text-white/70
-                  focus:outline-none focus:border-white/25 transition-all"
+                  bg-[#0d0d14] border border-white/[0.04] text-white/70
+                  focus:outline-none focus:border-white/15 transition-all"
                 style={{
                   backgroundImage: SELECT_BG,
                   backgroundPosition: 'right 0.3rem center',
@@ -331,7 +331,7 @@ function Register() {
               style={{
                 background: isFormValid && !loading ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)',
                 color: isFormValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.25)',
-                border: '1px solid rgba(255,255,255,0.1)',
+                border: '1px solid rgba(255,255,255,0.06)',
               }}
             >
               {loading ? (

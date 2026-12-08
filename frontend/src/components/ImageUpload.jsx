@@ -191,13 +191,13 @@ const ImageUpload = ({ onImageSelect, onImageSelected, onImageRemove, disabled =
             disabled={disabled}
             className="w-full flex items-center justify-center gap-2 py-2 rounded transition-colors disabled:opacity-30"
             style={{
-              background: 'rgba(255,255,255,0.05)',
-              border: '1px solid rgba(255,255,255,0.08)',
+              background: '#F5F5F5',
+              border: '1px solid rgba(0,0,0,0.08)',
             }}
             title="Attach image or GIF (max 5MB)"
           >
-            <FaImage size={11} style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0 }} />
-            <span className="text-[0.65rem] tracking-wide font-mono" style={{ color: 'rgba(255,255,255,0.4)' }}>
+            <FaImage size={11} style={{ color: 'rgba(0,0,0,0.4)', flexShrink: 0 }} />
+            <span className="text-[0.65rem] tracking-wide font-mono" style={{ color: 'rgba(0,0,0,0.45)' }}>
               add image / gif
             </span>
           </button>
