@@ -10,8 +10,8 @@ import { usePageTitle } from '../hooks/usePageTitle';
 /* ─── shared input style ─────────────────────────────────────────────────── */
 const INPUT =
   'flex-1 min-w-0 px-2.5 py-1 rounded text-[0.72rem] tracking-wide font-mono ' +
-  'bg-[#0d0d14] border border-white/[0.04] text-white/85 placeholder-white/40 ' +
-  'focus:outline-none focus:border-white/15 transition-all';
+  'bg-[#0d0d14] border border-white/[0.12] text-white/85 placeholder-white/40 ' +
+  'focus:outline-none focus:border-white/25 transition-all';
 
 const LABEL =
   'w-20 shrink-0 text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/75';
