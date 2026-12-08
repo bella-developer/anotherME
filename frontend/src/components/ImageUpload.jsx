@@ -189,19 +189,26 @@ const ImageUpload = ({ onImageSelect, onImageSelected, onImageRemove, disabled =
             type="button"
             onClick={handleClick}
             disabled={disabled}
-            className="flex items-center gap-2 text-[#928B91] hover:text-[#E7DED5] transition-colors disabled:opacity-30 group"
+            className="w-full flex items-center justify-center gap-2 py-2 rounded transition-colors disabled:opacity-30"
+            style={{
+              background: 'rgba(255,255,255,0.05)',
+              border: '1px solid rgba(255,255,255,0.08)',
+            }}
             title="Attach image or GIF (max 5MB)"
           >
-            <FaImage size={12} className="opacity-60 group-hover:opacity-100 transition-opacity flex-shrink-0" />
-            <span className="text-[10px] tracking-wide font-mono">add image / gif</span>
+            <FaImage size={11} style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0 }} />
+            <span className="text-[0.65rem] tracking-wide font-mono" style={{ color: 'rgba(255,255,255,0.4)' }}>
+              add image / gif
+            </span>
           </button>
         ) : (
-          <div className="flex items-center gap-2">
+          <div className="flex items-center gap-2 px-3 py-1.5 rounded"
+            style={{ background: 'rgba(255,255,255,0.05)', border: '1px solid rgba(255,255,255,0.08)' }}>
             <div className="relative flex-shrink-0">
               <img
                 src={preview}
                 alt="Attachment"
-                className="w-7 h-7 object-cover rounded"
+                className="w-6 h-6 object-cover rounded"
                 style={{ border: '1px solid rgba(255,255,255,0.1)' }}
               />
               <button
@@ -214,7 +221,8 @@ const ImageUpload = ({ onImageSelect, onImageSelected, onImageRemove, disabled =
                 <FaTimes size={6} />
               </button>
             </div>
-            <span className="text-[10px] text-[#928B91] font-mono truncate max-w-[160px]">{fileName}</span>
+            <span className="text-[0.62rem] font-mono truncate max-w-[180px]"
+              style={{ color: 'rgba(255,255,255,0.45)' }}>{fileName}</span>
           </div>
         )}
       </div>

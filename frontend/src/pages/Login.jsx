@@ -9,12 +9,12 @@ import { usePageTitle } from '../hooks/usePageTitle';
 
 /* ─── shared input style ─────────────────────────────────────────────────── */
 const INPUT =
-  'flex-1 min-w-0 px-3 py-2 rounded-md text-[0.78rem] tracking-wide font-mono ' +
-  'bg-[#0d0d14] border border-white/10 text-white/85 placeholder-white/20 ' +
-  'focus:outline-none focus:border-white/35 focus:bg-[#111119] transition-all';
+  'flex-1 min-w-0 px-2.5 py-1 rounded text-[0.72rem] tracking-wide font-mono ' +
+  'bg-[#0d0d14] border border-white/8 text-white/85 placeholder-white/20 ' +
+  'focus:outline-none focus:border-white/25 transition-all';
 
 const LABEL =
-  'w-24 shrink-0 text-[0.62rem] tracking-[0.14em] uppercase font-semibold text-white/50';
+  'w-20 shrink-0 text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/45';
 
 function Login() {
   usePageTitle('Sign In');
@@ -109,7 +109,7 @@ function Login() {
 
             {/* Username */}
             <div className="space-y-1">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5">
                 <label htmlFor="login-username" className={LABEL}>Username</label>
                 <input
                   id="login-username" name="username" type="text"
@@ -121,13 +121,13 @@ function Login() {
                 />
               </div>
               {touched.username && !userOk && (
-                <ProgressHint progress={0} hint="Required" color="#f87171" indent={96} />
+                <ProgressHint progress={0} hint="Required" color="#f87171" indent={82} />
               )}
             </div>
 
             {/* Password */}
             <div className="space-y-1">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5">
                 <label htmlFor="login-password" className={LABEL}>Password</label>
                 <div className="flex-1 relative">
                   <input
@@ -135,7 +135,7 @@ function Login() {
                     type={showPassword ? 'text' : 'password'}
                     autoComplete="current-password" required
                     value={formData.password} onChange={handleChange}
-                    className={`${INPUT} flex-1 w-full pr-9`}
+                    className={`${INPUT} flex-1 w-full pr-8`}
                     placeholder="enter password"
                     disabled={loading}
                   />
@@ -147,7 +147,7 @@ function Login() {
                 </div>
               </div>
               {touched.password && !passOk && (
-                <ProgressHint progress={0} hint="Required" color="#f87171" indent={96} />
+                <ProgressHint progress={0} hint="Required" color="#f87171" indent={82} />
               )}
             </div>
 
@@ -171,12 +171,11 @@ function Login() {
             {/* Submit */}
             <button
               type="submit" disabled={loading}
-              className="w-full py-2.5 rounded-lg text-[0.72rem] tracking-[0.18em] uppercase font-semibold transition-all duration-200 mt-1"
+              className="w-full py-1.5 rounded text-[0.65rem] tracking-[0.14em] uppercase font-medium transition-all duration-200 mt-1"
               style={{
-                background: isFormValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.07)',
-                color: isFormValid && !loading ? '#0a0a0e' : 'rgba(255,255,255,0.3)',
-                border: isFormValid && !loading ? 'none' : '1px solid rgba(255,255,255,0.08)',
-                boxShadow: isFormValid && !loading ? '0 4px 20px rgba(255,255,255,0.15)' : 'none',
+                background: isFormValid && !loading ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)',
+                color: isFormValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.25)',
+                border: '1px solid rgba(255,255,255,0.1)',
               }}
             >
               {loading ? (

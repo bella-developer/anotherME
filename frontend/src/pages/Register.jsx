@@ -30,18 +30,18 @@ const SCORE_COLOR = ['#ef4444', '#ef4444', '#f97316', '#eab308', '#22c55e', '#22
 
 /* ─── shared style tokens ────────────────────────────────────────────────── */
 const INPUT =
-  'flex-1 min-w-0 px-3 py-2 rounded-md text-[0.78rem] tracking-wide font-mono ' +
-  'bg-[#0d0d14] border border-white/10 text-white/85 placeholder-white/20 ' +
-  'focus:outline-none focus:border-white/35 focus:bg-[#111119] transition-all';
+  'flex-1 min-w-0 px-2.5 py-1 rounded text-[0.72rem] tracking-wide font-mono ' +
+  'bg-[#0d0d14] border border-white/8 text-white/85 placeholder-white/20 ' +
+  'focus:outline-none focus:border-white/25 transition-all';
 
-const LABEL = 'w-24 shrink-0 text-[0.62rem] tracking-[0.14em] uppercase font-semibold text-white/50';
+const LABEL = 'w-20 shrink-0 text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/45';
 
 const SELECT_BG = `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23555' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`;
 
 /* ─── sub-components ─────────────────────────────────────────────────────── */
 function ProgressHint({ progress, hint, color, indent = 0 }) {
   return (
-    <div className="flex items-center gap-2" style={{ paddingLeft: indent + 12 }}>
+    <div className="flex items-center gap-2" style={{ paddingLeft: indent + 6 }}>
       <div className="flex-1 h-[2px] rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.07)' }}>
         <div className="h-full rounded-full transition-all duration-300"
           style={{ width: `${Math.max(progress, hint ? 8 : 0)}%`, background: color }} />
@@ -197,7 +197,7 @@ function Register() {
 
             {/* Username */}
             <div className="space-y-1">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5">
                 <label htmlFor="reg-username" className={LABEL}>Username</label>
                 <input id="reg-username" name="username" type="text" required maxLength={30}
                   value={formData.username} onChange={handleChange}
@@ -208,14 +208,14 @@ function Register() {
                   progress={Math.min(100, (formData.username.trim().length / 3) * 100)}
                   hint={!usernameOk ? 'Min 3 chars' : null}
                   color={usernameOk ? '#22c55e' : '#ef4444'}
-                  indent={96}
+                  indent={82}
                 />
               )}
             </div>
 
             {/* Email */}
             <div className="space-y-1">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5">
                 <label htmlFor="reg-email" className={LABEL}>Email</label>
                 <input id="reg-email" name="email" type="email" required autoComplete="email"
                   value={formData.email} onChange={handleChange}
@@ -226,20 +226,20 @@ function Register() {
                   progress={emailOk ? 100 : 40}
                   hint={!emailOk ? 'Invalid email' : null}
                   color={emailOk ? '#22c55e' : '#ef4444'}
-                  indent={96}
+                  indent={82}
                 />
               )}
             </div>
 
             {/* Password */}
             <div className="space-y-1">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5">
                 <label htmlFor="reg-password" className={LABEL}>Password</label>
                 <div className="flex-1 relative">
                   <input id="reg-password" name="password"
                     type={showPassword ? 'text' : 'password'} required
                     value={formData.password} onChange={handleChange}
-                    className={`${INPUT} flex-1 w-full pr-9`}
+                    className={`${INPUT} flex-1 w-full pr-8`}
                     placeholder="secure password" disabled={loading} />
                   <button type="button" onClick={() => setShowPassword(p => !p)}
                     className="absolute right-2.5 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/70 transition-colors"
@@ -254,14 +254,14 @@ function Register() {
                   progress={(score / 5) * 100}
                   hint={pwHint(formData.password)}
                   color={SCORE_COLOR[score]}
-                  indent={96}
+                  indent={82}
                 />
               )}
             </div>
 
             {/* Confirm */}
             <div className="space-y-1">
-              <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1.5">
                 <label htmlFor="reg-confirm" className={LABEL}>Confirm</label>
                 <input id="reg-confirm" name="confirmPassword"
                   type={showPassword ? 'text' : 'password'} required
@@ -276,24 +276,24 @@ function Register() {
                       : 0)}
                   hint={!confirmOk ? "Doesn't match" : null}
                   color={confirmOk ? '#22c55e' : '#ef4444'}
-                  indent={96}
+                  indent={82}
                 />
               )}
             </div>
 
             {/* Age + Gender */}
-            <div className="flex items-center gap-3 pt-0.5">
+            <div className="flex items-center gap-1.5 pt-0.5">
               <label htmlFor="reg-age" className={LABEL}>Age</label>
               <select id="reg-age" name="age" value={formData.age} onChange={handleChange}
                 disabled={loading}
-                className="w-20 px-2.5 py-2 rounded-md text-[0.72rem] font-mono appearance-none
-                  bg-[#0d0d14] border border-white/10 text-white/70
-                  focus:outline-none focus:border-white/30 transition-all"
+                className="w-16 px-2 py-1 rounded text-[0.68rem] font-mono appearance-none
+                  bg-[#0d0d14] border border-white/8 text-white/70
+                  focus:outline-none focus:border-white/25 transition-all"
                 style={{
                   backgroundImage: SELECT_BG,
-                  backgroundPosition: 'right 0.4rem center',
+                  backgroundPosition: 'right 0.3rem center',
                   backgroundRepeat: 'no-repeat',
-                  backgroundSize: '1em 1em',
+                  backgroundSize: '0.9em 0.9em',
                 }}>
                 <option value="" className="bg-neutral-900">—</option>
                 <option value="18-24" className="bg-neutral-900">18–24</option>
@@ -303,19 +303,19 @@ function Register() {
               </select>
 
               <label htmlFor="reg-gender"
-                className="text-[0.62rem] tracking-[0.14em] uppercase font-semibold text-white/50 ml-1">
+                className="text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/45 ml-1">
                 Gender
               </label>
               <select id="reg-gender" name="gender" value={formData.gender} onChange={handleChange}
                 disabled={loading}
-                className="flex-1 px-2.5 py-2 rounded-md text-[0.72rem] font-mono appearance-none
-                  bg-[#0d0d14] border border-white/10 text-white/70
-                  focus:outline-none focus:border-white/30 transition-all"
+                className="flex-1 px-2 py-1 rounded text-[0.68rem] font-mono appearance-none
+                  bg-[#0d0d14] border border-white/8 text-white/70
+                  focus:outline-none focus:border-white/25 transition-all"
                 style={{
                   backgroundImage: SELECT_BG,
-                  backgroundPosition: 'right 0.4rem center',
+                  backgroundPosition: 'right 0.3rem center',
                   backgroundRepeat: 'no-repeat',
-                  backgroundSize: '1em 1em',
+                  backgroundSize: '0.9em 0.9em',
                 }}>
                 <option value="" className="bg-neutral-900">—</option>
                 <option value="male"   className="bg-neutral-900">Male</option>
@@ -327,12 +327,11 @@ function Register() {
             {/* Submit */}
             <button
               type="submit" disabled={loading}
-              className="w-full py-2.5 mt-1 rounded-lg text-[0.72rem] tracking-[0.18em] uppercase font-semibold transition-all duration-200"
+              className="w-full py-1.5 mt-1 rounded text-[0.65rem] tracking-[0.14em] uppercase font-medium transition-all duration-200"
               style={{
-                background: isFormValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.07)',
-                color: isFormValid && !loading ? '#0a0a0e' : 'rgba(255,255,255,0.3)',
-                border: isFormValid && !loading ? 'none' : '1px solid rgba(255,255,255,0.08)',
-                boxShadow: isFormValid && !loading ? '0 4px 20px rgba(255,255,255,0.15)' : 'none',
+                background: isFormValid && !loading ? 'rgba(255,255,255,0.12)' : 'rgba(255,255,255,0.05)',
+                color: isFormValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.25)',
+                border: '1px solid rgba(255,255,255,0.1)',
               }}
             >
               {loading ? (
