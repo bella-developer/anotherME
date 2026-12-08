@@ -196,8 +196,8 @@ const ImageUpload = ({ onImageSelect, onImageSelected, onImageRemove, disabled =
             }}
             title="Attach image or GIF (max 5MB)"
           >
-            <FaImage size={11} style={{ color: 'rgba(0,0,0,0.4)', flexShrink: 0 }} />
-            <span className="text-[0.65rem] tracking-wide font-mono" style={{ color: 'rgba(0,0,0,0.45)' }}>
+            <FaImage size={12} style={{ color: 'rgba(0,0,0,0.65)', flexShrink: 0 }} />
+            <span className="text-[0.68rem] tracking-wide font-mono font-semibold" style={{ color: 'rgba(0,0,0,0.65)' }}>
               add image / gif
             </span>
           </button>

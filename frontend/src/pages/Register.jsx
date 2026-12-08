@@ -31,10 +31,10 @@ const SCORE_COLOR = ['#ef4444', '#ef4444', '#f97316', '#eab308', '#22c55e', '#22
 /* ─── shared style tokens ────────────────────────────────────────────────── */
 const INPUT =
   'flex-1 min-w-0 px-2.5 py-1 rounded text-[0.72rem] tracking-wide font-mono ' +
-  'bg-[#0d0d14] border border-white/[0.04] text-white/85 placeholder-white/20 ' +
+  'bg-[#0d0d14] border border-white/[0.04] text-white/85 placeholder-white/40 ' +
   'focus:outline-none focus:border-white/15 transition-all';
 
-const LABEL = 'w-20 shrink-0 text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/45';
+const LABEL = 'w-20 shrink-0 text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/75';
 
 const SELECT_BG = `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23555' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`;
 
@@ -303,7 +303,7 @@ function Register() {
               </select>
 
               <label htmlFor="reg-gender"
-                className="text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/45 ml-1">
+                className="text-[0.58rem] tracking-[0.12em] uppercase font-semibold text-white/75 ml-1">
                 Gender
               </label>
               <select id="reg-gender" name="gender" value={formData.gender} onChange={handleChange}
