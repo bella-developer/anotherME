@@ -251,6 +251,7 @@ const PhiloRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onCir
 
           {/* Image Upload */}
           <ImageUpload
+            variant="inline"
             onImageSelect={(file) => setFormData(prev => ({ ...prev, image: file }))}
             onImageRemove={() => setFormData(prev => ({ ...prev, image: null }))}
             existingImage={formData.image}

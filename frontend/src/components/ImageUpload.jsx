@@ -172,6 +172,55 @@ const ImageUpload = ({ onImageSelect, onImageSelected, onImageRemove, disabled =
     );
   }
 
+  if (variant === 'inline') {
+    return (
+      <div className="w-full">
+        <input
+          ref={fileInputRef}
+          type="file"
+          accept="image/jpeg,image/jpg,image/png,image/gif,image/webp"
+          onChange={handleFileChange}
+          className="hidden"
+          disabled={disabled}
+        />
+
+        {!preview ? (
+          <button
+            type="button"
+            onClick={handleClick}
+            disabled={disabled}
+            className="flex items-center gap-2 text-[#928B91] hover:text-[#E7DED5] transition-colors disabled:opacity-30 group"
+            title="Attach image or GIF (max 5MB)"
+          >
+            <FaImage size={12} className="opacity-60 group-hover:opacity-100 transition-opacity flex-shrink-0" />
+            <span className="text-[10px] tracking-wide font-mono">add image / gif</span>
+          </button>
+        ) : (
+          <div className="flex items-center gap-2">
+            <div className="relative flex-shrink-0">
+              <img
+                src={preview}
+                alt="Attachment"
+                className="w-7 h-7 object-cover rounded"
+                style={{ border: '1px solid rgba(255,255,255,0.1)' }}
+              />
+              <button
+                type="button"
+                onClick={handleRemove}
+                disabled={disabled}
+                className="absolute -top-1.5 -right-1.5 w-3.5 h-3.5 rounded-full flex items-center justify-center bg-black/80 hover:bg-red-500 text-white transition-all"
+                title="Remove"
+              >
+                <FaTimes size={6} />
+              </button>
+            </div>
+            <span className="text-[10px] text-[#928B91] font-mono truncate max-w-[160px]">{fileName}</span>
+          </div>
+        )}
+      </div>
+    );
+  }
+
   if (variant === 'tiny') {
     return (
       <div className="relative inline-flex items-center flex-shrink-0">

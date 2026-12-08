@@ -250,6 +250,7 @@ const FantasyRoomPostForm = ({ isOpen, onClose, circles = [], onPostCreated, onC
 
           {/* Image Upload */}
           <ImageUpload
+            variant="inline"
             onImageSelect={(file) => setFormData(prev => ({ ...prev, image: file }))}
             onImageRemove={() => setFormData(prev => ({ ...prev, image: null }))}
             existingImage={formData.image}
