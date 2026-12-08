@@ -11,6 +11,92 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ─── RichTextRenderer HTML prose styles ───────────────────────────────────
+   Applied to .rtr-html — children of dangerouslySetInnerHTML cannot be
+   styled by Tailwind, so we use CSS custom properties set on the parent.
+──────────────────────────────────────────────────────────────────────────── */
+.rtr-html {
+  color: #E7DED5;
+  font-size: inherit;
+}
+
+.rtr-html p {
+  margin-bottom: var(--rtr-p-gap, 0.65em);
+  line-height: var(--rtr-line-height, 1.75);
+  color: inherit;
+}
+
+.rtr-html p:last-child {
+  margin-bottom: 0;
+}
+
+/* Tabs rendered as NBSP sequences — ensure they display as an indent */
+.rtr-html p:first-child {
+  /* First paragraph gets a little extra top breathing room */
+  margin-top: 0;
+}
+
+/* <br/> inside paragraphs — don't double-space them */
+.rtr-html br {
+  display: block;
+  content: '';
+  margin-top: 0.3em;
+}
+
+.rtr-html strong { font-weight: 700; color: #F5EFE9; }
+.rtr-html em     { font-style: italic; opacity: 0.9; }
+.rtr-html del    { text-decoration: line-through; opacity: 0.6; }
+
+.rtr-html a {
+  color: var(--rtr-accent, #7771D9);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+.rtr-html a:hover { opacity: 0.8; }
+
+.rtr-html blockquote {
+  padding-left: 0.75rem;
+  margin: 0.75rem 0;
+  font-style: italic;
+  border-left: 2px solid var(--rtr-accent, rgba(255,255,255,0.3));
+  color: rgba(245,239,233,0.75);
+}
+
+.rtr-html ul { list-style-type: disc;    padding-left: 1.25rem; margin: 0.5rem 0; }
+.rtr-html ol { list-style-type: decimal; padding-left: 1.25rem; margin: 0.5rem 0; }
+.rtr-html li { line-height: 1.75; margin-bottom: 0.2em; }
+
+.rtr-html code {
+  padding: 0.15em 0.4em;
+  border-radius: 3px;
+  font-size: 11px;
+  font-family: monospace;
+  background: rgba(255,255,255,0.08);
+  color: var(--rtr-accent, #E7DED5);
+  border: 1px solid rgba(255,255,255,0.1);
+}
+
+.rtr-html pre code {
+  display: block;
+  padding: 0.5rem 0.75rem;
+  border-radius: 4px;
+  font-size: 11px;
+  margin: 0.5rem 0;
+  line-height: 1.6;
+  white-space: pre-wrap;
+  word-break: break-all;
+  background: rgba(0,0,0,0.45);
+  color: #E7DED5;
+  border: 1px solid rgba(255,255,255,0.08);
+}
+
+.rtr-html hr {
+  margin: 1rem 0;
+  border: 0;
+  height: 1px;
+  background: rgba(255,255,255,0.1);
+}
+
 @layer base {
   /* CSS Custom Properties for Font Families - Monospace Hierarchical */
   :root {

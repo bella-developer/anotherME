@@ -94,7 +94,8 @@ export function sanitizePlainText(content) {
 
 /**
  * Sanitize post content
- * Allows basic HTML formatting for multi-paragraph posts
+ * Allows basic HTML formatting for multi-paragraph posts.
+ * Preserves whitespace structure: tabs → indent spacing, single newlines → <br/>
  * @param {string} content - Post content
  * @returns {string} Sanitized content
  */
@@ -102,19 +103,48 @@ export function sanitizePostContent(content) {
   if (!content || typeof content !== 'string') {
     return '';
   }
-  
-  // First sanitize HTML
-  let sanitized = sanitizeHtml(content);
-  
-  // Convert multiple newlines to paragraph breaks
-  sanitized = sanitized.replace(/\n\n+/g, '</p><p>');
-  
-  // Wrap in paragraph tags if not already wrapped
-  if (!sanitized.startsWith('<p>')) {
-    sanitized = `<p>${sanitized}</p>`;
+
+  // If content already contains HTML tags (from rich-text editor), sanitize it directly
+  const looksLikeHtml = /<[a-z][\s\S]*>/i.test(content.trim());
+
+  if (looksLikeHtml) {
+    return sanitizeHtml(content);
   }
-  
-  return sanitized;
+
+  // Plain text path — preserve the author's whitespace intentionally:
+  //   tabs  → non-breaking indent (2 em-spaces)
+  //   \n\n+ → paragraph break
+  //   \n    → line break
+
+  // Escape HTML entities first so < > & don't become tags
+  let escaped = content
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+
+  // Tabs → visible indent (two non-breaking spaces + one normal space for look)
+  escaped = escaped.replace(/\t/g, '\u00a0\u00a0\u00a0\u00a0'); // 4 × NBSP
+
+  // Split on double (or more) newlines → paragraph boundaries
+  const rawParagraphs = escaped.split(/\n{2,}/);
+
+  const htmlParagraphs = rawParagraphs
+    .map(para => {
+      const trimmed = para.trim();
+      if (!trimmed) return null;
+      // Single newlines within a paragraph → <br/>
+      const withBreaks = trimmed.replace(/\n/g, '<br/>');
+      return `<p>${withBreaks}</p>`;
+    })
+    .filter(Boolean);
+
+  if (htmlParagraphs.length === 0) {
+    // Fallback: single paragraph, single newlines → <br/>
+    const withBreaks = escaped.trim().replace(/\n/g, '<br/>');
+    return `<p>${withBreaks}</p>`;
+  }
+
+  return htmlParagraphs.join('\n');
 }
 
 /**
