@@ -146,7 +146,8 @@ function Navbar() {
             ) : (
               <Link
                 to="/register"
-                className="px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.18em] uppercase border border-white/15 bg-white/[0.05] text-[#E7DED5] hover:border-white/30 hover:bg-white/[0.1] transition-all"
+                className="px-3.5 py-1.5 rounded-full text-[11px] tracking-[0.18em] uppercase font-semibold transition-all hover:opacity-90"
+                style={{ background: '#ffffff', color: '#0a0a0e', border: 'none' }}
               >
                 Join
               </Link>

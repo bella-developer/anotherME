@@ -181,7 +181,7 @@ function Landing() {
                   className="flex items-center gap-16"
                 >
                   <span 
-                    className="text-3xl md:text-4xl font-medium tracking-[0.08em] uppercase whitespace-nowrap transition-all duration-300 hover:scale-105"
+                    className="text-3xl md:text-4xl font-medium tracking-[0.08em] whitespace-nowrap transition-all duration-300 hover:scale-105"
                     style={{
                       color: '#FFFFFF',
                       textShadow: '0 0 30px rgba(255, 255, 255, 0.3)',
@@ -192,8 +192,8 @@ function Landing() {
                   <span 
                     className="text-3xl"
                     style={{
-                      color: 'rgba(167, 139, 250, 0.3)',
-                      textShadow: '0 0 20px rgba(167, 139, 250, 0.5)',
+                      color: 'rgba(255, 255, 255, 0.55)',
+                      textShadow: '0 0 20px rgba(255, 255, 255, 0.3)',
                     }}
                   >
                     ✦
