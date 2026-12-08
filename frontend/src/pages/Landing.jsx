@@ -116,15 +116,15 @@ function Landing() {
               </Link>
               <Link 
                 to="/register"
-                className="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 text-xs transition-all duration-300 tracking-[0.18em] uppercase rounded-md join-button hover:brightness-110"
+                className="inline-flex items-center gap-2 px-4 sm:px-5 py-1.5 text-xs transition-all duration-300 tracking-[0.18em] uppercase rounded-md hover:opacity-90"
                 style={{
-                  background: 'linear-gradient(135deg, rgba(219, 118, 46, 0.24) 0%, rgba(22, 14, 10, 0.94) 100%)',
-                  color: '#F3EAE0',
-                  border: '1px solid rgba(219, 118, 46, 0.55)',
-                  boxShadow: '0 0 18px rgba(219, 118, 46, 0.22), inset 0 1px 0 rgba(255, 185, 125, 0.16)',
+                  background: '#ffffff',
+                  color: '#0a0a0e',
+                  border: 'none',
+                  fontWeight: 600,
                 }}
               >
-                <UserPlus className="w-3.5 h-3.5 text-[#E88438]" strokeWidth={2} />
+                <UserPlus className="w-3.5 h-3.5" strokeWidth={2} />
                 <span>Join</span>
               </Link>
             </div>
