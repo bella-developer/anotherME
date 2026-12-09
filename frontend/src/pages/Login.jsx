@@ -7,295 +7,311 @@ import GoogleSignInButton from '../components/GoogleSignInButton';
 import IntrovertsBg from '../components/IntrovertsBg';
 import { usePageTitle } from '../hooks/usePageTitle';
 
-/* ─── icons ──────────────────────────────────────────────────────────────── */
-function UserIcon() {
+/* ── Icons ───────────────────────────────────────────────────────────────── */
+function IconUser() {
   return (
-    <svg className="w-3.5 h-3.5 text-white/30 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>
     </svg>
   );
 }
-function LockIcon() {
+function IconLock() {
   return (
-    <svg className="w-3.5 h-3.5 text-white/30 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
+    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/>
     </svg>
   );
 }
-function EyeOff() {
+function IconEyeOff() {
   return (
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/>
     </svg>
   );
 }
-function EyeOn() {
+function IconEye() {
   return (
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
+    <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/>
     </svg>
   );
 }
 
-/* ─── shared input row ───────────────────────────────────────────────────── */
-function InputRow({ label, icon, children }) {
+/* ── Star ornament ────────────────────────────────────────────────────────── */
+function StarDivider() {
   return (
-    <div className="flex items-center" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-      <span
-        className="shrink-0 text-[0.6rem] tracking-[0.14em] uppercase font-bold font-mono"
-        style={{ color: 'rgba(255,255,255,0.7)', width: '90px', paddingLeft: '14px', paddingRight: '10px' }}
-      >
-        {label}
-      </span>
-      <div className="flex items-center flex-1 gap-2 py-2 pr-3">
-        {icon}
-        {children}
-      </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 0, margin: '6px auto 10px', width: '220px' }}>
+      <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.55)' }} />
+      <svg width="20" height="20" viewBox="0 0 20 20" style={{ margin: '0 6px', flexShrink: 0 }}>
+        {/* 4-point star */}
+        <path d="M10 1 L11.5 8.5 L19 10 L11.5 11.5 L10 19 L8.5 11.5 L1 10 L8.5 8.5 Z" fill="#e8600a"/>
+      </svg>
+      <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.55)' }} />
     </div>
   );
 }
 
-function Divider() {
-  return (
-    <div className="flex items-center gap-3 my-4">
-      <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.07)' }} />
-      <span className="text-[0.58rem] tracking-widest uppercase font-mono" style={{ color: 'rgba(255,255,255,0.22)' }}>or</span>
-      <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.07)' }} />
-    </div>
-  );
-}
-
-/* ─── star ornament ──────────────────────────────────────────────────────── */
-function StarOrnament() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ display: 'inline-block' }}>
-      <path d="M9 0 L10.2 7.8 L18 9 L10.2 10.2 L9 18 L7.8 10.2 L0 9 L7.8 7.8 Z"
-        fill="#f97316" />
-    </svg>
-  );
-}
-
-/* ─── component ──────────────────────────────────────────────────────────── */
-function Login() {
+/* ── Component ────────────────────────────────────────────────────────────── */
+export default function Login() {
   usePageTitle('Sign In');
-  const dispatch = useDispatch();
-  const navigate = useNavigate();
+  const dispatch   = useDispatch();
+  const navigate   = useNavigate();
   const { isAuthenticated, loading, error } = useSelector(selectAuth);
   const [searchParams] = useSearchParams();
 
-  const [formData, setFormData] = useState({ username: '', password: '' });
-  const [showPassword, setShowPassword] = useState(false);
-  const [oauthError, setOauthError] = useState('');
+  const [form, setForm]               = useState({ username: '', password: '' });
+  const [showPass, setShowPass]       = useState(false);
+  const [oauthError, setOauthError]   = useState('');
 
   useEffect(() => {
     const e = searchParams.get('error');
     if (e) { setOauthError(decodeURIComponent(e)); setTimeout(() => setOauthError(''), 10000); }
   }, [searchParams]);
 
-  useEffect(() => {
-    if (isAuthenticated) navigate('/home', { replace: true });
-  }, [isAuthenticated, navigate]);
-
+  useEffect(() => { if (isAuthenticated) navigate('/home', { replace: true }); }, [isAuthenticated, navigate]);
   useEffect(() => () => dispatch(clearError()), [dispatch]);
 
-  const handleChange = (e) => {
-    const { name, value } = e.target;
-    setFormData(p => ({ ...p, [name]: value }));
-  };
+  const onChange = e => setForm(p => ({ ...p, [e.target.name]: e.target.value }));
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
-    if (!formData.username || !formData.password) return;
-    try {
-      await dispatch(login(formData)).unwrap();
-      navigate('/home', { replace: true });
-    } catch {}
+    if (!form.username || !form.password) return;
+    try { await dispatch(login(form)).unwrap(); navigate('/home', { replace: true }); } catch {}
   };
 
-  const isFormValid = formData.username.trim() && formData.password;
+  const valid = form.username.trim() && form.password;
 
-  const inputStyle = {
+  /* shared input box style */
+  const inputBox = {
+    display: 'flex',
+    alignItems: 'center',
+    gap: '8px',
+    flex: 1,
+    background: '#1a1208',
+    border: '1px solid rgba(255,255,255,0.13)',
+    borderRadius: '2px',
+    padding: '9px 10px',
+    minWidth: 0,
+  };
+  const inputEl = {
     flex: 1,
     background: 'transparent',
     border: 'none',
     outline: 'none',
-    color: 'rgba(255,255,255,0.75)',
-    fontSize: '0.72rem',
-    fontFamily: 'ui-monospace, monospace',
-    letterSpacing: '0.04em',
+    color: 'rgba(255,255,255,0.55)',
+    fontSize: '12px',
+    fontFamily: "'Courier New', Courier, monospace",
+    letterSpacing: '0.03em',
+    minWidth: 0,
   };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden font-mono">
-      <div className="absolute inset-0 z-0"><IntrovertsBg /></div>
-      <div className="absolute inset-0 z-10" style={{ background: 'rgba(0,0,0,0.52)' }} />
+    <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+      {/* Background */}
+      <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}><IntrovertsBg /></div>
+      <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'rgba(0,0,0,0.55)' }} />
 
-      <div className="relative z-20 flex flex-col items-center w-full px-5"
-        style={{ maxWidth: '420px', margin: '0 auto' }}>
+      {/* Center column */}
+      <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', padding: '40px 16px' }}>
 
         {/* Logo */}
-        <Link to="/" className="mb-5 opacity-90 hover:opacity-100 transition-opacity">
-          <EsoLogo className="h-9 w-auto" />
+        <Link to="/" style={{ marginBottom: '20px', opacity: 0.95 }}>
+          <EsoLogo className="h-8 w-auto" />
         </Link>
 
         {/* Title */}
-        <h1
-          className="text-center uppercase font-light mb-1"
-          style={{ fontSize: '1.5rem', letterSpacing: '0.3em', color: '#ffffff' }}
-        >
+        <h1 style={{
+          margin: 0,
+          fontSize: '28px',
+          fontWeight: 300,
+          letterSpacing: '0.35em',
+          textTransform: 'uppercase',
+          color: '#ffffff',
+          fontFamily: 'Georgia, serif',
+        }}>
           Sign In
         </h1>
 
-        {/* Star + line ornament */}
-        <div className="flex items-center gap-0 mb-2" style={{ width: '160px' }}>
-          <div className="flex-1 h-px" style={{ background: 'rgba(255,160,60,0.4)' }} />
-          <div className="px-2"><StarOrnament /></div>
-          <div className="flex-1 h-px" style={{ background: 'rgba(255,160,60,0.4)' }} />
-        </div>
+        {/* Orange star + lines */}
+        <StarDivider />
 
         {/* Subtitle */}
-        <p className="mb-6 text-center uppercase tracking-[0.2em] text-[0.6rem]"
-          style={{ color: 'rgba(255,255,255,0.4)' }}>
+        <p style={{
+          margin: '0 0 28px',
+          fontSize: '10px',
+          letterSpacing: '0.28em',
+          textTransform: 'uppercase',
+          color: 'rgba(255,255,255,0.42)',
+          fontFamily: "'Courier New', Courier, monospace",
+        }}>
           Continue Your Journey
         </p>
 
-        {/* Card */}
-        <div className="w-full" style={{
-          border: '1px solid rgba(255,255,255,0.13)',
-          borderRadius: '4px',
-          background: 'rgba(10,8,16,0.72)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          overflow: 'hidden',
+        {/* ── Card ── */}
+        <div style={{
+          width: '100%',
+          maxWidth: '380px',
+          background: '#0f0b06',
+          border: '1px solid rgba(255,255,255,0.14)',
+          borderRadius: '2px',
+          padding: '28px 28px 22px',
         }}>
 
-          {/* Error banner */}
+          {/* Error */}
           {(oauthError || error) && (
-            <div className="px-4 py-2.5" style={{ background: 'rgba(239,68,68,0.08)', borderBottom: '1px solid rgba(239,68,68,0.18)' }}>
-              <p className="text-[0.65rem] font-mono" style={{ color: '#f87171' }}>
+            <div style={{ marginBottom: '16px', padding: '8px 12px', background: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.25)', borderRadius: '2px' }}>
+              <p style={{ margin: 0, fontSize: '11px', color: '#f87171', fontFamily: 'monospace' }}>
                 {oauthError || 'Invalid username or password'}
               </p>
             </div>
           )}
 
           <form onSubmit={handleSubmit}>
-            {/* Username row */}
-            <InputRow label="USERNAME" icon={<UserIcon />}>
-              <input
-                name="username" type="text"
-                autoComplete="username" required
-                value={formData.username} onChange={handleChange}
-                placeholder="enter username"
-                disabled={loading}
-                style={{
-                  ...inputStyle,
-                  '::placeholder': { color: 'rgba(255,255,255,0.28)' },
-                }}
-                className="placeholder-white/30 bg-transparent outline-none border-none w-full text-[0.72rem] tracking-wide font-mono text-white/75"
-              />
-            </InputRow>
 
-            {/* Password row */}
-            <InputRow label="PASSWORD" icon={<LockIcon />}>
-              <input
-                name="password"
-                type={showPassword ? 'text' : 'password'}
-                autoComplete="current-password" required
-                value={formData.password} onChange={handleChange}
-                placeholder="enter password"
-                disabled={loading}
-                className="placeholder-white/30 bg-transparent outline-none border-none flex-1 text-[0.72rem] tracking-wide font-mono text-white/75 min-w-0"
-              />
-              <button type="button" onClick={() => setShowPassword(p => !p)}
-                className="shrink-0 transition-colors hover:text-white/70"
-                style={{ color: 'rgba(255,255,255,0.3)' }}
-                aria-label={showPassword ? 'Hide password' : 'Show password'}>
-                {showPassword ? <EyeOff /> : <EyeOn />}
-              </button>
-            </InputRow>
+            {/* USERNAME row */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '12px' }}>
+              <span style={{
+                width: '78px', flexShrink: 0,
+                fontSize: '11px', fontWeight: 700,
+                letterSpacing: '0.1em', textTransform: 'uppercase',
+                color: 'rgba(255,255,255,0.88)',
+                fontFamily: "'Courier New', Courier, monospace",
+              }}>
+                Username
+              </span>
+              <div style={inputBox}>
+                <span style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0 }}><IconUser /></span>
+                <input
+                  name="username" type="text" autoComplete="username" required
+                  value={form.username} onChange={onChange}
+                  placeholder="enter username" disabled={loading}
+                  style={inputEl}
+                />
+              </div>
+            </div>
+
+            {/* PASSWORD row */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '8px' }}>
+              <span style={{
+                width: '78px', flexShrink: 0,
+                fontSize: '11px', fontWeight: 700,
+                letterSpacing: '0.1em', textTransform: 'uppercase',
+                color: 'rgba(255,255,255,0.88)',
+                fontFamily: "'Courier New', Courier, monospace",
+              }}>
+                Password
+              </span>
+              <div style={inputBox}>
+                <span style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0 }}><IconLock /></span>
+                <input
+                  name="password" type={showPass ? 'text' : 'password'}
+                  autoComplete="current-password" required
+                  value={form.password} onChange={onChange}
+                  placeholder="enter password" disabled={loading}
+                  style={{ ...inputEl }}
+                />
+                <button type="button" onClick={() => setShowPass(p => !p)}
+                  style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: 'rgba(255,255,255,0.35)', flexShrink: 0, display: 'flex', alignItems: 'center' }}
+                  aria-label={showPass ? 'Hide' : 'Show'}>
+                  {showPass ? <IconEyeOff /> : <IconEye />}
+                </button>
+              </div>
+            </div>
 
             {/* Forgot password */}
-            <div className="text-right px-4 pt-2.5 pb-1">
-              <Link to="/forgot-password"
-                className="text-[0.6rem] font-mono tracking-wide transition-colors hover:text-white/60"
-                style={{ color: 'rgba(255,255,255,0.3)', fontStyle: 'italic' }}>
+            <div style={{ textAlign: 'right', marginBottom: '18px' }}>
+              <Link to="/forgot-password" style={{
+                fontSize: '10.5px', color: 'rgba(255,255,255,0.35)',
+                fontFamily: "'Courier New', monospace",
+                fontStyle: 'italic', textDecoration: 'none',
+                letterSpacing: '0.02em',
+              }}
+                onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.65)'}
+                onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.35)'}>
                 Forgot password?
               </Link>
             </div>
 
-            {/* Submit */}
-            <div className="px-4 pb-4 pt-1">
-              <button
-                type="submit" disabled={loading}
-                className="w-full py-2.5 uppercase tracking-[0.18em] text-[0.68rem] font-bold font-mono transition-all duration-200"
-                style={{
-                  background: isFormValid && !loading
-                    ? 'rgba(185,70,10,0.18)'
-                    : 'rgba(255,255,255,0.03)',
-                  color: isFormValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.22)',
-                  border: `1px solid ${isFormValid && !loading ? '#f97316' : 'rgba(255,255,255,0.08)'}`,
-                  borderRadius: '3px',
-                }}
-              >
-                {loading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg className="animate-spin h-3.5 w-3.5" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            {/* SIGN IN button */}
+            <button
+              type="submit" disabled={loading}
+              style={{
+                width: '100%',
+                padding: '11px',
+                background: '#1c1008',
+                border: `1px solid ${valid && !loading ? '#d4580a' : 'rgba(200,100,20,0.3)'}`,
+                borderRadius: '2px',
+                color: valid && !loading ? '#ffffff' : 'rgba(255,255,255,0.3)',
+                fontSize: '12px',
+                fontWeight: 700,
+                letterSpacing: '0.22em',
+                textTransform: 'uppercase',
+                fontFamily: "'Courier New', Courier, monospace",
+                cursor: loading ? 'not-allowed' : 'pointer',
+                transition: 'border-color 0.2s, background 0.2s',
+              }}
+              onMouseEnter={e => { if (valid && !loading) e.currentTarget.style.background = '#261508'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#1c1008'; }}
+            >
+              {loading
+                ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                    <svg style={{ animation: 'spin 1s linear infinite', width: 14, height: 14 }} viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeOpacity="0.25"/>
+                      <path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
                     </svg>
                     Signing in
                   </span>
-                ) : 'Sign In'}
-              </button>
-            </div>
+                : 'Sign In'
+              }
+            </button>
           </form>
 
-          {/* Divider */}
-          <div className="px-4">
-            <Divider />
+          {/* OR divider */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '18px 0' }}>
+            <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
+            <span style={{ fontSize: '10px', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.3)', fontFamily: 'monospace', textTransform: 'uppercase' }}>or</span>
+            <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
           </div>
 
-          {/* Google */}
-          <div className="px-4 pb-4">
-            <GoogleSignInButton text="Sign in with Google" action="login" />
-          </div>
+          {/* Google button */}
+          <GoogleSignInButton text="Sign in with Google" action="login" />
 
           {/* Footer */}
-          <div className="px-4 pb-4 text-center" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-            <p className="text-[0.62rem] font-mono pt-3" style={{ color: 'rgba(255,255,255,0.3)' }}>
-              No account?{' '}
-              <Link to="/register"
-                className="uppercase tracking-wider font-bold transition-colors hover:text-white/80"
-                style={{ color: '#f97316' }}>
-                Create One
-              </Link>
-            </p>
-          </div>
+          <p style={{
+            margin: '18px 0 0',
+            textAlign: 'center',
+            fontSize: '11px',
+            color: 'rgba(255,255,255,0.38)',
+            fontFamily: "'Courier New', Courier, monospace",
+          }}>
+            No account?{' '}
+            <Link to="/register"
+              style={{ color: '#d4580a', fontWeight: 700, textDecoration: 'none', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+              onMouseEnter={e => e.target.style.color = '#f06520'}
+              onMouseLeave={e => e.target.style.color = '#d4580a'}>
+              Create One
+            </Link>
+          </p>
         </div>
 
-        {/* Privacy */}
-        <div className="mt-6 text-center">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="flex-1 h-px" style={{ background: 'rgba(249,115,22,0.2)' }} />
-            <p className="text-[0.6rem] font-mono" style={{ color: 'rgba(255,255,255,0.22)' }}>
-              Read our{' '}
-              <Link to="/privacy"
-                className="underline underline-offset-2 transition-colors hover:text-white/55"
-                style={{ color: '#f97316' }}>
-                Privacy Policy
-              </Link>
-            </p>
-            <div className="flex-1 h-px" style={{ background: 'rgba(249,115,22,0.2)' }} />
-          </div>
+        {/* Privacy Policy */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '32px', width: '100%', maxWidth: '380px' }}>
+          <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.35)' }} />
+          <p style={{ margin: 0, fontSize: '11px', color: 'rgba(255,255,255,0.35)', fontFamily: "'Courier New', monospace", whiteSpace: 'nowrap' }}>
+            Read our{' '}
+            <Link to="/privacy"
+              style={{ color: '#d4580a', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              onMouseEnter={e => e.target.style.color = '#f06520'}
+              onMouseLeave={e => e.target.style.color = '#d4580a'}>
+              Privacy Policy
+            </Link>
+          </p>
+          <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.35)' }} />
         </div>
+
       </div>
+
+      <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
-
-export default Login;

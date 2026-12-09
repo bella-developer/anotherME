@@ -7,7 +7,7 @@ import EsoLogo from '../components/EsoLogo';
 import GoogleSignInButton from '../components/GoogleSignInButton';
 import { usePageTitle } from '../hooks/usePageTitle';
 
-/* ─── password strength ───────────────────────────────────────────────────── */
+/* ── Password helpers ────────────────────────────────────────────────────── */
 function pwScore(pw) {
   let s = 0;
   if (pw.length >= 8) s++;
@@ -26,249 +26,176 @@ function pwHint(pw) {
   if (!/[!@#$%^&*()_+\-=[\]{};':"\\|,.<>/?]/.test(pw)) return 'Add special char';
   return null;
 }
-const SCORE_COLOR = ['#ef4444', '#ef4444', '#f97316', '#eab308', '#22c55e', '#22c55e'];
+const SCORE_CLR = ['#ef4444','#ef4444','#f97316','#eab308','#22c55e','#22c55e'];
 
-/* ─── icons ───────────────────────────────────────────────────────────────── */
-function UserIcon() {
-  return (
-    <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-      style={{ color: 'rgba(255,255,255,0.28)' }}>
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-    </svg>
-  );
+/* ── Icons ───────────────────────────────────────────────────────────────── */
+function IconUser() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>;
 }
-function MailIcon() {
-  return (
-    <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-      style={{ color: 'rgba(255,255,255,0.28)' }}>
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z" />
-    </svg>
-  );
+function IconMail() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>;
 }
-function LockIcon() {
-  return (
-    <svg className="w-3.5 h-3.5 shrink-0" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-      style={{ color: 'rgba(255,255,255,0.28)' }}>
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z" />
-    </svg>
-  );
+function IconLock() {
+  return <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>;
 }
-function EyeOff() {
-  return (
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M13.875 18.825A10.05 10.05 0 0112 19c-4.478 0-8.268-2.943-9.543-7a9.97 9.97 0 011.563-3.029m5.858.908a3 3 0 114.243 4.243M9.878 9.878l4.242 4.242M9.88 9.88l-3.29-3.29m7.532 7.532l3.29 3.29M3 3l3.59 3.59m0 0A9.953 9.953 0 0112 5c4.478 0 8.268 2.943 9.543 7a10.025 10.025 0 01-4.132 5.411m0 0L21 21" />
-    </svg>
-  );
+function IconEyeOff() {
+  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>;
 }
-function EyeOn() {
+function IconEye() {
+  return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>;
+}
+
+/* ── Star ornament ───────────────────────────────────────────────────────── */
+function StarDivider() {
   return (
-    <svg className="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M15 12a3 3 0 11-6 0 3 3 0 016 0z" />
-      <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5}
-        d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
-    </svg>
+    <div style={{ display: 'flex', alignItems: 'center', gap: 0, margin: '6px auto 10px', width: '220px' }}>
+      <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.55)' }} />
+      <svg width="20" height="20" viewBox="0 0 20 20" style={{ margin: '0 6px', flexShrink: 0 }}>
+        <path d="M10 1 L11.5 8.5 L19 10 L11.5 11.5 L10 19 L8.5 11.5 L1 10 L8.5 8.5 Z" fill="#e8600a"/>
+      </svg>
+      <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.55)' }} />
+    </div>
   );
 }
 
-/* ─── shared input row ────────────────────────────────────────────────────── */
-function InputRow({ label, icon, children, hint, hintColor, strengthPct }) {
+/* ── Shared style objects ────────────────────────────────────────────────── */
+const LABEL_STYLE = {
+  width: '78px', flexShrink: 0,
+  fontSize: '11px', fontWeight: 700,
+  letterSpacing: '0.1em', textTransform: 'uppercase',
+  color: 'rgba(255,255,255,0.88)',
+  fontFamily: "'Courier New', Courier, monospace",
+};
+const INPUT_BOX = {
+  display: 'flex', alignItems: 'center', gap: '8px',
+  flex: 1,
+  background: '#1a1208',
+  border: '1px solid rgba(255,255,255,0.13)',
+  borderRadius: '2px',
+  padding: '9px 10px',
+  minWidth: 0,
+};
+const INPUT_EL = {
+  flex: 1,
+  background: 'transparent', border: 'none', outline: 'none',
+  color: 'rgba(255,255,255,0.55)',
+  fontSize: '12px',
+  fontFamily: "'Courier New', Courier, monospace",
+  letterSpacing: '0.03em',
+  minWidth: 0,
+};
+
+/* ── StrengthBar ─────────────────────────────────────────────────────────── */
+function StrengthBar({ pct, hint, color, show }) {
+  if (!show) return null;
   return (
-    <div>
-      <div className="flex items-center" style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-        <span
-          className="shrink-0 text-[0.6rem] tracking-[0.14em] uppercase font-bold font-mono"
-          style={{ color: 'rgba(255,255,255,0.7)', width: '90px', paddingLeft: '14px', paddingRight: '10px' }}
-        >
-          {label}
-        </span>
-        <div className="flex items-center flex-1 gap-2 py-2 pr-3">
-          {icon}
-          {children}
-        </div>
+    <div style={{ display: 'flex', alignItems: 'center', gap: '8px', paddingLeft: '92px', marginTop: '4px' }}>
+      <div style={{ flex: 1, height: '2px', borderRadius: '99px', background: 'rgba(255,255,255,0.08)', overflow: 'hidden' }}>
+        <div style={{ width: `${Math.max(pct, hint ? 6 : 0)}%`, height: '100%', background: color, borderRadius: '99px', transition: 'width 0.25s' }} />
       </div>
-      {/* Inline strength/validation bar */}
-      {(hint || strengthPct !== undefined) && (
-        <div className="flex items-center gap-2 px-4 pt-1 pb-0.5">
-          {strengthPct !== undefined && (
-            <div className="flex-1 h-[2px] rounded-full overflow-hidden" style={{ background: 'rgba(255,255,255,0.07)' }}>
-              <div className="h-full rounded-full transition-all duration-300"
-                style={{ width: `${Math.max(strengthPct, hint ? 6 : 0)}%`, background: hintColor }} />
-            </div>
-          )}
-          {hint && (
-            <span className="text-[0.56rem] font-mono whitespace-nowrap" style={{ color: hintColor }}>{hint}</span>
-          )}
-        </div>
-      )}
+      {hint && <span style={{ fontSize: '10px', color, fontFamily: 'monospace', whiteSpace: 'nowrap' }}>{hint}</span>}
     </div>
   );
 }
 
-function Divider() {
-  return (
-    <div className="flex items-center gap-3 my-4">
-      <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.07)' }} />
-      <span className="text-[0.58rem] tracking-widest uppercase font-mono" style={{ color: 'rgba(255,255,255,0.22)' }}>or</span>
-      <div className="flex-1 h-px" style={{ background: 'rgba(255,255,255,0.07)' }} />
-    </div>
-  );
-}
-
-function StarOrnament() {
-  return (
-    <svg width="18" height="18" viewBox="0 0 18 18" fill="none" style={{ display: 'inline-block' }}>
-      <path d="M9 0 L10.2 7.8 L18 9 L10.2 10.2 L9 18 L7.8 10.2 L0 9 L7.8 7.8 Z"
-        fill="#f97316" />
-    </svg>
-  );
-}
-
-const SELECT_BG = `url("data:image/svg+xml,%3csvg xmlns='http://www.w3.org/2000/svg' fill='none' viewBox='0 0 20 20'%3e%3cpath stroke='%23666' stroke-linecap='round' stroke-linejoin='round' stroke-width='1.5' d='M6 8l4 4 4-4'/%3e%3c/svg%3e")`;
-
-/* ─── component ───────────────────────────────────────────────────────────── */
-function Register() {
+/* ── Component ───────────────────────────────────────────────────────────── */
+export default function Register() {
   usePageTitle('Register');
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const { user, isAuthenticated, loading, error } = useSelector(selectAuth);
 
   const [showSuccess, setShowSuccess] = useState(false);
-  const [formData, setFormData] = useState({
-    username: '', email: '', password: '', confirmPassword: '', age: '', gender: '',
-  });
-  const [showPassword, setShowPassword] = useState(false);
+  const [form, setForm] = useState({ username: '', email: '', password: '', confirm: '', age: '', gender: '' });
+  const [showPass, setShowPass] = useState(false);
   const [touched, setTouched] = useState({});
 
-  useEffect(() => {
-    if (isAuthenticated && !showSuccess) navigate('/home');
-  }, [isAuthenticated, navigate, showSuccess]);
+  useEffect(() => { if (isAuthenticated && !showSuccess) navigate('/home'); }, [isAuthenticated, navigate, showSuccess]);
 
-  const handleChange = (e) => {
+  const onChange = e => {
     const { name, value } = e.target;
-    setFormData(p => ({ ...p, [name]: value }));
+    setForm(p => ({ ...p, [name]: value }));
     if (!touched[name]) setTouched(p => ({ ...p, [name]: true }));
   };
 
-  const score     = pwScore(formData.password);
-  const usernameOk = formData.username.trim().length >= 3;
-  const emailOk    = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email);
+  const score      = pwScore(form.password);
+  const usernameOk = form.username.trim().length >= 3;
+  const emailOk    = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email);
   const pwOk       = score === 5;
-  const confirmOk  = formData.confirmPassword === formData.password && formData.confirmPassword.length > 0;
-  const isFormValid = usernameOk && emailOk && pwOk && confirmOk;
+  const confirmOk  = form.confirm === form.password && form.confirm.length > 0;
+  const isValid    = usernameOk && emailOk && pwOk && confirmOk;
 
-  const handleSubmit = async (e) => {
+  const handleSubmit = async e => {
     e.preventDefault();
-    setTouched({ username: true, email: true, password: true, confirmPassword: true });
-    if (!isFormValid) return;
-
-    const data = {
-      username: formData.username.trim(),
-      email: formData.email.trim(),
-      password: formData.password,
-    };
-    if (formData.age)    data.age    = { '18-24': 21, '25-34': 29, '35-44': 39, '45+': 50 }[formData.age];
-    if (formData.gender) data.gender = formData.gender;
-
+    setTouched({ username: true, email: true, password: true, confirm: true });
+    if (!isValid) return;
+    const data = { username: form.username.trim(), email: form.email.trim(), password: form.password };
+    if (form.age)    data.age    = { '18-24': 21, '25-34': 29, '35-44': 39, '45+': 50 }[form.age];
+    if (form.gender) data.gender = form.gender;
     const result = await dispatch(register(data));
-    if (register.fulfilled.match(result)) {
-      setShowSuccess(true);
-      setTimeout(() => navigate('/home'), 1500);
-    }
+    if (register.fulfilled.match(result)) { setShowSuccess(true); setTimeout(() => navigate('/home'), 1500); }
   };
 
   /* ── Success screen ── */
   if (showSuccess && user) {
     return (
-      <div className="relative min-h-screen flex items-center justify-center px-5 font-mono">
-        <div className="absolute inset-0"><IntrovertsBg /></div>
-        <div className="absolute inset-0" style={{ background: 'rgba(0,0,0,0.52)' }} />
-        <div className="relative z-10 w-full" style={{ maxWidth: '340px' }}>
-          <div className="text-center p-10"
-            style={{
-              background: 'rgba(10,8,16,0.72)',
-              border: '1px solid rgba(255,255,255,0.13)',
-              borderRadius: '4px',
-              backdropFilter: 'blur(20px)',
-              WebkitBackdropFilter: 'blur(20px)',
-            }}>
-            <div className="w-14 h-14 mx-auto mb-5 rounded-full flex items-center justify-center"
-              style={{ border: '1px solid rgba(249,115,22,0.3)', background: 'rgba(249,115,22,0.06)' }}>
-              <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"
-                style={{ color: '#f97316' }}>
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={1.5} d="M5 13l4 4L19 7" />
-              </svg>
-            </div>
-            <h2 className="text-sm font-light tracking-[0.25em] uppercase mb-1"
-              style={{ color: '#ffffff' }}>Account Created</h2>
-            <p className="text-[0.65rem] mb-6"
-              style={{ color: 'rgba(255,255,255,0.3)' }}>Welcome, {user.username}</p>
-            <div className="flex items-center justify-center gap-2 text-[0.6rem] uppercase tracking-widest"
-              style={{ color: 'rgba(255,255,255,0.22)' }}>
-              <div className="w-1.5 h-1.5 rounded-full animate-pulse" style={{ background: '#f97316' }} />
-              <span>Redirecting</span>
-            </div>
+      <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+        <div style={{ position: 'absolute', inset: 0 }}><IntrovertsBg /></div>
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.55)' }} />
+        <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', padding: '48px 32px', background: '#0f0b06', border: '1px solid rgba(255,255,255,0.14)', borderRadius: '2px', maxWidth: '340px', width: '100%' }}>
+          <div style={{ width: 52, height: 52, margin: '0 auto 16px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(232,96,10,0.4)', background: 'rgba(232,96,10,0.07)' }}>
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8600a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+          </div>
+          <h2 style={{ margin: '0 0 6px', fontSize: '14px', fontWeight: 300, letterSpacing: '0.25em', textTransform: 'uppercase', color: '#fff', fontFamily: 'Georgia, serif' }}>Account Created</h2>
+          <p style={{ margin: '0 0 20px', fontSize: '11px', color: 'rgba(255,255,255,0.35)', fontFamily: 'monospace' }}>Welcome, {user.username}</p>
+          <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', fontSize: '10px', color: 'rgba(255,255,255,0.25)', fontFamily: 'monospace', textTransform: 'uppercase', letterSpacing: '0.15em' }}>
+            <span style={{ width: 6, height: 6, borderRadius: '50%', background: '#e8600a', animation: 'pulse 1.4s ease-in-out infinite' }} />
+            Redirecting
           </div>
         </div>
+        <style>{`@keyframes pulse { 0%,100%{opacity:1} 50%{opacity:0.3} }`}</style>
       </div>
     );
   }
 
   /* ── Form ── */
-  const inputCls = "placeholder-white/25 bg-transparent outline-none border-none flex-1 text-[0.72rem] tracking-wide font-mono min-w-0";
-  const inputStyle = { color: 'rgba(255,255,255,0.75)' };
+  const selectStyle = {
+    background: '#1a1208', border: '1px solid rgba(255,255,255,0.13)', borderRadius: '2px',
+    color: 'rgba(255,255,255,0.55)', fontSize: '11px',
+    fontFamily: "'Courier New', monospace",
+    padding: '8px 6px', outline: 'none', cursor: 'pointer',
+    appearance: 'none', WebkitAppearance: 'none',
+  };
 
   return (
-    <div className="relative min-h-screen flex items-center justify-center overflow-hidden font-mono py-8">
-      <div className="absolute inset-0 z-0"><IntrovertsBg /></div>
-      <div className="absolute inset-0 z-10" style={{ background: 'rgba(0,0,0,0.52)' }} />
+    <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
+      <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}><IntrovertsBg /></div>
+      <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'rgba(0,0,0,0.55)' }} />
 
-      <div className="relative z-20 flex flex-col items-center w-full px-5"
-        style={{ maxWidth: '420px', margin: '0 auto' }}>
+      <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', padding: '40px 16px' }}>
 
         {/* Logo */}
-        <Link to="/" className="mb-5 opacity-90 hover:opacity-100 transition-opacity">
-          <EsoLogo className="h-9 w-auto" />
+        <Link to="/" style={{ marginBottom: '20px', opacity: 0.95 }}>
+          <EsoLogo className="h-8 w-auto" />
         </Link>
 
         {/* Title */}
-        <h1
-          className="text-center uppercase font-light mb-1"
-          style={{ fontSize: '1.5rem', letterSpacing: '0.3em', color: '#ffffff' }}
-        >
+        <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 300, letterSpacing: '0.35em', textTransform: 'uppercase', color: '#ffffff', fontFamily: 'Georgia, serif' }}>
           Register
         </h1>
 
-        {/* Star + line ornament */}
-        <div className="flex items-center gap-0 mb-2" style={{ width: '160px' }}>
-          <div className="flex-1 h-px" style={{ background: 'rgba(255,160,60,0.4)' }} />
-          <div className="px-2"><StarOrnament /></div>
-          <div className="flex-1 h-px" style={{ background: 'rgba(255,160,60,0.4)' }} />
-        </div>
+        <StarDivider />
 
-        {/* Subtitle */}
-        <p className="mb-6 text-center uppercase tracking-[0.2em] text-[0.6rem]"
-          style={{ color: 'rgba(255,255,255,0.4)' }}>
+        <p style={{ margin: '0 0 28px', fontSize: '10px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.42)', fontFamily: "'Courier New', Courier, monospace" }}>
           Begin Your Journey
         </p>
 
-        {/* Card */}
-        <div className="w-full" style={{
-          border: '1px solid rgba(255,255,255,0.13)',
-          borderRadius: '4px',
-          background: 'rgba(10,8,16,0.72)',
-          backdropFilter: 'blur(20px)',
-          WebkitBackdropFilter: 'blur(20px)',
-          overflow: 'hidden',
-        }}>
+        {/* ── Card ── */}
+        <div style={{ width: '100%', maxWidth: '420px', background: '#0f0b06', border: '1px solid rgba(255,255,255,0.14)', borderRadius: '2px', padding: '28px 28px 22px' }}>
 
-          {/* Error banner */}
           {error && (
-            <div className="px-4 py-2.5" style={{ background: 'rgba(239,68,68,0.08)', borderBottom: '1px solid rgba(239,68,68,0.18)' }}>
-              <p className="text-[0.65rem] font-mono" style={{ color: '#f87171' }}>
+            <div style={{ marginBottom: '16px', padding: '8px 12px', background: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.25)', borderRadius: '2px' }}>
+              <p style={{ margin: 0, fontSize: '11px', color: '#f87171', fontFamily: 'monospace' }}>
                 {error.message || 'Registration failed'}
               </p>
             </div>
@@ -276,189 +203,178 @@ function Register() {
 
           <form onSubmit={handleSubmit}>
 
-            {/* Username */}
-            <InputRow
-              label="USERNAME" icon={<UserIcon />}
-              hint={touched.username && !usernameOk ? 'Min 3 chars' : null}
-              hintColor={usernameOk ? '#22c55e' : '#ef4444'}
-              strengthPct={touched.username ? Math.min(100, (formData.username.trim().length / 3) * 100) : undefined}
-            >
-              <input name="username" type="text" required maxLength={30}
-                value={formData.username} onChange={handleChange}
-                placeholder="choose a username" disabled={loading}
-                className={inputCls} style={inputStyle}
+            {/* USERNAME */}
+            <div style={{ marginBottom: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <span style={LABEL_STYLE}>Username</span>
+                <div style={INPUT_BOX}>
+                  <span style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0 }}><IconUser /></span>
+                  <input name="username" type="text" required maxLength={30}
+                    value={form.username} onChange={onChange}
+                    placeholder="choose a username" disabled={loading} style={INPUT_EL} />
+                </div>
+              </div>
+              <StrengthBar
+                show={touched.username}
+                pct={Math.min(100, (form.username.trim().length / 3) * 100)}
+                hint={touched.username && !usernameOk ? 'Min 3 chars' : null}
+                color={usernameOk ? '#22c55e' : '#ef4444'}
               />
-            </InputRow>
+            </div>
 
-            {/* Email */}
-            <InputRow
-              label="EMAIL" icon={<MailIcon />}
-              hint={touched.email && formData.email.length > 0 && !emailOk ? 'Invalid email' : null}
-              hintColor={emailOk ? '#22c55e' : '#ef4444'}
-              strengthPct={touched.email && formData.email.length > 0 ? (emailOk ? 100 : 40) : undefined}
-            >
-              <input name="email" type="email" required autoComplete="email"
-                value={formData.email} onChange={handleChange}
-                placeholder="your@email.com" disabled={loading}
-                className={inputCls} style={inputStyle}
+            {/* EMAIL */}
+            <div style={{ marginBottom: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <span style={LABEL_STYLE}>Email</span>
+                <div style={INPUT_BOX}>
+                  <span style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0 }}><IconMail /></span>
+                  <input name="email" type="email" required autoComplete="email"
+                    value={form.email} onChange={onChange}
+                    placeholder="your@email.com" disabled={loading} style={INPUT_EL} />
+                </div>
+              </div>
+              <StrengthBar
+                show={touched.email && form.email.length > 0}
+                pct={emailOk ? 100 : 40}
+                hint={touched.email && form.email.length > 0 && !emailOk ? 'Invalid email' : null}
+                color={emailOk ? '#22c55e' : '#ef4444'}
               />
-            </InputRow>
+            </div>
 
-            {/* Password */}
-            <InputRow
-              label="PASSWORD" icon={<LockIcon />}
-              hint={touched.password && formData.password.length > 0 ? pwHint(formData.password) : null}
-              hintColor={SCORE_COLOR[score]}
-              strengthPct={touched.password && formData.password.length > 0 ? (score / 5) * 100 : undefined}
-            >
-              <input name="password"
-                type={showPassword ? 'text' : 'password'} required
-                value={formData.password} onChange={handleChange}
-                placeholder="secure password" disabled={loading}
-                className={inputCls} style={inputStyle}
+            {/* PASSWORD */}
+            <div style={{ marginBottom: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <span style={LABEL_STYLE}>Password</span>
+                <div style={INPUT_BOX}>
+                  <span style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0 }}><IconLock /></span>
+                  <input name="password" type={showPass ? 'text' : 'password'} required
+                    value={form.password} onChange={onChange}
+                    placeholder="secure password" disabled={loading} style={INPUT_EL} />
+                  <button type="button" onClick={() => setShowPass(p => !p)}
+                    style={{ background: 'none', border: 'none', cursor: 'pointer', padding: 0, color: 'rgba(255,255,255,0.35)', flexShrink: 0, display: 'flex', alignItems: 'center' }}
+                    aria-label={showPass ? 'Hide' : 'Show'}>
+                    {showPass ? <IconEyeOff /> : <IconEye />}
+                  </button>
+                </div>
+              </div>
+              <StrengthBar
+                show={touched.password && form.password.length > 0}
+                pct={(score / 5) * 100}
+                hint={touched.password && form.password.length > 0 ? pwHint(form.password) : null}
+                color={SCORE_CLR[score]}
               />
-              <button type="button" onClick={() => setShowPassword(p => !p)}
-                className="shrink-0 transition-colors hover:text-white/70"
-                style={{ color: 'rgba(255,255,255,0.3)' }}
-                aria-label={showPassword ? 'Hide' : 'Show'}>
-                {showPassword ? <EyeOff /> : <EyeOn />}
-              </button>
-            </InputRow>
+            </div>
 
-            {/* Confirm */}
-            <InputRow
-              label="CONFIRM" icon={<LockIcon />}
-              hint={touched.confirmPassword && formData.confirmPassword.length > 0 && !confirmOk ? "Doesn't match" : null}
-              hintColor={confirmOk ? '#22c55e' : '#ef4444'}
-              strengthPct={touched.confirmPassword && formData.confirmPassword.length > 0
-                ? (confirmOk ? 100 : Math.min(85,
-                    formData.password.length
-                      ? (formData.confirmPassword.length / formData.password.length) * 100
-                      : 0))
-                : undefined}
-            >
-              <input name="confirmPassword"
-                type={showPassword ? 'text' : 'password'} required
-                value={formData.confirmPassword} onChange={handleChange}
-                placeholder="re-enter password" disabled={loading}
-                className={inputCls} style={inputStyle}
+            {/* CONFIRM */}
+            <div style={{ marginBottom: '10px' }}>
+              <div style={{ display: 'flex', alignItems: 'center', gap: '14px' }}>
+                <span style={LABEL_STYLE}>Confirm</span>
+                <div style={INPUT_BOX}>
+                  <span style={{ color: 'rgba(255,255,255,0.35)', flexShrink: 0 }}><IconLock /></span>
+                  <input name="confirm" type={showPass ? 'text' : 'password'} required
+                    value={form.confirm} onChange={onChange}
+                    placeholder="re-enter password" disabled={loading} style={INPUT_EL} />
+                </div>
+              </div>
+              <StrengthBar
+                show={touched.confirm && form.confirm.length > 0}
+                pct={confirmOk ? 100 : Math.min(85, form.password.length ? (form.confirm.length / form.password.length) * 100 : 0)}
+                hint={touched.confirm && form.confirm.length > 0 && !confirmOk ? "Doesn't match" : null}
+                color={confirmOk ? '#22c55e' : '#ef4444'}
               />
-            </InputRow>
+            </div>
 
-            {/* Age + Gender in one row */}
-            <div className="flex items-center px-4 py-2.5 gap-3"
-              style={{ borderBottom: '1px solid rgba(255,255,255,0.08)' }}>
-              <span className="text-[0.6rem] tracking-[0.14em] uppercase font-bold font-mono shrink-0"
-                style={{ color: 'rgba(255,255,255,0.7)' }}>Age</span>
-              <select name="age" value={formData.age} onChange={handleChange} disabled={loading}
-                className="text-[0.68rem] font-mono appearance-none py-0.5 px-1.5 rounded"
-                style={{
-                  width: '70px',
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  color: 'rgba(255,255,255,0.65)',
-                  outline: 'none',
-                  backgroundImage: SELECT_BG,
-                  backgroundPosition: 'right 0.3rem center',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundSize: '0.9em 0.9em',
-                }}>
+            {/* AGE + GENDER */}
+            <div style={{ display: 'flex', alignItems: 'center', gap: '14px', marginBottom: '18px' }}>
+              <span style={LABEL_STYLE}>Age</span>
+              <select name="age" value={form.age} onChange={onChange} disabled={loading}
+                style={{ ...selectStyle, width: '80px' }}>
                 <option value="" className="bg-neutral-900">—</option>
                 <option value="18-24" className="bg-neutral-900">18–24</option>
                 <option value="25-34" className="bg-neutral-900">25–34</option>
                 <option value="35-44" className="bg-neutral-900">35–44</option>
-                <option value="45+"   className="bg-neutral-900">45+</option>
+                <option value="45+" className="bg-neutral-900">45+</option>
               </select>
-
-              <span className="text-[0.6rem] tracking-[0.14em] uppercase font-bold font-mono shrink-0 ml-1"
-                style={{ color: 'rgba(255,255,255,0.7)' }}>Gender</span>
-              <select name="gender" value={formData.gender} onChange={handleChange} disabled={loading}
-                className="flex-1 text-[0.68rem] font-mono appearance-none py-0.5 px-1.5 rounded"
-                style={{
-                  background: 'rgba(255,255,255,0.04)',
-                  border: '1px solid rgba(255,255,255,0.1)',
-                  color: 'rgba(255,255,255,0.65)',
-                  outline: 'none',
-                  backgroundImage: SELECT_BG,
-                  backgroundPosition: 'right 0.3rem center',
-                  backgroundRepeat: 'no-repeat',
-                  backgroundSize: '0.9em 0.9em',
-                }}>
+              <span style={{ ...LABEL_STYLE, width: 'auto' }}>Gender</span>
+              <select name="gender" value={form.gender} onChange={onChange} disabled={loading}
+                style={{ ...selectStyle, flex: 1 }}>
                 <option value="" className="bg-neutral-900">—</option>
-                <option value="male"   className="bg-neutral-900">Male</option>
+                <option value="male" className="bg-neutral-900">Male</option>
                 <option value="female" className="bg-neutral-900">Female</option>
-                <option value="other"  className="bg-neutral-900">Other</option>
+                <option value="other" className="bg-neutral-900">Other</option>
               </select>
             </div>
 
-            {/* Submit */}
-            <div className="px-4 py-4">
-              <button
-                type="submit" disabled={loading}
-                className="w-full py-2.5 uppercase tracking-[0.18em] text-[0.68rem] font-bold font-mono transition-all duration-200"
-                style={{
-                  background: isFormValid && !loading
-                    ? 'rgba(185,70,10,0.18)'
-                    : 'rgba(255,255,255,0.03)',
-                  color: isFormValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.22)',
-                  border: `1px solid ${isFormValid && !loading ? '#f97316' : 'rgba(255,255,255,0.08)'}`,
-                  borderRadius: '3px',
-                }}
-              >
-                {loading ? (
-                  <span className="flex items-center justify-center gap-2">
-                    <svg className="animate-spin h-3.5 w-3.5" fill="none" viewBox="0 0 24 24">
-                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" />
-                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z" />
+            {/* CREATE ACCOUNT button */}
+            <button
+              type="submit" disabled={loading}
+              style={{
+                width: '100%', padding: '11px',
+                background: '#1c1008',
+                border: `1px solid ${isValid && !loading ? '#d4580a' : 'rgba(200,100,20,0.3)'}`,
+                borderRadius: '2px',
+                color: isValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.3)',
+                fontSize: '12px', fontWeight: 700,
+                letterSpacing: '0.22em', textTransform: 'uppercase',
+                fontFamily: "'Courier New', Courier, monospace",
+                cursor: loading ? 'not-allowed' : 'pointer',
+                transition: 'border-color 0.2s, background 0.2s',
+              }}
+              onMouseEnter={e => { if (isValid && !loading) e.currentTarget.style.background = '#261508'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = '#1c1008'; }}
+            >
+              {loading
+                ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
+                    <svg style={{ animation: 'spin 1s linear infinite', width: 14, height: 14 }} viewBox="0 0 24 24" fill="none">
+                      <circle cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="3" strokeOpacity="0.25"/>
+                      <path fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4z"/>
                     </svg>
                     Creating
                   </span>
-                ) : 'Create Account'}
-              </button>
-            </div>
+                : 'Create Account'
+              }
+            </button>
           </form>
 
-          {/* Divider */}
-          <div className="px-4">
-            <Divider />
+          {/* OR divider */}
+          <div style={{ display: 'flex', alignItems: 'center', gap: '12px', margin: '18px 0' }}>
+            <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
+            <span style={{ fontSize: '10px', letterSpacing: '0.15em', color: 'rgba(255,255,255,0.3)', fontFamily: 'monospace', textTransform: 'uppercase' }}>or</span>
+            <div style={{ flex: 1, height: '1px', background: 'rgba(255,255,255,0.1)' }} />
           </div>
 
           {/* Google */}
-          <div className="px-4 pb-4">
-            <GoogleSignInButton text="Sign up with Google" action="register" />
-          </div>
+          <GoogleSignInButton text="Sign up with Google" action="register" />
 
           {/* Footer */}
-          <div className="px-4 pb-4 text-center" style={{ borderTop: '1px solid rgba(255,255,255,0.06)' }}>
-            <p className="text-[0.62rem] font-mono pt-3" style={{ color: 'rgba(255,255,255,0.3)' }}>
-              Have an account?{' '}
-              <Link to="/login"
-                className="uppercase tracking-wider font-bold transition-colors hover:text-white/80"
-                style={{ color: '#f97316' }}>
-                Sign In
-              </Link>
-            </p>
-          </div>
+          <p style={{ margin: '18px 0 0', textAlign: 'center', fontSize: '11px', color: 'rgba(255,255,255,0.38)', fontFamily: "'Courier New', Courier, monospace" }}>
+            Have an account?{' '}
+            <Link to="/login"
+              style={{ color: '#d4580a', fontWeight: 700, textDecoration: 'none', letterSpacing: '0.08em', textTransform: 'uppercase' }}
+              onMouseEnter={e => e.target.style.color = '#f06520'}
+              onMouseLeave={e => e.target.style.color = '#d4580a'}>
+              Sign In
+            </Link>
+          </p>
         </div>
 
-        {/* Privacy */}
-        <div className="mt-6 text-center">
-          <div className="flex items-center gap-3 mb-2">
-            <div className="flex-1 h-px" style={{ background: 'rgba(249,115,22,0.2)' }} />
-            <p className="text-[0.6rem] font-mono" style={{ color: 'rgba(255,255,255,0.22)' }}>
-              Read our{' '}
-              <Link to="/privacy"
-                className="underline underline-offset-2 transition-colors hover:text-white/55"
-                style={{ color: '#f97316' }}>
-                Privacy Policy
-              </Link>
-            </p>
-            <div className="flex-1 h-px" style={{ background: 'rgba(249,115,22,0.2)' }} />
-          </div>
+        {/* Privacy Policy */}
+        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '32px', width: '100%', maxWidth: '420px' }}>
+          <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.35)' }} />
+          <p style={{ margin: 0, fontSize: '11px', color: 'rgba(255,255,255,0.35)', fontFamily: "'Courier New', monospace", whiteSpace: 'nowrap' }}>
+            Read our{' '}
+            <Link to="/privacy"
+              style={{ color: '#d4580a', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+              onMouseEnter={e => e.target.style.color = '#f06520'}
+              onMouseLeave={e => e.target.style.color = '#d4580a'}>
+              Privacy Policy
+            </Link>
+          </p>
+          <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.35)' }} />
         </div>
       </div>
+
+      <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>
     </div>
   );
 }
-
-export default Register;
