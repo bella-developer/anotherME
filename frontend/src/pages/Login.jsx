@@ -61,8 +61,8 @@ export default function Login() {
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', padding: '32px 16px' }}>
 
         {/* Logo */}
-        <Link to="/" style={{ marginBottom: '12px', opacity: 0.7 }}>
-          <EsoLogo className="h-6 w-auto" />
+        <Link to="/" style={{ marginBottom: '12px', opacity: 0.85 }}>
+          <EsoLogo className="h-11 w-auto" />
         </Link>
 
         {/* Title */}
@@ -122,22 +122,22 @@ export default function Login() {
               </Link>
             </div>
 
-            {/* Submit — tiny compact button, not full width */}
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <button type="submit" disabled={loading}
-                style={{
-                  padding: '5px 28px',
-                  background: valid && !loading ? 'rgba(170,60,8,0.18)' : 'transparent',
-                  border: `1px solid ${valid && !loading ? '#b84000' : 'rgba(255,255,255,0.09)'}`,
-                  borderRadius: '2px',
-                  color: valid && !loading ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.2)',
-                  fontSize: '10px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase',
-                  fontFamily: MONO, cursor: loading ? 'not-allowed' : 'pointer',
-                  transition: 'background 0.15s, border-color 0.15s',
-                }}
-                onMouseEnter={e => { if (valid && !loading) e.currentTarget.style.background = 'rgba(170,60,8,0.3)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background = valid && !loading ? 'rgba(170,60,8,0.18)' : 'transparent'; }}
-              >
+            {/* Submit — full width to match Google button */}
+            <button type="submit" disabled={loading}
+              style={{
+                width: '100%',
+                padding: '7px 0',
+                background: valid && !loading ? 'rgba(170,60,8,0.18)' : 'transparent',
+                border: `1px solid ${valid && !loading ? '#b84000' : 'rgba(255,255,255,0.09)'}`,
+                borderRadius: '2px',
+                color: valid && !loading ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.2)',
+                fontSize: '10px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase',
+                fontFamily: MONO, cursor: loading ? 'not-allowed' : 'pointer',
+                transition: 'background 0.15s, border-color 0.15s',
+              }}
+              onMouseEnter={e => { if (valid && !loading) e.currentTarget.style.background = 'rgba(170,60,8,0.3)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = valid && !loading ? 'rgba(170,60,8,0.18)' : 'transparent'; }}
+            >
                 {loading
                   ? <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <svg style={{ animation: 'spin 1s linear infinite', width: 11, height: 11 }} viewBox="0 0 24 24" fill="none">
@@ -149,7 +149,6 @@ export default function Login() {
                   : 'Sign In'
                 }
               </button>
-            </div>
           </form>
 
           {/* OR */}

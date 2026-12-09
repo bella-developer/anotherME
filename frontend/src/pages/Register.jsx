@@ -61,7 +61,7 @@ export default function Register() {
   const { user, isAuthenticated, loading, error } = useSelector(selectAuth);
 
   const [showSuccess, setShowSuccess] = useState(false);
-  const [form, setForm] = useState({ username: '', email: '', password: '', confirm: '', age: '', gender: '' });
+  const [form, setForm] = useState({ username: '', email: '', password: '', confirm: '' });
   const [showPass, setShowPass] = useState(false);
   const [touched, setTouched] = useState({});
 
@@ -85,8 +85,6 @@ export default function Register() {
     setTouched({ username: true, email: true, password: true, confirm: true });
     if (!isValid) return;
     const data = { username: form.username.trim(), email: form.email.trim(), password: form.password };
-    if (form.age)    data.age    = { '18-24': 21, '25-34': 29, '35-44': 39, '45+': 50 }[form.age];
-    if (form.gender) data.gender = form.gender;
     const result = await dispatch(register(data));
     if (register.fulfilled.match(result)) { setShowSuccess(true); setTimeout(() => navigate('/home'), 1500); }
   };
@@ -113,7 +111,6 @@ export default function Register() {
     );
   }
 
-  const selSt = { background: '#0a0a0a', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '2px', color: 'rgba(255,255,255,0.45)', fontSize: '10px', fontFamily: MONO, padding: '6px 4px', outline: 'none', cursor: 'pointer', appearance: 'none', WebkitAppearance: 'none' };
 
   return (
     <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
@@ -123,8 +120,8 @@ export default function Register() {
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', padding: '28px 16px' }}>
 
         {/* Logo */}
-        <Link to="/" style={{ marginBottom: '10px', opacity: 0.7 }}>
-          <EsoLogo className="h-6 w-auto" />
+        <Link to="/" style={{ marginBottom: '10px', opacity: 0.85 }}>
+          <EsoLogo className="h-11 w-auto" />
         </Link>
 
         {/* Title */}
@@ -207,41 +204,22 @@ export default function Register() {
               <Bar show={touched.confirm && form.confirm.length > 0} pct={cOk ? 100 : Math.min(85, form.password.length ? (form.confirm.length/form.password.length)*100 : 0)} hint={touched.confirm && form.confirm.length > 0 && !cOk ? "Doesn't match" : null} color={cOk ? '#22c55e' : '#ef4444'} />
             </div>
 
-            {/* age + gender */}
-            <div style={{ display: 'flex', alignItems: 'center', gap: '8px', marginBottom: '12px' }}>
-              <span style={{ ...LABEL, width: 'auto' }}>Age</span>
-              <select name="age" value={form.age} onChange={onChange} disabled={loading} style={{ ...selSt, width: '72px' }}>
-                <option value="">—</option>
-                <option value="18-24">18–24</option>
-                <option value="25-34">25–34</option>
-                <option value="35-44">35–44</option>
-                <option value="45+">45+</option>
-              </select>
-              <span style={{ ...LABEL, width: 'auto' }}>Gender</span>
-              <select name="gender" value={form.gender} onChange={onChange} disabled={loading} style={{ ...selSt, flex: 1 }}>
-                <option value="">—</option>
-                <option value="male">Male</option>
-                <option value="female">Female</option>
-                <option value="other">Other</option>
-              </select>
-            </div>
-
-            {/* submit — compact centered button */}
-            <div style={{ display: 'flex', justifyContent: 'center' }}>
-              <button type="submit" disabled={loading}
-                style={{
-                  padding: '5px 24px',
-                  background: isValid && !loading ? 'rgba(170,60,8,0.18)' : 'transparent',
-                  border: `1px solid ${isValid && !loading ? '#b84000' : 'rgba(255,255,255,0.09)'}`,
-                  borderRadius: '2px',
-                  color: isValid && !loading ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.2)',
-                  fontSize: '10px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase',
-                  fontFamily: MONO, cursor: loading ? 'not-allowed' : 'pointer',
-                  transition: 'background 0.15s, border-color 0.15s',
-                }}
-                onMouseEnter={e => { if (isValid && !loading) e.currentTarget.style.background = 'rgba(170,60,8,0.3)'; }}
-                onMouseLeave={e => { e.currentTarget.style.background = isValid && !loading ? 'rgba(170,60,8,0.18)' : 'transparent'; }}
-              >
+            {/* submit — full width to match Google button */}
+            <button type="submit" disabled={loading}
+              style={{
+                width: '100%',
+                padding: '7px 0',
+                background: isValid && !loading ? 'rgba(170,60,8,0.18)' : 'transparent',
+                border: `1px solid ${isValid && !loading ? '#b84000' : 'rgba(255,255,255,0.09)'}`,
+                borderRadius: '2px',
+                color: isValid && !loading ? 'rgba(255,255,255,0.85)' : 'rgba(255,255,255,0.2)',
+                fontSize: '10px', fontWeight: 700, letterSpacing: '0.2em', textTransform: 'uppercase',
+                fontFamily: MONO, cursor: loading ? 'not-allowed' : 'pointer',
+                transition: 'background 0.15s, border-color 0.15s',
+              }}
+              onMouseEnter={e => { if (isValid && !loading) e.currentTarget.style.background = 'rgba(170,60,8,0.3)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = isValid && !loading ? 'rgba(170,60,8,0.18)' : 'transparent'; }}
+            >
                 {loading
                   ? <span style={{ display: 'flex', alignItems: 'center', gap: '6px' }}>
                       <svg style={{ animation: 'spin 1s linear infinite', width: 11, height: 11 }} viewBox="0 0 24 24" fill="none">
@@ -253,7 +231,6 @@ export default function Register() {
                   : 'Create Account'
                 }
               </button>
-            </div>
           </form>
 
           {/* OR */}
