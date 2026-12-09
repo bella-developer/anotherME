@@ -45,18 +45,7 @@ function IconEye() {
   return <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>;
 }
 
-/* ── Star ornament ───────────────────────────────────────────────────────── */
-function StarDivider() {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 0, margin: '6px auto 10px', width: '220px' }}>
-      <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.55)' }} />
-      <svg width="20" height="20" viewBox="0 0 20 20" style={{ margin: '0 6px', flexShrink: 0 }}>
-        <path d="M10 1 L11.5 8.5 L19 10 L11.5 11.5 L10 19 L8.5 11.5 L1 10 L8.5 8.5 Z" fill="#e8600a"/>
-      </svg>
-      <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.55)' }} />
-    </div>
-  );
-}
+
 
 /* ── Shared style objects ────────────────────────────────────────────────── */
 const LABEL_STYLE = {
@@ -69,16 +58,16 @@ const LABEL_STYLE = {
 const INPUT_BOX = {
   display: 'flex', alignItems: 'center', gap: '8px',
   flex: 1,
-  background: '#1a1208',
-  border: '1px solid rgba(255,255,255,0.13)',
+  background: '#0d0d0d',
+  border: '1px solid rgba(255,255,255,0.09)',
   borderRadius: '2px',
-  padding: '9px 10px',
+  padding: '8px 10px',
   minWidth: 0,
 };
 const INPUT_EL = {
   flex: 1,
   background: 'transparent', border: 'none', outline: 'none',
-  color: 'rgba(255,255,255,0.55)',
+  color: 'rgba(255,255,255,0.5)',
   fontSize: '12px',
   fontFamily: "'Courier New', Courier, monospace",
   letterSpacing: '0.03em',
@@ -141,8 +130,8 @@ export default function Register() {
     return (
       <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
         <div style={{ position: 'absolute', inset: 0 }}><IntrovertsBg /></div>
-        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.55)' }} />
-        <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', padding: '48px 32px', background: '#0f0b06', border: '1px solid rgba(255,255,255,0.14)', borderRadius: '2px', maxWidth: '340px', width: '100%' }}>
+        <div style={{ position: 'absolute', inset: 0, background: 'rgba(0,0,0,0.72)' }} />
+        <div style={{ position: 'relative', zIndex: 2, textAlign: 'center', padding: '48px 32px', background: '#080808', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '3px', maxWidth: '320px', width: '100%' }}>
           <div style={{ width: 52, height: 52, margin: '0 auto 16px', borderRadius: '50%', display: 'flex', alignItems: 'center', justifyContent: 'center', border: '1px solid rgba(232,96,10,0.4)', background: 'rgba(232,96,10,0.07)' }}>
             <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#e8600a" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
           </div>
@@ -160,38 +149,36 @@ export default function Register() {
 
   /* ── Form ── */
   const selectStyle = {
-    background: '#1a1208', border: '1px solid rgba(255,255,255,0.13)', borderRadius: '2px',
-    color: 'rgba(255,255,255,0.55)', fontSize: '11px',
+    background: '#0d0d0d', border: '1px solid rgba(255,255,255,0.09)', borderRadius: '2px',
+    color: 'rgba(255,255,255,0.5)', fontSize: '11px',
     fontFamily: "'Courier New', monospace",
-    padding: '8px 6px', outline: 'none', cursor: 'pointer',
+    padding: '7px 6px', outline: 'none', cursor: 'pointer',
     appearance: 'none', WebkitAppearance: 'none',
   };
 
   return (
     <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}><IntrovertsBg /></div>
-      <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'rgba(0,0,0,0.55)' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'rgba(0,0,0,0.72)' }} />
 
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', padding: '40px 16px' }}>
 
         {/* Logo */}
-        <Link to="/" style={{ marginBottom: '20px', opacity: 0.95 }}>
-          <EsoLogo className="h-8 w-auto" />
+        <Link to="/" style={{ marginBottom: '16px', opacity: 0.8 }}>
+          <EsoLogo className="h-7 w-auto" />
         </Link>
 
         {/* Title */}
-        <h1 style={{ margin: 0, fontSize: '28px', fontWeight: 300, letterSpacing: '0.35em', textTransform: 'uppercase', color: '#ffffff', fontFamily: 'Georgia, serif' }}>
+        <h1 style={{ margin: '0 0 6px', fontSize: '22px', fontWeight: 300, letterSpacing: '0.35em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.9)', fontFamily: 'Georgia, serif' }}>
           Register
         </h1>
 
-        <StarDivider />
-
-        <p style={{ margin: '0 0 28px', fontSize: '10px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.42)', fontFamily: "'Courier New', Courier, monospace" }}>
+        <p style={{ margin: '0 0 22px', fontSize: '10px', letterSpacing: '0.28em', textTransform: 'uppercase', color: 'rgba(255,255,255,0.3)', fontFamily: "'Courier New', Courier, monospace" }}>
           Begin Your Journey
         </p>
 
         {/* ── Card ── */}
-        <div style={{ width: '100%', maxWidth: '420px', background: '#0f0b06', border: '1px solid rgba(255,255,255,0.14)', borderRadius: '2px', padding: '28px 28px 22px' }}>
+        <div style={{ width: '100%', maxWidth: '400px', background: '#080808', border: '1px solid rgba(255,255,255,0.08)', borderRadius: '3px', padding: '24px 24px 20px' }}>
 
           {error && (
             <div style={{ marginBottom: '16px', padding: '8px 12px', background: 'rgba(220,38,38,0.1)', border: '1px solid rgba(220,38,38,0.25)', borderRadius: '2px' }}>
@@ -309,19 +296,19 @@ export default function Register() {
             <button
               type="submit" disabled={loading}
               style={{
-                width: '100%', padding: '11px',
-                background: '#1c1008',
-                border: `1px solid ${isValid && !loading ? '#d4580a' : 'rgba(200,100,20,0.3)'}`,
+                width: '100%', padding: '10px',
+                background: isValid && !loading ? 'rgba(180,65,10,0.15)' : 'transparent',
+                border: `1px solid ${isValid && !loading ? '#c04800' : 'rgba(255,255,255,0.1)'}`,
                 borderRadius: '2px',
-                color: isValid && !loading ? '#ffffff' : 'rgba(255,255,255,0.3)',
-                fontSize: '12px', fontWeight: 700,
+                color: isValid && !loading ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.22)',
+                fontSize: '11px', fontWeight: 700,
                 letterSpacing: '0.22em', textTransform: 'uppercase',
                 fontFamily: "'Courier New', Courier, monospace",
                 cursor: loading ? 'not-allowed' : 'pointer',
                 transition: 'border-color 0.2s, background 0.2s',
               }}
-              onMouseEnter={e => { if (isValid && !loading) e.currentTarget.style.background = '#261508'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = '#1c1008'; }}
+              onMouseEnter={e => { if (isValid && !loading) e.currentTarget.style.background = 'rgba(180,65,10,0.25)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = isValid && !loading ? 'rgba(180,65,10,0.15)' : 'transparent'; }}
             >
               {loading
                 ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
@@ -359,19 +346,15 @@ export default function Register() {
         </div>
 
         {/* Privacy Policy */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '32px', width: '100%', maxWidth: '420px' }}>
-          <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.35)' }} />
-          <p style={{ margin: 0, fontSize: '11px', color: 'rgba(255,255,255,0.35)', fontFamily: "'Courier New', monospace", whiteSpace: 'nowrap' }}>
-            Read our{' '}
-            <Link to="/privacy"
-              style={{ color: '#d4580a', textDecoration: 'underline', textUnderlineOffset: '3px' }}
-              onMouseEnter={e => e.target.style.color = '#f06520'}
-              onMouseLeave={e => e.target.style.color = '#d4580a'}>
-              Privacy Policy
-            </Link>
-          </p>
-          <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.35)' }} />
-        </div>
+        <p style={{ marginTop: '20px', fontSize: '10px', color: 'rgba(255,255,255,0.22)', fontFamily: "'Courier New', monospace" }}>
+          Read our{' '}
+          <Link to="/privacy"
+            style={{ color: 'rgba(255,255,255,0.4)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+            onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.65)'}
+            onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.4)'}>
+            Privacy Policy
+          </Link>
+        </p>
       </div>
 
       <style>{`@keyframes spin { from { transform: rotate(0deg); } to { transform: rotate(360deg); } }`}</style>

@@ -37,19 +37,7 @@ function IconEye() {
   );
 }
 
-/* ── Star ornament ────────────────────────────────────────────────────────── */
-function StarDivider() {
-  return (
-    <div style={{ display: 'flex', alignItems: 'center', gap: 0, margin: '6px auto 10px', width: '220px' }}>
-      <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.55)' }} />
-      <svg width="20" height="20" viewBox="0 0 20 20" style={{ margin: '0 6px', flexShrink: 0 }}>
-        {/* 4-point star */}
-        <path d="M10 1 L11.5 8.5 L19 10 L11.5 11.5 L10 19 L8.5 11.5 L1 10 L8.5 8.5 Z" fill="#e8600a"/>
-      </svg>
-      <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.55)' }} />
-    </div>
-  );
-}
+
 
 /* ── Component ────────────────────────────────────────────────────────────── */
 export default function Login() {
@@ -87,10 +75,10 @@ export default function Login() {
     alignItems: 'center',
     gap: '8px',
     flex: 1,
-    background: '#1a1208',
-    border: '1px solid rgba(255,255,255,0.13)',
+    background: '#0d0d0d',
+    border: '1px solid rgba(255,255,255,0.09)',
     borderRadius: '2px',
-    padding: '9px 10px',
+    padding: '8px 10px',
     minWidth: 0,
   };
   const inputEl = {
@@ -98,7 +86,7 @@ export default function Login() {
     background: 'transparent',
     border: 'none',
     outline: 'none',
-    color: 'rgba(255,255,255,0.55)',
+    color: 'rgba(255,255,255,0.5)',
     fontSize: '12px',
     fontFamily: "'Courier New', Courier, monospace",
     letterSpacing: '0.03em',
@@ -109,39 +97,36 @@ export default function Login() {
     <div style={{ position: 'relative', minHeight: '100vh', display: 'flex', alignItems: 'center', justifyContent: 'center', overflow: 'hidden' }}>
       {/* Background */}
       <div style={{ position: 'absolute', inset: 0, zIndex: 0 }}><IntrovertsBg /></div>
-      <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'rgba(0,0,0,0.55)' }} />
+      <div style={{ position: 'absolute', inset: 0, zIndex: 1, background: 'rgba(0,0,0,0.72)' }} />
 
       {/* Center column */}
       <div style={{ position: 'relative', zIndex: 2, display: 'flex', flexDirection: 'column', alignItems: 'center', width: '100%', padding: '40px 16px' }}>
 
         {/* Logo */}
-        <Link to="/" style={{ marginBottom: '20px', opacity: 0.95 }}>
-          <EsoLogo className="h-8 w-auto" />
+        <Link to="/" style={{ marginBottom: '16px', opacity: 0.8 }}>
+          <EsoLogo className="h-7 w-auto" />
         </Link>
 
         {/* Title */}
         <h1 style={{
-          margin: 0,
-          fontSize: '28px',
+          margin: '0 0 6px',
+          fontSize: '22px',
           fontWeight: 300,
           letterSpacing: '0.35em',
           textTransform: 'uppercase',
-          color: '#ffffff',
+          color: 'rgba(255,255,255,0.9)',
           fontFamily: 'Georgia, serif',
         }}>
           Sign In
         </h1>
 
-        {/* Orange star + lines */}
-        <StarDivider />
-
         {/* Subtitle */}
         <p style={{
-          margin: '0 0 28px',
+          margin: '8px 0 24px',
           fontSize: '10px',
           letterSpacing: '0.28em',
           textTransform: 'uppercase',
-          color: 'rgba(255,255,255,0.42)',
+          color: 'rgba(255,255,255,0.3)',
           fontFamily: "'Courier New', Courier, monospace",
         }}>
           Continue Your Journey
@@ -150,11 +135,11 @@ export default function Login() {
         {/* ── Card ── */}
         <div style={{
           width: '100%',
-          maxWidth: '380px',
-          background: '#0f0b06',
-          border: '1px solid rgba(255,255,255,0.14)',
-          borderRadius: '2px',
-          padding: '28px 28px 22px',
+          maxWidth: '360px',
+          background: '#080808',
+          border: '1px solid rgba(255,255,255,0.08)',
+          borderRadius: '3px',
+          padding: '24px 24px 20px',
         }}>
 
           {/* Error */}
@@ -237,12 +222,12 @@ export default function Login() {
               type="submit" disabled={loading}
               style={{
                 width: '100%',
-                padding: '11px',
-                background: '#1c1008',
-                border: `1px solid ${valid && !loading ? '#d4580a' : 'rgba(200,100,20,0.3)'}`,
+                padding: '10px',
+                background: valid && !loading ? 'rgba(180,65,10,0.15)' : 'transparent',
+                border: `1px solid ${valid && !loading ? '#c04800' : 'rgba(255,255,255,0.1)'}`,
                 borderRadius: '2px',
-                color: valid && !loading ? '#ffffff' : 'rgba(255,255,255,0.3)',
-                fontSize: '12px',
+                color: valid && !loading ? 'rgba(255,255,255,0.9)' : 'rgba(255,255,255,0.22)',
+                fontSize: '11px',
                 fontWeight: 700,
                 letterSpacing: '0.22em',
                 textTransform: 'uppercase',
@@ -250,8 +235,8 @@ export default function Login() {
                 cursor: loading ? 'not-allowed' : 'pointer',
                 transition: 'border-color 0.2s, background 0.2s',
               }}
-              onMouseEnter={e => { if (valid && !loading) e.currentTarget.style.background = '#261508'; }}
-              onMouseLeave={e => { e.currentTarget.style.background = '#1c1008'; }}
+              onMouseEnter={e => { if (valid && !loading) e.currentTarget.style.background = 'rgba(180,65,10,0.25)'; }}
+              onMouseLeave={e => { e.currentTarget.style.background = valid && !loading ? 'rgba(180,65,10,0.15)' : 'transparent'; }}
             >
               {loading
                 ? <span style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px' }}>
@@ -295,19 +280,15 @@ export default function Login() {
         </div>
 
         {/* Privacy Policy */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: '12px', marginTop: '32px', width: '100%', maxWidth: '380px' }}>
-          <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.35)' }} />
-          <p style={{ margin: 0, fontSize: '11px', color: 'rgba(255,255,255,0.35)', fontFamily: "'Courier New', monospace", whiteSpace: 'nowrap' }}>
-            Read our{' '}
-            <Link to="/privacy"
-              style={{ color: '#d4580a', textDecoration: 'underline', textUnderlineOffset: '3px' }}
-              onMouseEnter={e => e.target.style.color = '#f06520'}
-              onMouseLeave={e => e.target.style.color = '#d4580a'}>
-              Privacy Policy
-            </Link>
-          </p>
-          <div style={{ flex: 1, height: '1px', background: 'rgba(200,100,20,0.35)' }} />
-        </div>
+        <p style={{ marginTop: '20px', fontSize: '10px', color: 'rgba(255,255,255,0.22)', fontFamily: "'Courier New', monospace" }}>
+          Read our{' '}
+          <Link to="/privacy"
+            style={{ color: 'rgba(255,255,255,0.4)', textDecoration: 'underline', textUnderlineOffset: '3px' }}
+            onMouseEnter={e => e.target.style.color = 'rgba(255,255,255,0.65)'}
+            onMouseLeave={e => e.target.style.color = 'rgba(255,255,255,0.4)'}>
+            Privacy Policy
+          </Link>
+        </p>
 
       </div>
 
