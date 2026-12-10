@@ -215,8 +215,8 @@ function PhiloRoom() {
                   className="flex-shrink-0 px-2.5 py-0.5 text-[9px] tracking-wider uppercase transition-all rounded font-medium flex items-center gap-1 border border-white/10 bg-white/[0.03] text-[#928B91] hover:text-[#E7DED5] hover:border-white/20"
                   aria-label="Back to rooms"
                 >
-                  <span className="text-[10px]">←</span>
-                  <span className="hidden xs:inline">Back</span>
+                  <span className="sm:hidden text-[10px]">←</span>
+                  <span className="hidden sm:inline">Back</span>
                 </button>
 
                 {/* Thinner Category Dropdown */}
