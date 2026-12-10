@@ -212,11 +212,11 @@ function PhiloRoom() {
                 <button
                   type="button"
                   onClick={() => navigate('/home')}
-                  className="flex-shrink-0 px-2.5 py-0.5 text-[9px] tracking-wider uppercase transition-all rounded font-medium flex items-center gap-1 border border-white/10 bg-white/[0.03] text-[#928B91] hover:text-[#E7DED5] hover:border-white/20"
+                  className="flex-shrink-0 px-2.5 py-0.5 text-[9px] tracking-wider transition-all rounded font-medium flex items-center gap-1 border border-white/10 bg-black/60 text-[#928B91] hover:text-[#E7DED5] hover:border-white/20"
                   aria-label="Back to rooms"
                 >
                   <span className="sm:hidden text-[10px]">←</span>
-                  <span className="hidden sm:inline">Back</span>
+                  <span className="hidden sm:inline">back</span>
                 </button>
 
                 {/* Thinner Category Dropdown */}
@@ -224,7 +224,7 @@ function PhiloRoom() {
                   <select
                     value={selectedCategory}
                     onChange={(e) => setSelectedCategory(e.target.value)}
-                    className="appearance-none pl-2.5 pr-6 py-0.5 text-[9px] tracking-wider uppercase transition-all cursor-pointer rounded border border-white/10 bg-black/60 text-[#E7DED5] hover:border-white/20 focus:outline-none focus:border-[#7771D9]/50"
+                    className="appearance-none pl-2.5 pr-6 py-0.5 text-[9px] tracking-wider transition-all cursor-pointer rounded border border-white/10 bg-black/60 text-[#E7DED5] hover:border-white/20 focus:outline-none focus:border-[#7771D9]/50"
                   >
                     {categories.map((cat) => (
                       <option key={cat.value} value={cat.value} style={{ background: '#141318', color: '#E7DED5' }}>
