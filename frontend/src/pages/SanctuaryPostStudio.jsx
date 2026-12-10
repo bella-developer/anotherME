@@ -243,12 +243,12 @@ export default function SanctuaryPostStudio() {
           <div
             className="rounded-lg border p-4 sm:p-5 transition-all font-mono"
             style={{
-              background: '#191820',
-              borderColor: '#292630',
+              background: '#0e0d13',
+              borderColor: '#1e1c26',
             }}
           >
             {/* Category selection */}
-            <div className="flex flex-wrap gap-1.5 pb-3 border-b border-[#292630]">
+            <div className="flex flex-wrap gap-1.5 pb-3 border-b border-[#1e1c26]">
               {currentRoom.categories.map((c) => (
                 <button
                   key={c.value}
@@ -256,7 +256,7 @@ export default function SanctuaryPostStudio() {
                   onClick={() => setCategory(c.value)}
                   className={`px-2.5 py-1 rounded text-xs font-mono transition-all ${
                     category === c.value
-                      ? 'bg-[#111117] text-[#E7DED5] border border-[#292630] font-medium'
+                      ? 'bg-[#0a0910] text-[#E7DED5] border border-[#1e1c26] font-medium'
                       : 'text-[#928B91] hover:text-[#E7DED5] border border-transparent'
                   }`}
                   style={category === c.value ? { color: currentRoom.accent, borderColor: currentRoom.accent } : {}}
@@ -267,12 +267,12 @@ export default function SanctuaryPostStudio() {
             </div>
 
             {/* Circle dropdown */}
-            <div className="py-3 border-b border-[#292630]">
+            <div className="py-3 border-b border-[#1e1c26]">
               <select
                 value={circleId}
                 onChange={(e) => setCircleId(e.target.value)}
                 disabled={loadingCircles}
-                className="w-full bg-[#111117] border border-[#292630] rounded px-3 py-1.5 text-xs font-mono text-[#E7DED5] focus:outline-none focus:border-[#D77A35]"
+                className="w-full bg-[#0a0910] border border-[#1e1c26] rounded px-3 py-1.5 pr-8 text-xs font-mono text-[#E7DED5] focus:outline-none focus:border-[#D77A35]"
               >
                 {loadingCircles ? (
                   <option value="">Loading circles...</option>
@@ -289,7 +289,7 @@ export default function SanctuaryPostStudio() {
             </div>
 
             {/* Title (optional) */}
-            <div className="py-2 border-b border-[#292630]">
+            <div className="py-2 border-b border-[#1e1c26]">
               <input
                 type="text"
                 placeholder="Title (optional)"
@@ -303,7 +303,7 @@ export default function SanctuaryPostStudio() {
             {/* Textarea or Preview */}
             <div className="py-3 min-h-[220px]">
               {preview ? (
-                <div className="min-h-[200px] p-3 rounded bg-[#111117] border border-[#292630]">
+                <div className="min-h-[200px] p-3 rounded bg-[#0a0910] border border-[#1e1c26]">
                   <div className="text-[10px] uppercase font-mono text-[#928B91] mb-2">
                     {room} &bull; {category}
                   </div>
@@ -318,7 +318,7 @@ export default function SanctuaryPostStudio() {
                     )}
                   </p>
                   {image && (
-                    <div className="mt-3 overflow-hidden rounded border border-[#292630] max-h-72 flex items-center justify-center bg-black/40">
+                    <div className="mt-3 overflow-hidden rounded border border-[#1e1c26] max-h-72 flex items-center justify-center bg-black/40">
                       <img
                         src={
                           typeof image === 'string'
@@ -346,7 +346,7 @@ export default function SanctuaryPostStudio() {
 
             {/* Optional Image */}
             {showImageUpload ? (
-              <div className="pt-2 pb-3 border-t border-[#292630]">
+              <div className="pt-2 pb-3 border-t border-[#1e1c26]">
                 <div className="flex items-center justify-between mb-2">
                   <span className="text-xs font-mono text-[#928B91]">Image</span>
                   <button
@@ -381,7 +381,7 @@ export default function SanctuaryPostStudio() {
             )}
 
             {/* Footer */}
-            <div className="flex items-center justify-between pt-3 mt-2 border-t border-[#292630]">
+            <div className="flex items-center justify-between pt-3 mt-2 border-t border-[#1e1c26]">
               <div className="text-[11px] font-mono text-[#928B91]">
                 <span>{content.length}/5000</span>
                 {savedAt && <span className="ml-2">&bull; Saved {savedAt}</span>}
@@ -391,7 +391,7 @@ export default function SanctuaryPostStudio() {
                 <button
                   type="button"
                   onClick={handleSaveDraft}
-                  className="flex items-center gap-1 px-3 py-1.5 rounded text-xs font-mono text-[#928B91] hover:text-[#E7DED5] border border-[#292630] hover:border-[#D77A35] transition-colors"
+                  className="flex items-center gap-1 px-3 py-1.5 rounded text-xs font-mono text-[#928B91] hover:text-[#E7DED5] border border-[#1e1c26] hover:border-[#D77A35] transition-colors"
                 >
                   <Bookmark size={12} />
                   <span>Save draft</span>
