@@ -167,7 +167,7 @@ function FantasyRoom() {
             <div className="mb-8 sm:mb-12 font-mono">
               <button
                 onClick={() => navigate('/home')}
-                className="group inline-flex items-center gap-1.5 px-3 py-1 text-[10px] uppercase tracking-[0.18em] font-medium transition-all duration-300 rounded border border-white/10 bg-white/[0.02] text-[#928B91] hover:text-[#E7DED5] hover:border-[#DB762E]/40 hover:bg-[#DB762E]/5 mb-8"
+                className="group inline-flex items-center gap-1.5 px-3 py-1 text-[10px] uppercase tracking-[0.18em] font-medium transition-all duration-300 rounded border border-white/20 bg-white text-black hover:bg-white/90 hover:border-white/40 mb-8"
               >
                 <span className="transition-transform duration-300 group-hover:-translate-x-0.5">←</span>
                 <span>ROOMS</span>
@@ -213,7 +213,7 @@ function FantasyRoom() {
                 <button
                   type="button"
                   onClick={() => navigate('/home')}
-                  className="flex-shrink-0 px-2.5 py-0.5 text-[9px] tracking-wider uppercase transition-all rounded font-medium flex items-center gap-1 border border-white/40 bg-white text-black hover:bg-white/90 hover:border-white/60"
+                  className="flex-shrink-0 px-2.5 py-0.5 text-[9px] tracking-wider uppercase transition-all rounded font-medium flex items-center gap-1 border border-white/10 bg-white/[0.03] text-[#928B91] hover:text-[#E7DED5] hover:border-white/20"
                   aria-label="Back to rooms"
                 >
                   <span className="text-[10px]">←</span>

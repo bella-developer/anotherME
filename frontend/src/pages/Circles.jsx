@@ -378,26 +378,7 @@ function Circles() {
             </div>
           )}
 
-          {/* Legend — small and subtle at bottom */}
-          <div className="mt-14 flex items-center gap-2 opacity-50">
-            <span className="rounded-full flex-shrink-0" style={{
-              width: '7px', height: '7px',
-              backgroundColor: '#22C55E',
-              boxShadow: '0 0 8px #22C55E',
-              animation: 'blinkGreenPage 1.4s ease-in-out infinite',
-              display: 'inline-block',
-            }} />
-            <p className="text-[8px] tracking-[0.14em] font-mono" style={{ color: '#8b949e' }}>
-              green ring & dot = active or live conversation
-            </p>
-          </div>
 
-          <style>{`
-            @keyframes blinkGreenPage {
-              0%, 100% { opacity: 1; }
-              50% { opacity: 0.1; }
-            }
-          `}</style>
         </div>
       </Layout>
     </PageTransition>
