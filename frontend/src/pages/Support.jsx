@@ -27,26 +27,19 @@ const Support = () => {
   const fetchResources = async () => {
     try {
       const response = await fetch(`${import.meta.env.VITE_API_URL}/api/support/resources`);
-      
-      if (!response.ok) {
-        throw new Error('Failed to fetch');
-      }
-      
+      if (!response.ok) throw new Error('Failed to fetch');
       const data = await response.json();
-      
       if (data.success) {
-        const grouped = {
+        setResources({
           books: data.data.filter(r => r.type === 'book'),
           videos: data.data.filter(r => r.type === 'video'),
           articles: data.data.filter(r => r.type === 'article'),
           therapists: data.data.filter(r => r.type === 'therapist'),
           peerSupport: data.data.filter(r => r.type === 'peer-support')
-        };
-        setResources(grouped);
+        });
       }
     } catch (error) {
       console.error('Error fetching support resources:', error);
-      // Fallback to static data if API fails
       setResources(fallbackData);
     } finally {
       setLoading(false);
@@ -164,12 +157,10 @@ const Support = () => {
         name: "Elijah",
         title: "Licensed Professional Therapist",
         professionalType: "Licensed Therapist (LMFT)",
-        description: "Specializing in introversion, social anxiety, existential concerns, and identity exploration. Provides a safe, non-judgmental space for deep thinkers and quiet souls.",
+        expertise: ["Social Anxiety", "Depression", "Identity Issues", "Existential Concerns", "Introversion"],
+        experience: "10+ years",
         link: "mailto:support@eso.app",
         imageUrl: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?w=150&h=150&fit=crop",
-        specialties: ["Social Anxiety", "Depression", "Identity Issues", "Existential Concerns", "Introversion"],
-        availability: "Monday-Friday, 9AM-6PM",
-        bio: "With over 10 years of experience, Elijah understands the unique challenges faced by introverts and deep thinkers in an extroverted world.",
         verified: true
       }
     ],
@@ -177,381 +168,296 @@ const Support = () => {
       {
         name: "Ruhama",
         role: "Verified Peer Support",
-        description: "A fellow introvert who has walked through darkness and found her way to self-acceptance. Available for peer support conversations about loneliness, self-love, and finding your place.",
+        expertise: ["Loneliness", "Self-Love Journey", "Introvert Struggles", "Finding Community"],
+        experience: "Volunteer community member",
         link: "mailto:support@eso.app",
         imageUrl: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150&h=150&fit=crop",
-        specialties: ["Loneliness", "Self-Love Journey", "Introvert Struggles", "Finding Community"],
-        availability: "Flexible, volunteer basis",
-        bio: "Ruhama is a verified community member who volunteers her time to support others on their journey. She's not a therapist, but a compassionate listener who understands.",
         verified: true
       }
     ]
   };
 
-  const crisisResources = [
-    {
-      name: "988 Suicide & Crisis Lifeline",
-      contact: "Call or text 988",
-      availability: "24/7"
-    },
-    {
-      name: "Crisis Text Line",
-      contact: "Text HOME to 741741",
-      availability: "24/7"
-    }
-  ];
+  const cardStyle = {
+    background: 'rgba(10, 9, 16, 0.82)',
+    boxShadow: '0 0 0 1px rgba(255,255,255,0.08)',
+  };
+
+  const cardHoverOverlay = (
+    <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
+      style={{ boxShadow: 'inset 0 0 30px rgba(255,255,255,0.04)' }} />
+  );
 
   return (
     <PageTransition>
       <Layout leftSidebar={null} rightSidebar={null}>
-        <div className="min-h-screen bg-transparent text-white relative z-10">
+        {/* Darker backdrop */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none fixed inset-0 z-0"
+          style={{ backgroundColor: 'rgba(4, 4, 10, 0.88)' }}
+        />
+
+        <div className="min-h-screen text-white relative z-10">
           {/* Header */}
-          <div className="max-w-3xl mx-auto px-6 py-12 text-center relative z-20">
+          <div className="max-w-3xl mx-auto px-6 py-12 text-center">
             <h1 className="text-4xl font-bold text-white mb-4">
               Support & Resources
             </h1>
             <p className="text-gray-400 text-base max-w-2xl mx-auto">
-              Curated resources for introverts, deep thinkers, and quiet souls
+              Resource Hub for all
             </p>
           </div>
 
-        {/* Navigation Tabs */}
-        <div className="max-w-3xl mx-auto px-6 mb-8 relative z-20">
-          <div className="flex justify-center gap-3 flex-wrap">
-            {[
-              { id: 'library', icon: Book, label: 'Books' },
-              { id: 'videos', icon: Video, label: 'Videos' },
-              { id: 'articles', icon: FileText, label: 'Articles' },
-              { id: 'professional', icon: Heart, label: 'Therapy' },
-              { id: 'peer', icon: Users, label: 'Peer Support' }
-            ].map(tab => (
-              <button
-                key={tab.id}
-                onClick={() => setActiveTab(tab.id)}
-                className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-2 ${
-                  activeTab === tab.id
-                    ? 'text-white'
-                    : 'text-gray-500 hover:text-gray-300'
-                }`}
-                style={activeTab === tab.id ? {
-                  background: 'transparent',
-                  boxShadow: '0 0 0 1px rgba(255,255,255,0.2)',
-                } : {}}
-              >
-                <tab.icon size={14} strokeWidth={2} />
-                <span>{tab.label}</span>
-              </button>
-            ))}
+          {/* Navigation Tabs */}
+          <div className="max-w-3xl mx-auto px-6 mb-8">
+            <div className="flex justify-center gap-3 flex-wrap">
+              {[
+                { id: 'library',      icon: Book,     label: 'Books'        },
+                { id: 'videos',       icon: Video,    label: 'Videos'       },
+                { id: 'articles',     icon: FileText, label: 'Articles'     },
+                { id: 'professional', icon: Heart,    label: 'Therapy'      },
+                { id: 'peer',         icon: Users,    label: 'Peer Support' }
+              ].map(tab => (
+                <button
+                  key={tab.id}
+                  onClick={() => setActiveTab(tab.id)}
+                  className={`px-4 py-2 rounded-full text-xs font-medium transition-all duration-300 flex items-center gap-2 ${
+                    activeTab === tab.id ? 'text-white' : 'text-gray-500 hover:text-gray-300'
+                  }`}
+                  style={activeTab === tab.id ? {
+                    background: 'transparent',
+                    boxShadow: '0 0 0 1px rgba(255,255,255,0.2)',
+                  } : {}}
+                >
+                  <tab.icon size={14} strokeWidth={2} />
+                  <span>{tab.label}</span>
+                </button>
+              ))}
+            </div>
           </div>
-        </div>
 
-        {/* Content */}
-        <div className="max-w-3xl mx-auto px-6 pb-16 relative z-20">
-          {loading ? (
-            <div className="text-center text-gray-500 py-12">Loading resources...</div>
-          ) : (
-            <>
-              {/* Books Tab */}
-              {activeTab === 'library' && (
-                <div className="space-y-4">
-                  {resources.books.map((book, index) => (
-                    <a
-                      key={index}
-                      href={book.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="group relative block rounded-xl p-5 transition-all duration-500 hover:-translate-y-1"
-                      style={{
-                        background: 'transparent',
-                        boxShadow: '0 0 0 1px rgba(255,255,255,0.1)',
-                      }}
-                    >
-                      <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                        style={{ boxShadow: 'inset 0 0 30px rgba(255,255,255,0.05)' }} />
-                      
-                      <div className="relative z-10">
-                        <div className="flex items-start justify-between mb-3">
-                          <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
-                            {book.category}
-                          </span>
-                          <Book size={14} className="text-gray-600 group-hover:text-white/70 transition-colors" strokeWidth={2} />
-                        </div>
-                        
-                        <h3 className="text-base font-semibold text-white mb-1 group-hover:text-white/90 transition-colors">
-                          {book.title}
-                        </h3>
-                        <p className="text-xs text-gray-500 mb-2">by {book.author}</p>
-                        <p className="text-xs text-gray-400 leading-relaxed">
-                          {book.description}
-                        </p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              )}
-
-              {/* Videos Tab */}
-              {activeTab === 'videos' && (
-                <div className="space-y-4">
-                  {resources.videos.map((video, index) => {
-                    const thumbnailUrl = video.videoId 
-                      ? `https://img.youtube.com/vi/${video.videoId}/mqdefault.jpg`
-                      : null;
-                    
-                    return (
+          {/* Content */}
+          <div className="max-w-3xl mx-auto px-6 pb-16">
+            {loading ? (
+              <div className="text-center text-gray-500 py-12">Loading resources...</div>
+            ) : (
+              <>
+                {/* Books Tab — click to read in-app */}
+                {activeTab === 'library' && (
+                  <div className="space-y-4">
+                    {resources.books.map((book, index) => (
                       <button
                         key={index}
-                        onClick={() => setSelectedVideo(video)}
-                        className="group relative block rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-1 w-full text-left"
-                        style={{
-                          background: 'transparent',
-                          boxShadow: '0 0 0 1px rgba(255,255,255,0.1)',
-                        }}
+                        onClick={() => setSelectedArticle({ title: book.title, source: `by ${book.author}`, category: book.category, link: book.link })}
+                        className="group relative block rounded-xl p-5 transition-all duration-500 hover:-translate-y-1 w-full text-left"
+                        style={cardStyle}
                       >
-                        <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                          style={{ boxShadow: 'inset 0 0 30px rgba(255,255,255,0.05)' }} />
-                        
-                        <div className="relative z-10 flex gap-4 p-5">
-                          {/* Video Thumbnail */}
-                          {thumbnailUrl && (
-                            <div className="flex-shrink-0 relative">
-                              <div 
-                                className="w-40 h-24 rounded-lg bg-gray-800 bg-cover bg-center relative overflow-hidden"
-                                style={{ backgroundImage: `url(${thumbnailUrl})` }}
-                              >
-                                <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
-                                <div className="absolute inset-0 flex items-center justify-center">
-                                  <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center group-hover:bg-white/20 group-hover:scale-110 transition-all duration-300">
-                                    <Play size={20} className="text-white ml-1" fill="white" />
+                        {cardHoverOverlay}
+                        <div className="relative z-10">
+                          <div className="flex items-start justify-between mb-3">
+                            <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
+                              {book.category}
+                            </span>
+                            <Book size={14} className="text-gray-600 group-hover:text-white/70 transition-colors" strokeWidth={2} />
+                          </div>
+                          <h3 className="text-base font-semibold text-white mb-1 group-hover:text-white/90 transition-colors">
+                            {book.title}
+                          </h3>
+                          <p className="text-xs text-gray-500 mb-2">by {book.author}</p>
+                          <p className="text-xs text-gray-400 leading-relaxed">{book.description}</p>
+                        </div>
+                      </button>
+                    ))}
+                  </div>
+                )}
+
+                {/* Videos Tab */}
+                {activeTab === 'videos' && (
+                  <div className="space-y-4">
+                    {resources.videos.map((video, index) => {
+                      const thumbnailUrl = video.videoId
+                        ? `https://img.youtube.com/vi/${video.videoId}/mqdefault.jpg`
+                        : null;
+                      return (
+                        <button
+                          key={index}
+                          onClick={() => setSelectedVideo(video)}
+                          className="group relative block rounded-xl overflow-hidden transition-all duration-500 hover:-translate-y-1 w-full text-left"
+                          style={cardStyle}
+                        >
+                          {cardHoverOverlay}
+                          <div className="relative z-10 flex gap-4 p-5">
+                            {thumbnailUrl && (
+                              <div className="flex-shrink-0 relative">
+                                <div
+                                  className="w-40 h-24 rounded-lg bg-gray-800 bg-cover bg-center relative overflow-hidden"
+                                  style={{ backgroundImage: `url(${thumbnailUrl})` }}
+                                >
+                                  <div className="absolute inset-0 bg-black/30 group-hover:bg-black/20 transition-colors" />
+                                  <div className="absolute inset-0 flex items-center justify-center">
+                                    <div className="w-12 h-12 rounded-full bg-white/10 backdrop-blur-sm border border-white/20 flex items-center justify-center group-hover:bg-white/20 group-hover:scale-110 transition-all duration-300">
+                                      <Play size={20} className="text-white ml-1" fill="white" />
+                                    </div>
                                   </div>
                                 </div>
                               </div>
-                            </div>
-                          )}
-                          
-                          <div className="flex-1 min-w-0">
-                            <div className="flex items-start justify-between mb-3">
-                              <div className="flex items-center gap-2">
-                                <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
-                                  {video.category}
-                                </span>
-                                <span className="text-[10px] text-gray-600">• {video.duration}</span>
+                            )}
+                            <div className="flex-1 min-w-0">
+                              <div className="flex items-start justify-between mb-3">
+                                <div className="flex items-center gap-2">
+                                  <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">{video.category}</span>
+                                  <span className="text-[10px] text-gray-600">• {video.duration}</span>
+                                </div>
+                                <Video size={14} className="text-gray-600 group-hover:text-white/70 transition-colors" strokeWidth={2} />
                               </div>
-                              <Video size={14} className="text-gray-600 group-hover:text-white/70 transition-colors" strokeWidth={2} />
+                              <h3 className="text-base font-semibold text-white mb-1 group-hover:text-white/90 transition-colors">{video.title}</h3>
+                              <p className="text-xs text-gray-500 mb-2">{video.creator}</p>
+                              <p className="text-xs text-gray-400 leading-relaxed line-clamp-2">{video.description}</p>
                             </div>
-                            
-                            <h3 className="text-base font-semibold text-white mb-1 group-hover:text-white/90 transition-colors">
-                              {video.title}
-                            </h3>
-                            <p className="text-xs text-gray-500 mb-2">{video.creator}</p>
-                            <p className="text-xs text-gray-400 leading-relaxed line-clamp-2">
-                              {video.description}
-                            </p>
                           </div>
+                        </button>
+                      );
+                    })}
+                  </div>
+                )}
+
+                {/* Articles Tab — click to read in-app */}
+                {activeTab === 'articles' && (
+                  <div className="space-y-4">
+                    {resources.articles.map((article, index) => (
+                      <button
+                        key={index}
+                        onClick={() => setSelectedArticle(article)}
+                        className="group relative block rounded-xl p-5 transition-all duration-500 hover:-translate-y-1 w-full text-left"
+                        style={cardStyle}
+                      >
+                        {cardHoverOverlay}
+                        <div className="relative z-10">
+                          <div className="flex items-start justify-between mb-3">
+                            <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">{article.category}</span>
+                            <FileText size={14} className="text-gray-600 group-hover:text-white/70 transition-colors" strokeWidth={2} />
+                          </div>
+                          <h3 className="text-base font-semibold text-white mb-1 group-hover:text-white/90 transition-colors">{article.title}</h3>
+                          <p className="text-xs text-gray-500 mb-2">{article.source}</p>
+                          <p className="text-xs text-gray-400 leading-relaxed">{article.description}</p>
                         </div>
                       </button>
-                    );
-                  })}
-                </div>
-              )}
+                    ))}
+                  </div>
+                )}
 
-              {/* Articles Tab */}
-              {activeTab === 'articles' && (
-                <div className="space-y-4">
-                  {resources.articles.map((article, index) => (
-                    <button
-                      key={index}
-                      onClick={() => setSelectedArticle(article)}
-                      className="group relative block rounded-xl p-5 transition-all duration-500 hover:-translate-y-1 w-full text-left"
-                      style={{
-                        background: 'transparent',
-                        boxShadow: '0 0 0 1px rgba(255,255,255,0.1)',
-                      }}
-                    >
-                      <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                        style={{ boxShadow: 'inset 0 0 30px rgba(255,255,255,0.05)' }} />
-                      
-                      <div className="relative z-10">
-                        <div className="flex items-start justify-between mb-3">
-                          <span className="text-[10px] font-semibold text-gray-400 uppercase tracking-wider">
-                            {article.category}
-                          </span>
-                          <FileText size={14} className="text-gray-600 group-hover:text-white/70 transition-colors" strokeWidth={2} />
-                        </div>
-                        
-                        <h3 className="text-base font-semibold text-white mb-1 group-hover:text-white/90 transition-colors">
-                          {article.title}
-                        </h3>
-                        <p className="text-xs text-gray-500 mb-2">{article.source}</p>
-                        <p className="text-xs text-gray-400 leading-relaxed">
-                          {article.description}
-                        </p>
-                      </div>
-                    </button>
-                  ))}
-                </div>
-              )}
-
-              {/* Professional Support Tab */}
-              {activeTab === 'professional' && (
-                <div className="space-y-4">
-                  {resources.therapists.map((therapist, index) => (
-                    <a
-                      key={index}
-                      href={therapist.link}
-                      className="group relative block rounded-xl p-6 transition-all duration-500 hover:-translate-y-1"
-                      style={{
-                        background: 'transparent',
-                        boxShadow: '0 0 0 1px rgba(255,255,255,0.15)',
-                      }}
-                    >
-                      <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                        style={{ boxShadow: 'inset 0 0 30px rgba(255,255,255,0.05)' }} />
-                      
-                      <div className="relative z-10">
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex items-center gap-3">
-                            {/* Profile Image */}
+                {/* Professional Support Tab — Elijah: expertise + experience only */}
+                {activeTab === 'professional' && (
+                  <div className="space-y-4">
+                    {resources.therapists.map((therapist, index) => (
+                      <a
+                        key={index}
+                        href={therapist.link}
+                        className="group relative block rounded-xl p-6 transition-all duration-500 hover:-translate-y-1"
+                        style={{ ...cardStyle, boxShadow: '0 0 0 1px rgba(255,255,255,0.1)' }}
+                      >
+                        {cardHoverOverlay}
+                        <div className="relative z-10">
+                          <div className="flex items-center gap-3 mb-4">
                             {therapist.imageUrl && (
-                              <div 
+                              <div
                                 className="w-12 h-12 rounded-full bg-gray-700 bg-cover bg-center flex-shrink-0"
-                                style={{ 
-                                  backgroundImage: `url(${therapist.imageUrl})`,
-                                  boxShadow: '0 0 0 2px rgba(255,255,255,0.1)'
-                                }}
+                                style={{ backgroundImage: `url(${therapist.imageUrl})`, boxShadow: '0 0 0 2px rgba(255,255,255,0.1)' }}
                               />
                             )}
                             <div>
-                              <div className="flex items-center gap-2 mb-1">
-                                <h3 className="text-lg font-bold text-white">{therapist.name}</h3>
-                                {therapist.verified && (
-                                  <CheckCircle size={16} className="text-blue-400" strokeWidth={2} />
-                                )}
+                              <div className="flex items-center gap-2 mb-0.5">
+                                <h3 className="text-base font-bold text-white">{therapist.name}</h3>
+                                {therapist.verified && <CheckCircle size={14} className="text-blue-400" strokeWidth={2} />}
                               </div>
-                              <p className="text-xs text-gray-400 font-medium">{therapist.professionalType}</p>
+                              <p className="text-xs text-gray-400">{therapist.professionalType || therapist.title}</p>
                             </div>
+                            <Mail size={16} className="text-gray-600 group-hover:text-white/60 transition-colors ml-auto" strokeWidth={2} />
                           </div>
-                          <Mail size={18} className="text-gray-600 group-hover:text-white/70 transition-colors" strokeWidth={2} />
-                        </div>
-                        
-                        <p className="text-sm text-gray-300 mb-4 leading-relaxed">
-                          {therapist.description}
-                        </p>
-                        
-                        <p className="text-xs text-gray-500 mb-3">{therapist.bio}</p>
-                        
-                        <div className="flex flex-wrap gap-2 mb-3">
-                          {therapist.specialties.map((specialty, idx) => (
-                            <span
-                              key={idx}
-                              className="text-[10px] px-2 py-1 text-gray-400 rounded-md"
-                              style={{
-                                background: 'rgba(255,255,255,0.05)',
-                                boxShadow: '0 0 0 1px rgba(255,255,255,0.1)',
-                              }}
-                            >
-                              {specialty}
-                            </span>
-                          ))}
-                        </div>
-                        
-                        <p className="text-[10px] text-gray-600">Available: {therapist.availability}</p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              )}
 
-              {/* Peer Support Tab */}
-              {activeTab === 'peer' && (
-                <div className="space-y-4">
-                  {resources.peerSupport.map((peer, index) => (
-                    <a
-                      key={index}
-                      href={peer.link}
-                      className="group relative block rounded-xl p-6 transition-all duration-500 hover:-translate-y-1"
-                      style={{
-                        background: 'transparent',
-                        boxShadow: '0 0 0 1px rgba(255,255,255,0.15)',
-                      }}
-                    >
-                      <div className="absolute inset-0 rounded-xl opacity-0 group-hover:opacity-100 transition-opacity duration-500"
-                        style={{ boxShadow: 'inset 0 0 30px rgba(255,255,255,0.05)' }} />
-                      
-                      <div className="relative z-10">
-                        <div className="flex items-start justify-between mb-4">
-                          <div className="flex items-center gap-3">
-                            {/* Profile Image */}
+                          {/* Expertise */}
+                          <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1.5">Expertise</p>
+                          <div className="flex flex-wrap gap-1.5 mb-4">
+                            {(therapist.expertise || therapist.specialties || []).map((s, i) => (
+                              <span key={i} className="text-[10px] px-2 py-0.5 rounded text-gray-300"
+                                style={{ background: 'rgba(255,255,255,0.06)', boxShadow: '0 0 0 1px rgba(255,255,255,0.08)' }}>
+                                {s}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* Experience */}
+                          <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Experience</p>
+                          <p className="text-xs text-gray-300">{therapist.experience || therapist.bio}</p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                )}
+
+                {/* Peer Support Tab — Ruhama: expertise + experience only */}
+                {activeTab === 'peer' && (
+                  <div className="space-y-4">
+                    {resources.peerSupport.map((peer, index) => (
+                      <a
+                        key={index}
+                        href={peer.link}
+                        className="group relative block rounded-xl p-6 transition-all duration-500 hover:-translate-y-1"
+                        style={{ ...cardStyle, boxShadow: '0 0 0 1px rgba(255,255,255,0.1)' }}
+                      >
+                        {cardHoverOverlay}
+                        <div className="relative z-10">
+                          <div className="flex items-center gap-3 mb-4">
                             {peer.imageUrl && (
-                              <div 
+                              <div
                                 className="w-12 h-12 rounded-full bg-gray-700 bg-cover bg-center flex-shrink-0"
-                                style={{ 
-                                  backgroundImage: `url(${peer.imageUrl})`,
-                                  boxShadow: '0 0 0 2px rgba(255,255,255,0.1)'
-                                }}
+                                style={{ backgroundImage: `url(${peer.imageUrl})`, boxShadow: '0 0 0 2px rgba(255,255,255,0.1)' }}
                               />
                             )}
                             <div>
-                              <div className="flex items-center gap-2 mb-1">
-                                <h3 className="text-lg font-bold text-white">{peer.name}</h3>
-                                {peer.verified && (
-                                  <CheckCircle size={16} className="text-purple-400" strokeWidth={2} />
-                                )}
+                              <div className="flex items-center gap-2 mb-0.5">
+                                <h3 className="text-base font-bold text-white">{peer.name}</h3>
+                                {peer.verified && <CheckCircle size={14} className="text-purple-400" strokeWidth={2} />}
                               </div>
-                              <p className="text-xs text-gray-400 font-medium">{peer.role}</p>
+                              <p className="text-xs text-gray-400">{peer.role}</p>
                             </div>
+                            <Mail size={16} className="text-gray-600 group-hover:text-white/60 transition-colors ml-auto" strokeWidth={2} />
                           </div>
-                          <Mail size={18} className="text-gray-600 group-hover:text-white/70 transition-colors" strokeWidth={2} />
-                        </div>
-                        
-                        <p className="text-sm text-gray-300 mb-4 leading-relaxed">
-                          {peer.description}
-                        </p>
-                        
-                        <p className="text-xs text-gray-500 mb-3">{peer.bio}</p>
-                        
-                        <div className="flex flex-wrap gap-2 mb-3">
-                          {peer.specialties.map((specialty, idx) => (
-                            <span
-                              key={idx}
-                              className="text-[10px] px-2 py-1 text-gray-400 rounded-md"
-                              style={{
-                                background: 'rgba(255,255,255,0.05)',
-                                boxShadow: '0 0 0 1px rgba(255,255,255,0.1)',
-                              }}
-                            >
-                              {specialty}
-                            </span>
-                          ))}
-                        </div>
-                        
-                        <p className="text-[10px] text-gray-600">Available: {peer.availability}</p>
-                      </div>
-                    </a>
-                  ))}
-                </div>
-              )}
-            </>
-          )}
-        </div>
 
-        {/* Footer */}
-        <div className="relative z-20" style={{ borderTop: '1px solid rgba(255,255,255,0.1)' }}>
-          <div className="max-w-3xl mx-auto px-6 py-6 text-center">
-            <p className="text-[10px] tracking-[0.2em] text-white/30 uppercase">
-              © 2026 ESO
-            </p>
+                          {/* Expertise */}
+                          <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1.5">Expertise</p>
+                          <div className="flex flex-wrap gap-1.5 mb-4">
+                            {(peer.expertise || peer.specialties || []).map((s, i) => (
+                              <span key={i} className="text-[10px] px-2 py-0.5 rounded text-gray-300"
+                                style={{ background: 'rgba(255,255,255,0.06)', boxShadow: '0 0 0 1px rgba(255,255,255,0.08)' }}>
+                                {s}
+                              </span>
+                            ))}
+                          </div>
+
+                          {/* Experience */}
+                          <p className="text-[10px] text-gray-500 uppercase tracking-wider mb-1">Experience</p>
+                          <p className="text-xs text-gray-300">{peer.experience || peer.bio}</p>
+                        </div>
+                      </a>
+                    ))}
+                  </div>
+                )}
+              </>
+            )}
+          </div>
+
+          {/* Footer */}
+          <div style={{ borderTop: '1px solid rgba(255,255,255,0.08)' }}>
+            <div className="max-w-3xl mx-auto px-6 py-6 text-center">
+              <p className="text-[10px] tracking-[0.2em] text-white/30 uppercase">© 2026 ESO</p>
+            </div>
           </div>
         </div>
 
         {/* Modals */}
-        {selectedVideo && (
-          <VideoModal video={selectedVideo} onClose={() => setSelectedVideo(null)} />
-        )}
-        {selectedArticle && (
-          <ArticleModal article={selectedArticle} onClose={() => setSelectedArticle(null)} />
-        )}
-      </div>
+        {selectedVideo && <VideoModal video={selectedVideo} onClose={() => setSelectedVideo(null)} />}
+        {selectedArticle && <ArticleModal article={selectedArticle} onClose={() => setSelectedArticle(null)} />}
       </Layout>
     </PageTransition>
   );
