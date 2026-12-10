@@ -1,7 +1,21 @@
-# robots.txt for Eso
+# robots.txt — ESO Circles (esocircles.vercel.app)
 User-agent: *
 Allow: /
+Allow: /explore
+Allow: /circles
+Allow: /support
+Allow: /manifesto
+Allow: /about
+Allow: /community
+Allow: /register
+Allow: /login
+Allow: /terms
+Allow: /privacy
+Allow: /rules
 Disallow: /api/
 Disallow: /admin/
+Disallow: /debug-auth
+Disallow: /auth/callback
+Disallow: /oauth/
 
-Sitemap: https://anothermee.vercel.app/sitemap.xml
+Sitemap: https://esocircles.vercel.app/sitemap.xml

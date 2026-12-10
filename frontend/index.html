@@ -2,36 +2,77 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="color-scheme" content="dark" />
-    
-    <!-- SEO Meta Tags -->
-    <title>ESO</title>
-    <meta name="description" content="ESO - A space for unique minds, deep thinkers, introverts and anti-socials" />
-    <meta name="keywords" content="introvert community, deep conversations, philosophy, solitude, antisocial, unique minds, inner world, safe space, dark aesthetic" />
+
+    <!-- Primary SEO -->
+    <title>ESO | Circles — Community for Deep Thinkers & Quiet Souls</title>
+    <meta name="description" content="ESO (esocircles) is a community platform for introverts, deep thinkers, and quiet souls. Join circles, share anonymous confessions, explore philosophy and dark thoughts in a safe space." />
+    <meta name="keywords" content="ESO, esocircles, eso circles, introvert community, deep thinkers, quiet souls, anonymous confessions, philosophy forum, dark thoughts, social anxiety community, online circles, safe space, antisocial community, inner world, solitude" />
+    <meta name="author" content="ESO" />
+    <meta name="robots" content="index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1" />
     <link rel="canonical" href="https://esocircles.vercel.app/" />
-    
-    <!-- Cache Busting - Force Fresh Content -->
-    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
-    <meta http-equiv="Pragma" content="no-cache" />
-    <meta http-equiv="Expires" content="0" />
-    
-    <!-- Open Graph / Facebook -->
+
+    <!-- Open Graph (Facebook / LinkedIn / WhatsApp) -->
     <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="ESO Circles" />
     <meta property="og:url" content="https://esocircles.vercel.app/" />
-    <meta property="og:title" content="ESO - A space for unique minds, deep thinkers, introverts and anti-socials" />
-    <meta property="og:description" content="ESO - A space for unique minds, deep thinkers, introverts and anti-socials" />
-    <meta property="og:image" content="https://esocircles.vercel.app/og-image.jpg" />
-    <meta property="og:site_name" content="ESO" />
-    
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image" />
-    <meta property="twitter:url" content="https://esocircles.vercel.app/" />
-    <meta property="twitter:title" content="ESO - A space for unique minds, deep thinkers, introverts and anti-socials" />
-    <meta property="twitter:description" content="ESO - A space for unique minds, deep thinkers, introverts and anti-socials" />
-    <meta property="twitter:image" content="https://esocircles.vercel.app/og-image.jpg" />
-    
+    <meta property="og:title" content="ESO | Circles — Community for Deep Thinkers & Quiet Souls" />
+    <meta property="og:description" content="ESO is where introverts, deep thinkers, and quiet souls connect. Join circles, share thoughts anonymously, and explore philosophy, dark reflections, and self-discovery." />
+    <meta property="og:image" content="https://esocircles.vercel.app/banner.jpg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="ESO Circles — A community for deep thinkers" />
+    <meta property="og:locale" content="en_US" />
+
+    <!-- Twitter / X Card -->
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:site" content="@esocircles" />
+    <meta name="twitter:url" content="https://esocircles.vercel.app/" />
+    <meta name="twitter:title" content="ESO | Circles — Community for Deep Thinkers & Quiet Souls" />
+    <meta name="twitter:description" content="ESO is where introverts, deep thinkers, and quiet souls connect. Join circles, share thoughts anonymously, and find your people." />
+    <meta name="twitter:image" content="https://esocircles.vercel.app/banner.jpg" />
+
+    <!-- Favicon -->
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="shortcut icon" href="/favicon.svg" />
+
+    <!-- Sitemap hint for crawlers -->
+    <link rel="sitemap" type="application/xml" href="https://esocircles.vercel.app/sitemap.xml" />
+
+    <!-- JSON-LD Structured Data -->
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "WebSite",
+      "name": "ESO Circles",
+      "alternateName": ["ESO", "esocircles", "eso circles"],
+      "url": "https://esocircles.vercel.app/",
+      "description": "ESO is a community platform for introverts, deep thinkers, and quiet souls. Join circles, share anonymous thoughts, and explore philosophy and self-discovery.",
+      "potentialAction": {
+        "@type": "SearchAction",
+        "target": {
+          "@type": "EntryPoint",
+          "urlTemplate": "https://esocircles.vercel.app/explore?q={search_term_string}"
+        },
+        "query-input": "required name=search_term_string"
+      }
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Organization",
+      "name": "ESO Circles",
+      "alternateName": "ESO",
+      "url": "https://esocircles.vercel.app/",
+      "logo": "https://esocircles.vercel.app/favicon.svg",
+      "sameAs": [
+        "https://esocircles.vercel.app"
+      ]
+    }
+    </script>
+
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
