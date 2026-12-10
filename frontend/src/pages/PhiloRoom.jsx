@@ -212,7 +212,7 @@ function PhiloRoom() {
                 <button
                   type="button"
                   onClick={() => navigate('/home')}
-                  className="flex-shrink-0 px-2.5 py-0.5 text-[9px] tracking-wider uppercase transition-all rounded font-medium flex items-center gap-1 border border-white/10 bg-white/[0.03] text-[#928B91] hover:text-[#E7DED5] hover:border-white/20"
+                  className="flex-shrink-0 px-2.5 py-0.5 text-[9px] tracking-wider uppercase transition-all rounded font-medium flex items-center gap-1 border border-white/40 bg-white text-black hover:bg-white/90 hover:border-white/60"
                   aria-label="Back to rooms"
                 >
                   <span className="text-[10px]">←</span>
