@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import Layout from '../components/Layout';
 import ImageUpload from '../components/ImageUpload';
+import RichTextEditor from '../components/RichTextEditor';
 import { createPost } from '../services/postService';
 import { fetchCircles } from '../services/circleService';
 import { saveDraft } from '../features/sanctuarySlice';
@@ -334,12 +335,13 @@ export default function SanctuaryPostStudio() {
                   )}
                 </div>
               ) : (
-                <textarea
+                <RichTextEditor
                   value={content}
-                  onChange={(e) => setContent(e.target.value)}
+                  onChange={setContent}
                   placeholder="What's on your mind?..."
                   rows={8}
-                  className="w-full bg-transparent text-xs sm:text-sm font-mono text-[#E7DED5] placeholder-[#928B91] leading-relaxed resize-none focus:outline-none"
+                  accentColor={currentRoom.accent}
+                  disabled={isSubmitting}
                 />
               )}
             </div>
