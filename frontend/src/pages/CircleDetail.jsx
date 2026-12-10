@@ -513,7 +513,7 @@ function CircleDetail() {
           </div>
 
           {/* Conversation Message Stream */}
-          <div className="space-y-4">
+          <div className="space-y-2">
             {(hasMoreComments || loadingOlder) && (
               <div className="flex justify-center pb-1 font-mono">
                 <button
@@ -892,7 +892,7 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
   const shortAuthorName = formatThreeLetterName(comment.author);
 
   return (
-    <div className={isReply ? 'mt-2.5' : ''}>
+    <div className={isReply ? 'mt-1.5' : ''}>
       {/* Message Row */}
       <div className={`flex items-start gap-2.5 sm:gap-3 group ${alignRight ? 'flex-row-reverse' : 'flex-row'}`}>
         {/* Sender Avatar */}
@@ -1113,9 +1113,9 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
               {!isMaxDepth && !isEditing && (
                 <button
                   onClick={() => setShowReplyForm(!showReplyForm)}
-                  className="text-[#928B91] hover:text-[#F5EFE9] transition-colors uppercase tracking-wider text-[9px] font-semibold cursor-pointer"
+                  className="text-[#928B91] hover:text-[#F5EFE9] transition-colors tracking-wider text-[9px] font-semibold cursor-pointer"
                 >
-                  {showReplyForm ? 'Cancel' : 'Reply'}
+                  {showReplyForm ? 'cancel' : 'reply'}
                 </button>
               )}
 
@@ -1211,7 +1211,7 @@ function CommentItem({ comment, depth, circleId, accent, topicAuthorUsername, al
 
       {/* Nested Replies Thread */}
       {!isCollapsed && replies.length > 0 && (
-        <div className="mt-2.5 ml-4 sm:ml-10 pl-3 sm:pl-4 border-l border-white/[0.08] space-y-2.5">
+        <div className="mt-1.5 ml-4 sm:ml-10 pl-3 sm:pl-4 border-l border-white/[0.08] space-y-1.5">
           {replies.map((reply) => (
             <CommentItem
               key={reply.id}
