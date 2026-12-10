@@ -7,8 +7,6 @@ import {
   Eye,
   PenTool,
   ArrowLeft,
-  Image as ImageIcon,
-  X,
 } from 'lucide-react';
 import Layout from '../components/Layout';
 import ImageUpload from '../components/ImageUpload';
@@ -69,7 +67,6 @@ export default function SanctuaryPostStudio() {
   const [loadingCircles, setLoadingCircles] = useState(false);
 
   const [image, setImage] = useState(null);
-  const [showImageUpload, setShowImageUpload] = useState(false);
   const [preview, setPreview] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [savedAt, setSavedAt] = useState(null);
@@ -269,24 +266,31 @@ export default function SanctuaryPostStudio() {
 
             {/* Circle dropdown */}
             <div className="py-3 border-b border-[#1e1c26]">
-              <select
-                value={circleId}
-                onChange={(e) => setCircleId(e.target.value)}
-                disabled={loadingCircles}
-                className="w-full bg-[#0a0910] border border-[#1e1c26] rounded px-3 py-1.5 pr-8 text-xs font-mono text-[#E7DED5] focus:outline-none focus:border-[#D77A35]"
-              >
-                {loadingCircles ? (
-                  <option value="">Loading circles...</option>
-                ) : circles.length === 0 ? (
-                  <option value="">No circles found</option>
-                ) : (
-                  circles.map((c) => (
-                    <option key={c.id || c._id} value={c.id || c._id}>
-                      Circle: {c.name}
-                    </option>
-                  ))
-                )}
-              </select>
+              <div className="relative">
+                <select
+                  value={circleId}
+                  onChange={(e) => setCircleId(e.target.value)}
+                  disabled={loadingCircles}
+                  className="w-full appearance-none bg-[#0a0910] border border-[#1e1c26] rounded px-3 py-1.5 pr-8 text-xs font-mono text-[#E7DED5] focus:outline-none focus:border-[#D77A35] disabled:opacity-50"
+                >
+                  {loadingCircles ? (
+                    <option value="">Loading circles...</option>
+                  ) : circles.length === 0 ? (
+                    <option value="">No circles found</option>
+                  ) : (
+                    circles.map((c) => (
+                      <option key={c.id || c._id} value={c.id || c._id}>
+                        Circle: {c.name}
+                      </option>
+                    ))
+                  )}
+                </select>
+                <span className="pointer-events-none absolute right-3 top-1/2 -translate-y-1/2 text-[#928B91]">
+                  <svg width="10" height="6" viewBox="0 0 10 6" fill="none">
+                    <path d="M1 1l4 4 4-4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                  </svg>
+                </span>
+              </div>
             </div>
 
             {/* Title (optional) */}
@@ -297,7 +301,10 @@ export default function SanctuaryPostStudio() {
                 value={title}
                 onChange={(e) => setTitle(e.target.value)}
                 maxLength={120}
-                className="w-full bg-transparent text-sm font-mono text-[#E7DED5] placeholder-[#928B91] focus:outline-none"
+                className="w-full rounded px-3 py-1.5 text-sm font-mono text-[#E7DED5] placeholder-[#928B91] focus:outline-none transition-colors"
+                style={{ background: '#0a0910', border: '1px solid #1e1c26' }}
+                onFocus={(e) => (e.target.style.borderColor = currentRoom.accent)}
+                onBlur={(e) => (e.target.style.borderColor = '#1e1c26')}
               />
             </div>
 
@@ -346,41 +353,14 @@ export default function SanctuaryPostStudio() {
               )}
             </div>
 
-            {/* Optional Image */}
-            {showImageUpload ? (
-              <div className="pt-2 pb-3 border-t border-[#1e1c26]">
-                <div className="flex items-center justify-between mb-2">
-                  <span className="text-xs font-mono text-[#928B91]">Image</span>
-                  <button
-                    type="button"
-                    onClick={() => {
-                      setImage(null);
-                      setShowImageUpload(false);
-                    }}
-                    className="text-xs font-mono text-[#928B91] hover:text-[#E7DED5] flex items-center gap-1"
-                  >
-                    <X size={12} />
-                    <span>Cancel</span>
-                  </button>
-                </div>
-                <ImageUpload
-                  onImageSelect={(img) => setImage(img)}
-                  onImageSelected={(img) => setImage(img)}
-                  onImageRemove={() => setImage(null)}
-                />
-              </div>
-            ) : (
-              <div className="pt-1">
-                <button
-                  type="button"
-                  onClick={() => setShowImageUpload(true)}
-                  className="flex items-center gap-1.5 text-xs font-mono text-[#928B91] hover:text-[#E7DED5] transition-colors"
-                >
-                  <ImageIcon size={13} />
-                  <span>Add image</span>
-                </button>
-              </div>
-            )}
+            {/* Image upload — inline, same as room post forms */}
+            <ImageUpload
+              variant="inline"
+              onImageSelect={(file) => setImage(file)}
+              onImageRemove={() => setImage(null)}
+              existingImage={image}
+              disabled={isSubmitting}
+            />
 
             {/* Footer */}
             <div className="flex items-center justify-between pt-3 mt-2 border-t border-[#1e1c26]">
