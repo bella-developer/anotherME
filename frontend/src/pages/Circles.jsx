@@ -326,13 +326,11 @@ function Circles() {
 
           {/* Header */}
           <div className="mb-10">
-            <div className="w-8 h-px mb-6"
-              style={{ background: 'linear-gradient(to right, rgba(255,255,255,0.4), transparent)' }} />
             <h1 className="text-3xl font-light tracking-[0.2em] uppercase mb-3" style={{ color: '#ffffff' }}>
               Circles
             </h1>
             <p className="text-[11px] tracking-[0.12em]" style={{ color: '#8b949e' }}>
-              Quietly explore the unspoken thoughts of the collective.
+              Discussion Hub, choose any circle.
             </p>
           </div>
 
