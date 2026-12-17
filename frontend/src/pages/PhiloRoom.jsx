@@ -172,7 +172,7 @@ function PhiloRoom() {
                 <span>ROOMS</span>
               </button>
 
-              <div className="w-12 h-px mb-8 bg-[#292630]" />
+              {/* <div className="w-12 h-px mb-8 bg-[#292630]" /> */}
               
               <h1 className="text-lg sm:text-4xl md:text-5xl uppercase mb-4 sm:mb-6 font-bold tracking-wider" style={{ color: '#7771D9' }}>
                 THE PHILO ROOM
@@ -183,7 +183,7 @@ function PhiloRoom() {
               </p>
               
               <p className="text-xs sm:text-sm max-w-lg text-[#928B91] leading-relaxed">
-                uncomfortable questions, controversies
+                Uncomfortable questions, Controversies
               </p>
             </div>
 

@@ -173,7 +173,7 @@ function FantasyRoom() {
                 <span>ROOMS</span>
               </button>
 
-              <div className="w-12 h-px mb-8 bg-[#292630]" />
+              {/* <div className="w-12 h-px mb-8 bg-[#292630]" /> */}
               
               <h1 className="text-lg sm:text-4xl md:text-5xl uppercase mb-4 sm:mb-6 font-bold tracking-wider" style={{ color: '#DB762E' }}>
                 THE FANTASY ROOM
@@ -184,7 +184,7 @@ function FantasyRoom() {
               </p>
               
               <p className="text-xs sm:text-sm max-w-lg text-[#928B91] leading-relaxed">
-                day dreams, vibes, creative expression
+                Day dreams, Vibes, Creative expression
               </p>
             </div>
 
